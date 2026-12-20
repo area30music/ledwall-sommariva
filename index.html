@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it" class="schermo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEDwall Sommariva del Bosco</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<div id="scr"></div>
+<script src="assets/qrcode.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/dati.js"></script>
+<script>
+/* Pagina dello schermo: questo è il link da mettere su VNNOX. */
+(function () {
+ const el = document.getElementById('scr');
+ function fit() { const k = Math.min(innerWidth / 624, innerHeight / 416); el.style.transform = `translate(${(innerWidth - 624 * k) / 2}px,${(innerHeight - 416 * k) / 2}px) scale(${k})`; }
+ addEventListener('resize', fit); fit();
+ LW.init({ el, base: '' });
+
+ let lastCfg = '';
+ async function cfg() {
+  const c = await LWDati.json('data/config.json', 'config'); if (!c) return;
+  const s = JSON.stringify(c); if (s === lastCfg) return; lastCfg = s;
+  LW.setState(c); LW.refresh();
+ }
+ async function news() { const n = await LWDati.json('data/news.json', 'news'); if (n) { LW.setNews(n); LW.refresh(); } }
+ async function meteo() { const m = await LWDati.meteo(); LW.setMeteo(m); LW.refresh(); }
+
+ Promise.all([news(), meteo()]).then(cfg);
+ setInterval(cfg, 2 * 60 * 1000);      /* le modifiche della regia arrivano entro pochi minuti */
+ setInterval(news, 10 * 60 * 1000);
+ setInterval(meteo, 30 * 60 * 1000);
+
+ /* ogni notte alle 4 ricarica la pagina, solo se internet c'è */
+ setInterval(() => { const d = new Date(); if (d.getHours() === 4 && d.getMinutes() === 0 && navigator.onLine) location.reload(); }, 60 * 1000);
+
+ /* memoria offline: video, locandine e pagine restano salvati sul lettore */
+ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* LEDwall Sommariva - regia */
+(function () {
+'use strict';
+const OWNER = 'area30music', REPO = 'ledwall-sommariva', BRANCH = 'main', API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const { esc, ymd, pd, addD, short, nice, MESI, GG, T } = LW.util;
+let S = null, sha = null, NEWS = [];
+let token = ''; try { token = localStorage.getItem('lw_token') || ''; } catch (e) {}
+
+/* ---------- GitHub ---------- */
+const b64 = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+async function gh(path, opt = {}) {
+ const r = await fetch(API + path + (opt.method ? '' : `?ref=${BRANCH}&t=${Date.now()}`), { ...opt, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {}) } });
+ if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
+ return r.json();
+}
+async function load() {
+ if (token) {
+  try { const j = await gh('data/config.json'); sha = j.sha; S = JSON.parse(unb64(j.content)); stato('ok'); return; }
+  catch (e) { stato(e.status === 401 || e.status === 403 || e.status === 404 ? 'chiave' : 'errore'); }
+ }
+ const r = await fetch('../data/config.json?t=' + Date.now(), { cache: 'no-store' }); S = await r.json();
+ if (!token) stato('ro');
+}
+let saveT = 0, saving = false, again = false;
+function dirty() { LW.setState(S); LW.refresh(); if (!token) { toast('Sola lettura: inserisci la chiave per salvare'); return; } stato('attesa'); clearTimeout(saveT); saveT = setTimeout(save, 1200); }
+async function save() {
+ if (saving) { again = true; return; } saving = true; stato('salva');
+ const body = () => JSON.stringify({ message: 'Regia: aggiornamento', content: b64(JSON.stringify(S, null, 1)), sha, branch: BRANCH });
+ try {
+  let j; try { j = await gh('data/config.json', { method: 'PUT', body: body() }); }
+  catch (e) { if (e.status === 409 || e.status === 422) { const cur = await gh('data/config.json'); sha = cur.sha; j = await gh('data/config.json', { method: 'PUT', body: body() }); } else throw e; }
+  sha = j.content.sha; stato('salvato');
+ } catch (e) { stato(e.status === 401 || e.status === 403 ? 'chiave' : 'errore'); }
+ saving = false; if (again) { again = false; save(); }
+}
+async function upload(file) {
+ const isVid = file.type.startsWith('video');
+ let blob = file, ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+ if (!isVid) { blob = await shrink(file); ext = 'jpg'; }
+ if (blob.size > 45e6) throw new Error('troppo grande');
+ const slug = file.name.replace(/\.[^.]+$/, '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'file';
+ const path = `media/eventi/${Date.now()}-${slug}.${ext}`;
+ const data = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(blob); });
+ await gh(path, { method: 'PUT', body: JSON.stringify({ message: 'Regia: nuovo file ' + slug, content: data, branch: BRANCH }) });
+ LW.override(path, URL.createObjectURL(blob));
+ return path;
+}
+function shrink(file) { /* le locandine vengono ridotte: lo schermo è 624x416 */
+ return new Promise(ok => { const img = new Image(); img.onload = () => { const k = Math.min(1, 1100 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => ok(b || file), 'image/jpeg', .86); }; img.onerror = () => ok(file); img.src = URL.createObjectURL(file); });
+}
+function stato(s) {
+ const m = { ok: '● Collegato', ro: '○ Sola lettura', chiave: '⚠ Chiave non valida', errore: '⚠ Salvataggio non riuscito', attesa: '… modifiche in corso', salva: '… sto salvando', salvato: '✓ Salvato: lo schermo si aggiorna in pochi minuti' };
+ $('#stato').textContent = m[s] || s; $('#ro').hidden = !(s === 'ro' || s === 'chiave');
+ if (s === 'errore') toast('Non sono riuscito a salvare. Riprovo alla prossima modifica.');
+ if (s === 'chiave') toast('La chiave non funziona: controllala in Impostazioni.');
+}
+
+/* ---------- generale ---------- */
+const fmt = s => s >= 60 ? Math.floor(s / 60) + ' min' + (s % 60 ? ' ' + Math.round(s % 60) + ' s' : '') : Math.round(s) + ' s';
+const COL = { au:'#ff7fa8', av:'#ffd23f', vc:'#7fc3ff', in:'#f2a93b', ev:'#f2a93b', wx:'#6cc4ff', nc:'#7ddc8a', nw:'#7ddc8a', fm:'#1fa35a', rf:'#4a90e2' };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 3200); };
+function go(s) { $$('.nav').forEach(n => n.setAttribute('aria-current', n.dataset.s === s)); $$('.sec').forEach(x => x.classList.toggle('on', x.id === 's-' + s)); window.scrollTo(0, 0); }
+$$('.nav').forEach(n => n.onclick = () => go(n.dataset.s));
+$('#roGo').onclick = () => go('impostazioni');
+function renderList(SL, idx) {
+ $('#slideList').innerHTML = SL.map((s, i) => `<li data-i="${i}" class="${i === idx ? 'cur' : ''}"><span class="dot" style="background:${COL[s.k]}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.l)}</span><span class="d">${Math.round(s.d)}s</span></li>`).join('') || '<li>Niente in onda</li>';
+ $('#now').textContent = SL.length ? `${idx + 1} di ${SL.length} · ${SL[idx].l}` : '';
+ const tot = SL.reduce((a, s) => a + s.d, 0); $('#giro').textContent = 'Un giro: ' + fmt(tot); $('#tot').textContent = fmt(tot);
+}
+$('#slideList').onclick = e => { const li = e.target.closest('li[data-i]'); if (li) LW.show(+li.dataset.i); };
+$('#next').onclick = () => LW.next(); $('#prev').onclick = () => LW.prev();
+let paused = false; $('#pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Riprendi' : 'Pausa'; LW.pause(paused); };
+
+/* anteprima */
+const host = $('#pvHost'), el = document.createElement('div'); host.appendChild(el);
+const fit = () => { const h = el.parentElement; el.style.transform = `scale(${h.clientWidth / 624})`; };
+new ResizeObserver(fit).observe(host);
+$('#openFull').onclick = () => { document.body.classList.add('fs'); $('#fullHost').appendChild(el); new ResizeObserver(fit).observe($('#fullHost')); fit(); };
+$('#closeFull').onclick = () => { document.body.classList.remove('fs'); host.appendChild(el); fit(); };
+
+/* ---------- eventi ---------- */
+let tipo = 'loc', file = null, evEd = null;
+const DROP = { loc: 'Tocca per scegliere la locandina<br><small>JPG o PNG, anche salvata da WhatsApp</small>', img: 'Tocca per scegliere l\u2019immagine<br><small>Va quasi a tutto schermo, la barra resta sotto</small>', vid: 'Tocca per scegliere il video<br><small>MP4, circa 30 secondi</small>' };
+function setTipo(v) { tipo = v; $$('#evTipo button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); const tx = v === 'loc'; $('#txFields').hidden = !tx; $('#luFields').hidden = !tx; if (!file) $('#dropTx').innerHTML = DROP[v]; }
+$$('#evTipo button').forEach(b => b.onclick = () => setTipo(b.dataset.v));
+$('#evFile').onchange = e => { const f = e.target.files[0]; if (!f) return; file = f;
+ if (f.type.startsWith('video')) $('#dropTx').textContent = 'Video: ' + f.name; else $('#dropTx').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="">${esc(f.name)}`; };
+$('#evData').oninput = e => { const v = e.target.value; if (!v) return; const d = addD(v, -7); $('#evDa').value = d < T() ? T() : d; $('#evA').value = v; };
+$('#evForm').onsubmit = async e => { e.preventDefault(); const data = $('#evData').value; if (!data) return;
+ const btn = $('#evSave'); btn.disabled = true;
+ try {
+  let img = null;
+  if (file) { if (!token) { toast('Per caricare le locandine serve la chiave'); btn.disabled = false; return; } btn.textContent = 'Carico il file…'; img = await upload(file); }
+  const o = { tipo, tit: $('#evTit').value.trim(), sub: $('#evSub').value.trim(), data, ora: $('#evOra').value, lu: $('#evLu').value.trim(), da: $('#evDa').value || addD(data, -7), a: $('#evA').value || data };
+  let ev; if (evEd) { ev = S.events.find(x => x.id === evEd); Object.assign(ev, o); if (img) ev.img = img; }
+  else { if (!img) { toast('Scegli prima la locandina, l\u2019immagine o il video'); btn.disabled = false; btn.textContent = 'Metti in onda'; return; } ev = { id: Date.now(), img, ...o }; S.events.push(ev); }
+  evEd = null; e.target.reset(); file = null; setTipo('loc'); renderEv(); dirty();
+  toast(LW.onAir(ev) ? 'Fatto: lo vedi già nel giro' : 'Salvato: andrà in onda da solo');
+ } catch (err) { toast(err.message === 'troppo grande' ? 'Il file è troppo grande (massimo 45 MB)' : 'Caricamento non riuscito, riprova'); }
+ btn.disabled = false; btn.textContent = 'Metti in onda'; };
+function renderEv() {
+ const l = [...S.events].sort((a, b) => a.data.localeCompare(b.data));
+ $('#evList').innerHTML = l.length ? l.map(e => { const end = e.a || e.data, st = T() > end ? ['t-old', 'Finito'] : LW.onAir(e) ? ['t-on', 'In onda fino al ' + short(end)] : ['t-next', 'Dal ' + short(e.da || addD(e.data, -7))];
+  const th = e.tipo !== 'vid' && e.img ? `style="background-image:url('${e.img.startsWith('blob:') ? e.img : '../' + e.img}')"` : '';
+  return `<div class="ev"><div class="th" ${th}>${e.tipo === 'vid' ? 'video' : ''}</div><div><b>${esc(e.tit || (e.tipo === 'img' ? 'Immagine' : 'Video'))}</b><small>${esc(nice(e.data))}${e.ora ? ' · ' + esc(e.ora) : ''}${e.lu ? ' · ' + esc(e.lu) : ''}</small><br><span class="tag ${st[0]}">${st[1]}</span></div><div style="display:flex"><button class="x" data-ed="${e.id}" aria-label="Modifica">✎</button><button class="x" data-del="${e.id}" aria-label="Elimina">×</button></div></div>`; }).join('') : '<p class="note">Nessun evento. Caricane uno a sinistra.</p>';
+}
+$('#evList').onclick = e => { const b = e.target.closest('[data-del]'), m = e.target.closest('[data-ed]');
+ if (b) { const ev = S.events.find(x => x.id == b.dataset.del); if (!confirmBox(b, 'Togliere «' + (ev.tit || 'evento') + '»?')) return; S.events = S.events.filter(x => x.id != b.dataset.del); renderEv(); dirty(); toast('Evento tolto'); }
+ if (m) { const ev = S.events.find(x => x.id == m.dataset.ed); evEd = ev.id; file = null; setTipo(ev.tipo); $('#evTit').value = ev.tit || ''; $('#evSub').value = ev.sub || ''; $('#evData').value = ev.data; $('#evOra').value = ev.ora || ''; $('#evLu').value = ev.lu || ''; $('#evDa').value = ev.da || ''; $('#evA').value = ev.a || ev.data; if (ev.img && ev.tipo !== 'vid') $('#dropTx').innerHTML = `<img src="${ev.img.startsWith('blob:') ? ev.img : '../' + ev.img}" alt="">Locandina attuale, tocca per cambiarla`; $('#evSave').textContent = 'Salva le modifiche'; $('#evForm').scrollIntoView({ behavior: 'smooth' }); } };
+/* conferma a due tocchi, senza finestre del browser */
+function confirmBox(btn, msg) { if (btn.dataset.sure) return true; btn.dataset.sure = 1; btn.textContent = '✓'; toast(msg + ' Tocca di nuovo per confermare.'); setTimeout(() => { delete btn.dataset.sure; btn.textContent = '×'; }, 3500); return false; }
+
+/* ---------- avvisi ---------- */
+let avEd = null;
+function renderAv() {
+ $('#avList').innerHTML = S.avvisi.length ? S.avvisi.map(a => `<div class="blk"><div class="n"><b>${esc(a.tit)}</b><small>dal ${short(a.da)} al ${short(a.a)}</small></div><label class="sw" title="In onda"><input type="checkbox" data-av="${a.id}" ${a.on ? 'checked' : ''} aria-label="In onda"><span></span></label><button class="x" data-edav="${a.id}" aria-label="Modifica">✎</button><button class="x" data-delav="${a.id}" aria-label="Elimina">×</button></div>`).join('') : '<p class="note">Nessun avviso.</p>';
+}
+$('#avList').onchange = e => { const a = S.avvisi.find(x => x.id == e.target.dataset.av); if (a) { a.on = e.target.checked; dirty(); if (a.on) { LW.show(0); toast('Avviso in onda'); } } };
+$('#avList').onclick = e => { const b = e.target.closest('[data-delav]'), m = e.target.closest('[data-edav]');
+ if (b) { if (!confirmBox(b, 'Togliere l\u2019avviso?')) return; S.avvisi = S.avvisi.filter(x => x.id != b.dataset.delav); renderAv(); dirty(); }
+ if (m) { const a = S.avvisi.find(x => x.id == m.dataset.edav); avEd = a.id; $('#avTit').value = a.tit; $('#avTx').value = a.tx; $('#avDa').value = a.da; $('#avA').value = a.a; $('#avSave').textContent = 'Salva le modifiche'; $('#avForm').scrollIntoView({ behavior: 'smooth' }); } };
+$('#avForm').onsubmit = e => { e.preventDefault(); const o = { tit: $('#avTit').value.trim(), tx: $('#avTx').value.trim(), da: $('#avDa').value || T(), a: $('#avA').value || T(), on: true };
+ if (avEd) Object.assign(S.avvisi.find(x => x.id === avEd), o); else S.avvisi.unshift({ id: Date.now(), ...o });
+ avEd = null; $('#avTit').value = ''; $('#avTx').value = ''; $('#avSave').textContent = 'Metti in onda'; renderAv(); dirty(); LW.show(0); toast('Avviso in onda'); };
+
+/* ---------- auguri ---------- */
+let feEd = null;
+function renderFeste() { const y = new Date().getFullYear();
+ $('#feste').innerHTML = S.feste.map((f, i) => { let d = LW.fdate(f, y); if (d < T()) d = LW.fdate(f, y + 1); return `<div class="blk"><div class="n"><b>${esc(f.testo)}</b><small>${esc(f.nome)} · ${short(d)}${f.tipo === 'ricordo' ? ' · giornata di ricordo' : ''}</small></div><button class="btn s" data-prova="${i}">Prova</button><label class="sw"><input type="checkbox" data-fe="${i}" ${f.on ? 'checked' : ''} aria-label="Attiva"><span></span></label><button class="x" data-fed="${i}" aria-label="Modifica">✎</button><button class="x" data-fdel="${i}" aria-label="Elimina">×</button></div>`; }).join(''); }
+$('#feste').onclick = e => { const p = e.target.closest('[data-prova]'), m = e.target.closest('[data-fed]'), x = e.target.closest('[data-fdel]');
+ if (p) { go('anteprima'); LW.setProva(S.feste[+p.dataset.prova]); toast('Ecco come appare sullo schermo'); }
+ if (x) { if (!confirmBox(x, 'Togliere questa giornata?')) return; S.feste.splice(+x.dataset.fdel, 1); renderFeste(); dirty(); }
+ if (m) { const i = +m.dataset.fed, f = S.feste[i], y = new Date().getFullYear(); feEd = i; let d = LW.fdate(f, y); if (d < T()) d = LW.fdate(f, y + 1); $('#feT').value = f.testo; $('#feD').value = d; $('#feD').dataset.orig = d; $('#feTipo').value = f.tipo; $('#feP').value = f.prima || 0; $('#feTri').checked = !!f.tri; $('#feSave').textContent = 'Salva le modifiche'; $('#feForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+$('#feste').onchange = e => { const i = e.target.dataset.fe; if (i !== undefined) { S.feste[+i].on = e.target.checked; dirty(); } };
+$('#feForm').onsubmit = e => { e.preventDefault(); const v = $('#feD').value; if (!v) return; const d = pd(v), md = v.slice(5), nm = d.getDate() + ' ' + MESI[d.getMonth()];
+ const o = { testo: $('#feT').value.trim(), tipo: $('#feTipo').value, prima: Math.max(0, +$('#feP').value || 0), tri: $('#feTri').checked ? 1 : 0 };
+ if (feEd !== null) { const f = S.feste[feEd], keep = (f.data === 'pasqua' || f.data === 'pasquetta') && $('#feD').dataset.orig === v; Object.assign(f, o); if (!keep) { f.data = md; f.nome = nm; } }
+ else S.feste.push({ on: true, data: md, nome: nm, ...o });
+ S.feste.sort((a, b) => LW.fdate(a, 2027).localeCompare(LW.fdate(b, 2027))); feEd = null; e.target.reset(); $('#feSave').textContent = 'Aggiungi'; renderFeste(); dirty(); toast('Salvato'); };
+
+/* ---------- farmacia e rifiuti ---------- */
+function renderFmRf() {
+ const f = S.farmacia || (S.farmacia = { nome: '', ind: '', orario: '' }); $('#fmN').value = f.nome || ''; $('#fmI').value = f.ind || ''; $('#fmO').value = f.orario || '';
+ const r = S.rifiuti || (S.rifiuti = { giorni: {}, nota: '' });
+ $('#rfGiorni').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(g => `<label for="rf${g}" style="margin-top:8px">${LW.util.cap(GG[g])}</label><input type="text" id="rf${g}" data-g="${g}" value="${esc(r.giorni[g] || '')}" placeholder="Es. Plastica, Carta, Organico…">`).join('');
+ $('#rfNota').value = r.nota || '';
+}
+$('#fmForm').onsubmit = e => { e.preventDefault(); S.farmacia = { nome: $('#fmN').value.trim(), ind: $('#fmI').value.trim(), orario: $('#fmO').value.trim() }; const b = S.blocchi.find(x => x.id === 'farmacia'); if (b && S.farmacia.nome && !b.on) { b.on = true; renderBl(); } dirty(); toast('Farmacia salvata'); };
+$('#rfForm').onsubmit = e => { e.preventDefault(); const g = {}; $$('#rfGiorni input').forEach(i => { if (i.value.trim()) g[i.dataset.g] = i.value.trim(); }); S.rifiuti = { giorni: g, nota: $('#rfNota').value.trim() }; const b = S.blocchi.find(x => x.id === 'rifiuti'); if (b && Object.keys(g).length && !b.on) { b.on = true; renderBl(); } dirty(); toast('Calendario salvato'); };
+
+/* ---------- news ---------- */
+async function renderNews() {
+ $('#paesi').innerHTML = S.paesi.map((p, i) => `<span class="chip">${esc(p)}<button data-p="${i}" aria-label="Togli ${esc(p)}">×</button></span>`).join('');
+ try { const st = await (await fetch('../data/news-status.json?t=' + Date.now(), { cache: 'no-store' })).json();
+  $('#testate').innerHTML = st.map(t => { const d = new Date(t.time), when = isNaN(d) ? '' : `${d.getDate()}/${d.getMonth() + 1} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+   return `<div class="src"><span class="dot" style="background:${t.ok ? '#1fa35a' : '#d9534f'}"></span>${esc(t.name)}<small>${t.ok ? (t.note ? esc(t.note) : `${t.count} notizie utili · ${when}`) : 'non risponde · ' + when}</small></div>`; }).join('');
+ } catch (e) { $('#testate').innerHTML = '<p class="note">Stato delle testate non disponibile.</p>'; }
+}
+$('#paesi').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { S.paesi.splice(+b.dataset.p, 1); renderNews(); dirty(); } };
+$('#paeseForm').onsubmit = e => { e.preventDefault(); const v = $('#paeseIn').value.trim(); if (v) { S.paesi.push(v); $('#paeseIn').value = ''; renderNews(); dirty(); } };
+$('#covT').onchange = e => { S.cover.t = e.target.value; dirty(); }; $('#covS').onchange = e => { S.cover.s = e.target.value; dirty(); };
+$('#nNum').onchange = e => { S.nNum = Math.max(4, Math.min(15, +e.target.value || 10)); dirty(); };
+
+/* ---------- scaletta ---------- */
+function renderBl() {
+ $('#blocchi').innerHTML = S.blocchi.map((b, i) => `<div class="blk"><div class="mv"><button data-up="${i}" aria-label="Sposta su" ${i ? '' : 'disabled'}>↑</button><button data-dn="${i}" aria-label="Sposta giù" ${i < S.blocchi.length - 1 ? '' : 'disabled'}>↓</button></div><div class="n"><b>${esc(b.nome)}</b><small>${b.id === 'eventi' ? 'apertura + ogni evento' : b.id === 'news' ? 'apertura + ogni notizia' : b.id === 'video' ? 'durata del video' : 'durata'}</small></div><div class="secs">${'intro' in b ? `<input type="number" min="3" max="60" value="${b.intro}" data-k="intro" data-i="${i}" aria-label="Secondi apertura"> s +` : ''}<input type="number" min="3" max="300" value="${b.dur}" data-k="dur" data-i="${i}" aria-label="Secondi"> s</div><label class="sw"><input type="checkbox" data-on="${i}" ${b.on ? 'checked' : ''} aria-label="Attivo"><span></span></label></div>`).join('');
+}
+$('#blocchi').onclick = e => { const u = e.target.closest('[data-up]'), d = e.target.closest('[data-dn]'); if (!u && !d) return; const i = +(u ? u.dataset.up : d.dataset.dn), j = u ? i - 1 : i + 1; [S.blocchi[i], S.blocchi[j]] = [S.blocchi[j], S.blocchi[i]]; renderBl(); dirty(); };
+$('#blocchi').onchange = e => { const t = e.target; if (t.dataset.on !== undefined) S.blocchi[+t.dataset.on].on = t.checked; if (t.dataset.k) S.blocchi[+t.dataset.i][t.dataset.k] = Math.max(3, +t.value || 10); dirty(); };
+
+/* scritte del video */
+const TIPI = { titolo: 'Titolo grande', luogo: 'Nome del luogo', miele: 'Festival dei mieli', finale: 'Chiusura' };
+function renderCues() { $('#cues').innerHTML = S.cues.map((c, i) => `<div class="cue"><input type="number" min="0" max="999" step="0.1" value="${+c.a}" data-ci="${i}" data-ck="a" aria-label="Da secondo"><input type="number" min="0" max="999" step="0.1" value="${+c.b}" data-ci="${i}" data-ck="b" aria-label="A secondo"><select data-ci="${i}" data-ck="tipo" aria-label="Tipo di scritta">${Object.entries(TIPI).map(([k, v]) => `<option value="${k}"${k === c.tipo ? ' selected' : ''}>${v}</option>`).join('')}</select><div class="tt"><input type="text" value="${esc(c.t)}" data-ci="${i}" data-ck="t" aria-label="Testo"><input type="text" value="${esc(c.s || '')}" placeholder="Seconda riga (facoltativa)" data-ci="${i}" data-ck="s" aria-label="Seconda riga"></div><button class="btn s" data-cp="${i}">Prova</button><button class="x" data-cx="${i}" aria-label="Elimina">×</button></div>`).join(''); }
+$('#cues').onchange = e => { const t = e.target, i = t.dataset.ci; if (i === undefined) return; const k = t.dataset.ck; S.cues[+i][k] = (k === 'a' || k === 'b') ? +t.value : t.value; dirty(); };
+$('#cues').onclick = e => { const p = e.target.closest('[data-cp]'), x = e.target.closest('[data-cx]');
+ if (x) { if (!confirmBox(x, 'Togliere questa scritta?')) return; S.cues.splice(+x.dataset.cx, 1); renderCues(); dirty(); return; }
+ if (p) { const c = S.cues[+p.dataset.cp], vi = LW.build().findIndex(s => s.k === 'vc'); if (vi < 0) { toast('Il video del comune è spento nella scaletta'); return; } go('anteprima'); LW.show(vi); setTimeout(() => LW.seekVideo(c.a), 80); } };
+$('#cueAdd').onclick = () => { const l = S.cues[S.cues.length - 1], a = l ? Math.min(110, +l.b + 2) : 0; S.cues.push({ a, b: a + 7, tipo: 'luogo', t: 'Nuovo luogo' }); renderCues(); dirty(); };
+
+/* ---------- tema e giorno/notte ---------- */
+function renderTema() { const t = S.tema || 'none';
+ $('#temaSel').innerHTML = LW.TEMI.map(x => `<option value="${x[0]}"${x[0] === t ? ' selected' : ''}>Tema: ${x[1]}</option>`).join('');
+ $('#temi').innerHTML = LW.TEMI.map(x => `<button data-t="${x[0]}" aria-pressed="${x[0] === t}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('');
+ const f = LW.festa(), el = $('#sug'); if (f && t !== f[0] && !renderTema.no) { el.hidden = false; el.querySelector('span').textContent = `Siamo sotto ${f[1]}: vuoi attivare il tema sullo schermo?`; el.dataset.t = f[0]; } else el.hidden = true;
+ $$('#look button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === (S.look || 'auto')));
+}
+const setTema = t => { S.tema = t; renderTema(); dirty(); };
+$('#temaSel').onchange = e => setTema(e.target.value);
+$('#temi').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { setTema(b.dataset.t); toast('Tema cambiato'); } };
+$('#sugOk').onclick = () => { setTema($('#sug').dataset.t); toast('Tema attivato'); };
+$('#sugNo').onclick = () => { renderTema.no = true; renderTema(); };
+$('#look').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { S.look = b.dataset.l; renderTema(); dirty(); } };
+
+/* ---------- chiave ---------- */
+$('#keyForm').onsubmit = async e => { e.preventDefault(); const v = $('#key').value.trim(); if (!v) return; token = v;
+ try { const j = await gh('data/config.json'); sha = j.sha; try { localStorage.setItem('lw_token', v); } catch (er) {} $('#key').value = ''; stato('ok'); keyInfo(); toast('Chiave salvata su questo dispositivo');
+  S = JSON.parse(unb64(j.content)); all(); }
+ catch (er) { token = ''; stato('chiave'); } };
+$('#keyOut').onclick = () => { try { localStorage.removeItem('lw_token'); } catch (e) {} token = ''; stato('ro'); keyInfo(); toast('Chiave tolta da questo dispositivo'); };
+function keyInfo() { $('#keyInfo').textContent = token ? 'Chiave salvata su questo dispositivo. Le modifiche vanno sullo schermo.' : 'La inserisci una volta su ogni dispositivo e resta salvata solo lì. Senza chiave la regia si apre ma non può cambiare lo schermo.'; }
+
+/* ---------- avvio ---------- */
+function all() {
+ LW.setState(S); renderEv(); renderAv(); renderFeste(); renderFmRf(); renderNews(); renderBl(); renderCues(); renderTema(); keyInfo();
+ $('#covT').value = S.cover.t; $('#covS').value = S.cover.s; $('#nNum').value = S.nNum || 10; LW.refresh();
+}
+$('#avDa').value = T(); $('#avA').value = addD(T(), 2);
+LW.init({ el, base: '../', onSlide: renderList });
+(async () => {
+ await load();
+ try { NEWS = await (await fetch('../data/news.json?t=' + Date.now(), { cache: 'no-store' })).json(); LW.setNews(NEWS); } catch (e) {}
+ LWDati.meteo().then(m => { LW.setMeteo(m); LW.refresh(); });
+ all(); fit();
+})();
+})();

@@ -1,0 +1,282 @@
+{
+ "versione": 1,
+ "events": [
+  {
+   "id": 1,
+   "tipo": "loc",
+   "img": "media/eventi/locandina-auguri-natale.jpg",
+   "tit": "Serata degli Auguri di Natale",
+   "sub": "Il cervellone quiz game",
+   "data": "2026-12-22",
+   "ora": "20:30",
+   "lu": "Teatro Don Marco Bongioanni",
+   "da": "2026-12-15",
+   "a": "2026-12-22"
+  },
+  {
+   "id": 2,
+   "tipo": "loc",
+   "img": "media/eventi/locandina-avis.jpg",
+   "tit": "Donazione Avis",
+   "sub": "Non lasciarci a secco, dona sempre e torna a donare",
+   "data": "2027-01-03",
+   "ora": "08:00",
+   "lu": "Via Cavour, 72",
+   "da": "2026-12-20",
+   "a": "2027-01-03"
+  }
+ ],
+ "avvisi": [],
+ "paesi": [
+  "Sommariva del Bosco",
+  "Sommariva Perno",
+  "Sanfrè",
+  "Bra",
+  "Ceresole d’Alba",
+  "Carmagnola",
+  "Racconigi",
+  "Caramagna Piemonte",
+  "Savigliano",
+  "Fossano"
+ ],
+ "cover": {
+  "t": "Notizie dal territorio",
+  "s": "Le ultime dalle testate locali",
+  "link": "https://www.comune.sommarivadelbosco.cn.it/"
+ },
+ "nNum": 10,
+ "tema": "natale",
+ "look": "auto",
+ "video": "media/comune.mp4",
+ "cues": [
+  {
+   "a": 0.8,
+   "b": 7,
+   "tipo": "titolo",
+   "t": "Benvenuti a Sommariva del Bosco"
+  },
+  {
+   "a": 7.8,
+   "b": 19,
+   "tipo": "miele",
+   "t": "Capitale dei Mieli Rari e Pregiati"
+  },
+  {
+   "a": 20,
+   "b": 29.5,
+   "tipo": "luogo",
+   "t": "Porta del Roero"
+  },
+  {
+   "a": 30.4,
+   "b": 41.4,
+   "tipo": "luogo",
+   "t": "Castello dei Seyssel d’Aix"
+  },
+  {
+   "a": 44.4,
+   "b": 53.4,
+   "tipo": "luogo",
+   "t": "Paese di Fiaba"
+  },
+  {
+   "a": 78.2,
+   "b": 82.3,
+   "tipo": "luogo",
+   "t": "Palazzo Municipale"
+  },
+  {
+   "a": 83.1,
+   "b": 88,
+   "tipo": "luogo",
+   "t": "Sala Giunta Giovanni Bogetti",
+   "s": "Collezione Quadri di Giovanni Maria Borri"
+  },
+  {
+   "a": 89,
+   "b": 96,
+   "tipo": "luogo",
+   "t": "Santuario B. V. di San Giovanni"
+  },
+  {
+   "a": 104.4,
+   "b": 116,
+   "tipo": "finale",
+   "t": "Benvenuti a Sommariva del Bosco",
+   "s": "Porta del Roero · Paese di Fiaba · Capitale dei Mieli Rari e Pregiati"
+  }
+ ],
+ "feste": [
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "Capodanno",
+   "data": "01-01",
+   "testo": "Buon Anno!"
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "Epifania",
+   "data": "01-06",
+   "testo": "Buona Epifania"
+  },
+  {
+   "on": true,
+   "tipo": "ricordo",
+   "nome": "27 gennaio",
+   "data": "01-27",
+   "testo": "Giorno della Memoria"
+  },
+  {
+   "on": true,
+   "tipo": "ricordo",
+   "nome": "10 febbraio",
+   "data": "02-10",
+   "testo": "Giorno del Ricordo"
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "Pasqua",
+   "data": "pasqua",
+   "testo": "Buona Pasqua"
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "Pasquetta",
+   "data": "pasquetta",
+   "testo": "Buona Pasquetta"
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "25 aprile",
+   "data": "04-25",
+   "testo": "Buona Festa della Liberazione",
+   "tri": 1
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "1 maggio",
+   "data": "05-01",
+   "testo": "Buona Festa dei Lavoratori"
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "6 maggio",
+   "data": "05-06",
+   "testo": "Buona Festa Patronale"
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "2 giugno",
+   "data": "06-02",
+   "testo": "Buona Festa della Repubblica",
+   "tri": 1
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "Ferragosto",
+   "data": "08-15",
+   "testo": "Buon Ferragosto"
+  },
+  {
+   "on": true,
+   "tipo": "ricordo",
+   "nome": "4 novembre",
+   "data": "11-04",
+   "testo": "Giornata dell’Unità Nazionale e delle Forze Armate",
+   "tri": 1
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "Immacolata",
+   "data": "12-08",
+   "testo": "Buona Immacolata"
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "Natale",
+   "data": "12-25",
+   "testo": "Buon Natale",
+   "prima": 1
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "Santo Stefano",
+   "data": "12-26",
+   "testo": "Buon Santo Stefano"
+  },
+  {
+   "on": true,
+   "tipo": "auguri",
+   "nome": "San Silvestro",
+   "data": "12-31",
+   "testo": "Buon San Silvestro"
+  }
+ ],
+ "farmacia": {
+  "nome": "",
+  "ind": "",
+  "orario": ""
+ },
+ "rifiuti": {
+  "giorni": {},
+  "nota": "Esponi i contenitori la sera prima"
+ },
+ "blocchi": [
+  {
+   "id": "auguri",
+   "nome": "Auguri delle feste",
+   "on": true,
+   "dur": 12
+  },
+  {
+   "id": "video",
+   "nome": "Video del comune",
+   "on": true,
+   "dur": 116
+  },
+  {
+   "id": "eventi",
+   "nome": "Prossimi eventi",
+   "on": true,
+   "intro": 12,
+   "dur": 30
+  },
+  {
+   "id": "meteo",
+   "nome": "Meteo",
+   "on": true,
+   "dur": 20
+  },
+  {
+   "id": "news",
+   "nome": "News locali",
+   "on": true,
+   "intro": 8,
+   "dur": 10
+  },
+  {
+   "id": "farmacia",
+   "nome": "Farmacia di turno",
+   "on": false,
+   "dur": 12
+  },
+  {
+   "id": "rifiuti",
+   "nome": "Raccolta rifiuti",
+   "on": false,
+   "dur": 10
+  }
+ ]
+}

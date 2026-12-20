@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regia LEDwall Sommariva</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Regia LEDwall">
+<meta name="theme-color" content="#1d12a8">
+<link rel="apple-touch-icon" href="../media/stemma.png">
+<link rel="icon" href="../media/stemma.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/regia.css">
+<link rel="stylesheet" href="../assets/screen.css">
+<style>body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.btn:disabled{opacity:.6}</style>
+</head>
+<body>
+<div class="app" id="app">
+ <nav class="side" aria-label="Sezioni regia">
+  <div class="brand"><img src="../media/stemma.png" alt=""><div><b>LEDwall Sommariva</b><small>Regia</small></div></div>
+  <button class="nav" data-s="anteprima" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Anteprima</button>
+  <button class="nav" data-s="eventi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventi</button>
+  <button class="nav" data-s="avvisi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h0"/></svg>Avvisi</button>
+  <button class="nav" data-s="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</button>
+  <button class="nav" data-s="scaletta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h0M3 12h0M3 18h0"/></svg>Scaletta</button>
+  <button class="nav" data-s="impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Impostazioni</button>
+  <div class="grow"></div>
+  <div class="live"><span id="stato">Caricamento…</span><br><span id="giro"></span></div>
+ </nav>
+
+ <main>
+  <div class="sug" id="ro" hidden style="background:#ffe1e1;color:#7a0000"><span>Sola lettura: per salvare le modifiche inserisci la chiave in Impostazioni.</span><button class="btn s p" id="roGo">Vai alle impostazioni</button></div>
+  <section class="sec on" id="s-anteprima">
+   <div class="top"><div><h1>Cosa c'è sullo schermo</h1><p class="sub">Anteprima dal vivo del ledwall in piazza, 624 × 416</p></div>
+    <button class="btn g" id="openFull">Apri lo schermo come su VNNOX</button></div>
+   <div class="sug" id="sug" hidden><span></span><button class="btn s p" id="sugOk">Attiva</button><button class="btn s" id="sugNo">No, grazie</button></div>
+   <div class="grid2">
+    <div class="card">
+     <div class="pv" id="pvHost"></div>
+     <div class="pvctl">
+      <button class="btn s" id="prev" aria-label="Pagina precedente">◀</button>
+      <button class="btn s" id="pause">Pausa</button>
+      <button class="btn s" id="next" aria-label="Pagina successiva">▶</button>
+      <span class="look" id="look" role="group" aria-label="Versione chiara o scura"><button data-l="auto">Auto</button><button data-l="giorno">Giorno</button><button data-l="notte">Notte</button></span>
+      <select id="temaSel" aria-label="Tema delle feste" style="width:auto;min-height:36px;padding:6px 10px;font-size:14px"></select>
+      <span class="now" id="now"></span>
+     </div>
+    </div>
+    <div class="card">
+     <h2>Il giro di adesso</h2>
+     <ul class="list" id="slideList"></ul>
+     <p class="note" style="margin:12px 0 0">Tocca una riga per vederla subito nell'anteprima.</p>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" id="s-eventi">
+   <div class="top"><div><h1>Eventi</h1><p class="sub">Salvi la locandina da WhatsApp, la carichi qui e scrivi i dati. Il resto si impagina da solo.</p></div></div>
+   <div class="grid2">
+    <form class="card" id="evForm">
+     <h2>Nuovo evento</h2>
+     <div class="seg" id="evTipo">
+      <button type="button" data-v="loc" aria-pressed="true"><b>Locandina + testo</b><span>locandina a sinistra, dati a destra</span></button>
+      <button type="button" data-v="img" aria-pressed="false"><b>Immagine grande</b><span>quasi a tutto schermo</span></button>
+      <button type="button" data-v="vid" aria-pressed="false"><b>Video</b><span>il tuo video da 30 s</span></button>
+     </div>
+     <label class="drop" id="drop"><input type="file" id="evFile" accept="image/*,video/*"><span id="dropTx">Tocca per scegliere la locandina<br><small>JPG, PNG o video MP4</small></span></label>
+     <div id="txFields">
+      <label for="evTit">Titolo</label><input type="text" id="evTit" placeholder="Es. Concerto di Natale">
+      <label for="evSub">Sottotitolo</label><input type="text" id="evSub" placeholder="Es. Coro parrocchiale">
+     </div>
+     <div class="row">
+      <div><label for="evData">Data</label><input type="date" id="evData" required></div>
+      <div><label for="evOra">Ora</label><input type="time" id="evOra"></div>
+     </div>
+     <div id="luFields"><label for="evLu">Luogo</label><input type="text" id="evLu" placeholder="Es. Teatro Don Marco Bongioanni"></div>
+     <div class="row">
+      <div><label for="evDa">Visibile dal</label><input type="date" id="evDa"></div>
+      <div><label for="evA">Fino al</label><input type="date" id="evA"></div>
+     </div>
+     <p class="note">Si compilano da sole quando metti la data (da 7 giorni prima al giorno dell'evento). Puoi cambiarle. Dopo l'ultima data sparisce da solo.</p>
+     <button class="btn p" id="evSave" style="width:100%;margin-top:6px">Metti in onda</button>
+    </form>
+    <div class="card"><h2>In programma</h2><div id="evList"></div></div>
+   </div>
+  </section>
+
+  <section class="sec" id="s-avvisi">
+   <div class="top"><div><h1>Avvisi</h1><p class="sub">Comunicazioni di servizio. Passano per prime, a ogni giro, su fondo giallo.</p></div></div>
+   <div class="grid2">
+    <form class="card" id="avForm">
+     <h2>Nuovo avviso</h2>
+     <label for="avTit">Titolo</label><input type="text" id="avTit" placeholder="Es. Interruzione energia elettrica" required>
+     <label for="avTx">Testo</label><textarea id="avTx" placeholder="Giorno, orario, vie interessate"></textarea>
+     <p class="note">Scrivi e basta: il testo si impagina da solo e si ingrandisce o rimpicciolisce per leggersi bene da lontano.</p>
+     <div class="row">
+      <div><label for="avDa">Dal</label><input type="date" id="avDa"></div>
+      <div><label for="avA">Al</label><input type="date" id="avA"></div>
+     </div>
+     <button class="btn p" id="avSave" style="width:100%;margin-top:14px">Metti in onda</button>
+    </form>
+    <div class="card"><h2>Avvisi</h2><div id="avList"></div></div>
+   </div>
+   <div class="card" style="margin-top:18px"><h2>Auguri delle feste</h2><p class="note" style="margin-top:-6px">Nel giorno della festa compare da sola la pagina con gli auguri dell'Amministrazione (per Natale anche la vigilia). Le giornate di ricordo hanno una pagina sobria, senza auguri. Premi “Prova” per vederla nell'anteprima. Puoi aggiungere, modificare o togliere qualsiasi giornata.</p>
+    <form id="feForm" class="row" style="align-items:end;margin-bottom:4px">
+     <div><label for="feT">Testo sullo schermo</label><input type="text" id="feT" placeholder="Es. Buona Festa della Mamma" required></div>
+     <div><label for="feD">Giorno</label><input type="date" id="feD" required></div>
+     <div><label for="feTipo">Tipo</label><select id="feTipo"><option value="auguri">Auguri</option><option value="ricordo">Giornata di ricordo</option></select></div>
+     <div><label for="feP">Giorni prima</label><input type="number" id="feP" min="0" max="7" value="0"></div>
+     <div><label style="display:flex;gap:8px;align-items:center;min-height:44px;margin:0"><input type="checkbox" id="feTri" style="width:20px;height:20px"> Fascia tricolore</label></div>
+     <div><button class="btn p" id="feSave" style="width:100%">Aggiungi</button></div>
+    </form>
+    <p class="note" style="margin:4px 0 8px">Il giorno vale per tutti gli anni. Pasqua e Pasquetta si calcolano da sole.</p>
+    <div id="feste"></div></div>
+   <div class="grid2" style="margin-top:18px">
+    <form class="card" id="fmForm"><h2>Farmacia di turno</h2><p class="note" style="margin-top:-6px">Compare nel giro quando c'è il nome e la pagina è accesa nella Scaletta.</p>
+     <label for="fmN">Nome</label><input type="text" id="fmN" placeholder="Es. Farmacia Centrale">
+     <label for="fmI">Indirizzo</label><input type="text" id="fmI" placeholder="Es. Via Roma 10">
+     <label for="fmO">Orario</label><input type="text" id="fmO" placeholder="Es. aperta fino alle 20:00">
+     <button class="btn p" style="width:100%;margin-top:14px">Salva</button></form>
+    <form class="card" id="rfForm"><h2>Raccolta rifiuti</h2><p class="note" style="margin-top:-6px">Scrivi cosa si ritira in ogni giorno della settimana. Lo schermo mostra da solo i prossimi tre ritiri, a partire da domani.</p>
+     <div id="rfGiorni"></div>
+     <label for="rfNota">Nota sotto</label><input type="text" id="rfNota">
+     <button class="btn p" style="width:100%;margin-top:14px">Salva</button></form>
+   </div>
+  </section>
+
+  <section class="sec" id="s-news">
+   <div class="top"><div><h1>News</h1><p class="sub">GitHub le prende da solo ogni ora: lo schermo non contatta mai i siti, quindi nessun blocco dell'IP.</p></div></div>
+   <div class="grid2">
+    <div class="card">
+     <h2>Paesi vicini</h2>
+     <p class="note" style="margin-top:-6px">Le notizie che li nominano passano per prime. Poi Alba, Cuneo e il resto della provincia. Quelle nazionali vengono scartate.</p>
+     <div class="chips" id="paesi"></div>
+     <form class="addrow" id="paeseForm"><input type="text" id="paeseIn" placeholder="Aggiungi un paese" aria-label="Aggiungi un paese"><button class="btn">Aggiungi</button></form>
+     <h2 style="margin-top:24px">Pagina di apertura</h2>
+     <label for="covT">Titolo</label><input type="text" id="covT">
+     <label for="covS">Sottotitolo</label><input type="text" id="covS">
+     <label for="nNum">Quante notizie nel giro</label><input type="number" id="nNum" min="4" max="15">
+    </div>
+    <div class="card">
+     <h2>Testate</h2>
+     <div id="testate"></div>
+     <p class="note" style="margin:12px 0 0">Le notizie e le foto vere degli articoli si aggiornano da sole ogni ora. Qui vedi se ogni testata risponde.</p>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" id="s-scaletta">
+   <div class="top"><div><h1>Scaletta</h1><p class="sub">Cosa passa, in che ordine e per quanto.</p></div>
+    <div style="text-align:right"><div class="tot" id="tot"></div><div class="note">durata di un giro</div></div></div>
+   <div class="card" id="blocchi"></div>
+   <div class="card" style="margin-top:18px"><h2>Scritte del video del comune</h2><p class="note" style="margin-top:-6px">Le scritte non sono dentro il video: le aggiunge lo schermo sopra le riprese, quindi le cambi quando vuoi. Da che secondo a che secondo, tipo di scritta e testo. “Prova” fa partire il video da quel punto nell'anteprima.</p><div id="cues"></div><button class="btn" id="cueAdd" style="margin-top:12px">+ Aggiungi scritta</button></div>
+  </section>
+
+  <section class="sec" id="s-impostazioni">
+   <div class="top"><div><h1>Impostazioni</h1></div></div>
+   <div class="grid2">
+    <div class="card">
+     <h2>Link da mettere su VNNOX</h2>
+     <div class="code">area30music.github.io/ledwall-sommariva/</div>
+     <p class="note">Lo metti una volta sola. Quando salvi qualcosa qui, lo schermo se ne accorge da solo entro pochi minuti.</p>
+     <h2 style="margin-top:22px">Link della regia</h2>
+     <div class="code">area30music.github.io/ledwall-sommariva/regia/</div>
+     <p class="note">Aggiungila alla schermata Home di iPhone e iPad: si apre come un'app.</p>
+    </div>
+    <div class="card">
+     <h2>Chiave della regia</h2>
+     <form id="keyForm"><label for="key">Chiave (token di GitHub)</label><input type="password" id="key" autocomplete="off" placeholder="github_pat_…">
+     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn p">Salva la chiave</button><button type="button" class="btn" id="keyOut">Togli la chiave da questo dispositivo</button></div></form>
+     <p class="note" id="keyInfo">La inserisci una volta su ogni dispositivo e resta salvata solo lì. Senza chiave la regia si apre ma non può cambiare lo schermo.</p>
+     <h2 style="margin-top:22px">Meteo</h2>
+     <div class="src"><span class="dot" style="background:#1fa35a"></span>Open-Meteo, Sommariva del Bosco<small>ogni 30 min</small></div>
+    </div>
+    <div class="card" style="grid-column:1/-1"><h2>Tema delle feste</h2><p class="note" style="margin-top:-6px">Cambia colori e decorazioni dello schermo. Quando si avvicina una festa te lo propone da solo nell'Anteprima.</p><div class="tm" id="temi"></div></div>
+    <div class="card" style="grid-column:1/-1"><h2>Giorno e notte</h2><p class="note" style="margin:0;font-size:15px">Di giorno lo schermo usa la versione chiara, di notte quella scura, e cambia da solo all'alba e al tramonto di Sommariva (gli orari li prende dal meteo). Dall'Anteprima puoi bloccarlo sempre chiaro o sempre scuro.</p></div>
+    <div class="card" style="grid-column:1/-1"><h2>Se salta internet</h2><p class="note" style="margin:0;font-size:15px">Lo schermo tiene in memoria l'ultima versione buona, video e locandine compresi, e continua a farla girare. Quando la rete torna controlla se è cambiato qualcosa e si aggiorna da solo. Se una sola sezione non risponde, per esempio un sito di news, la salta e va avanti con le altre.</p></div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="full" id="full"><button class="back" id="closeFull">← Regia</button><div class="host" id="fullHost"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script src="../assets/qrcode.min.js"></script>
+<script src="../assets/core.js"></script>
+<script src="../assets/dati.js"></script>
+<script src="../assets/regia.js"></script>
+</body>
+</html>

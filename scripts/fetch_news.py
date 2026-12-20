@@ -1,0 +1,157 @@
+"""Prende le notizie dalle testate locali e sceglie le piu vicine a Sommariva.
+
+Gira su GitHub ogni ora: lo schermo legge solo data/news.json, quindi i siti
+delle testate non vedono mai l'indirizzo del ledwall.
+"""
+import datetime as dt
+import email.utils
+import html
+import json
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+
+FEEDS = [
+    {"name": "TargatoCN", "url": "https://www.targatocn.it/rss.xml", "locale": True},
+    {"name": "Gazzetta d\u2019Alba", "url": "https://www.gazzettadalba.it/feed/", "locale": True},
+    {"name": "IdeaWebTV", "url": "https://www.ideawebtv.it/feed/", "locale": True},
+    {"name": "La Voce di Alba", "url": "https://www.lavocedialba.it/rss.xml", "locale": False},
+]
+UA = "Mozilla/5.0 (compatible; LEDwall-Sommariva/1.0; +https://area30music.github.io/ledwall-sommariva/)"
+NS = {"media": "http://search.yahoo.com/mrss/", "content": "http://purl.org/rss/1.0/modules/content/"}
+
+# zona larga: dopo i paesi vicini
+ZONA = ["alba", "cuneo", "cuneese", "roero", "langhe", "granda", "saluzzo", "mondov", "cherasco", "pocapaglia",
+        "monticello", "santa vittoria", "canale", "baldissero", "montaldo roero", "sanfr", "piobesi", "corneliano",
+        "guarene", "busca", "dronero", "borgo san dalmazzo", "provincia", "carru", "dogliani", "bene vagienna",
+        "cavallermaggiore", "marene", "narzole", "la morra", "barolo", "piemonte"]
+# notizie nazionali da scartare quando non citano la zona
+NAZIONALI = ["italpress", "governo", "camera dei deputati", "senato", "parlamento", "ministro", "ministero",
+             "meloni", "palazzo chigi", "quirinale", "manovra", "ucraina", "russia", "putin", "trump", "gaza",
+             "israele", "bruxelles", "roma,", "milano,", "napoli", "serie a", "champions", "william e kate", "covid"]
+
+def norm(s):
+    s = html.unescape(s or "").lower().replace("\u2019", "'").replace("\u00e8", "e").replace("\u00e9", "e")
+    return re.sub(r"\s+", " ", s)
+
+def strip_tags(s):
+    return re.sub(r"<[^>]+>", " ", html.unescape(s or ""))
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read()
+
+def immagine(item, home):
+    cands = []
+    for e in item.findall("enclosure"):
+        if (e.get("type") or "image").startswith("image"):
+            cands.append(e.get("url"))
+    for tag in ("media:content", "media:thumbnail"):
+        for e in item.findall(tag, NS):
+            cands.append(e.get("url"))
+    for tag in ("description", "content:encoded"):
+        e = item.find(tag, NS) if ":" in tag else item.find(tag)
+        if e is not None and e.text:
+            m = re.search(r'<img[^>]+src=["\']([^"\']+)', html.unescape(e.text))
+            if m:
+                cands.append(m.group(1))
+    for c in cands:
+        if not c:
+            continue
+        c = c.strip()
+        if c.rstrip("/") == home.rstrip("/"):
+            continue
+        if re.search(r"\.(jpe?g|png|webp)(\?|$)", c, re.I) or "image" in c.lower():
+            return c.replace("http://", "https://", 1)
+    return ""
+
+def data_pub(item):
+    for tag in ("pubDate", "{http://purl.org/dc/elements/1.1/}date"):
+        e = item.find(tag)
+        if e is not None and e.text:
+            try:
+                d = email.utils.parsedate_to_datetime(e.text.strip())
+            except Exception:
+                try:
+                    d = dt.datetime.fromisoformat(e.text.strip().replace("Z", "+00:00"))
+                except Exception:
+                    continue
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=dt.timezone.utc)
+            return d
+    return dt.datetime.now(dt.timezone.utc)
+
+def main():
+    try:
+        cfg = json.load(open("data/config.json", encoding="utf-8"))
+    except Exception:
+        cfg = {}
+    paesi = cfg.get("paesi") or ["Sommariva del Bosco"]
+    quante = int(cfg.get("nNum") or 10)
+    vicini = set()
+    for p in paesi:
+        n = norm(p)
+        vicini.add(n)
+        first = n.split(" ")[0]
+        if len(first) >= 5:
+            vicini.add(first)
+
+    ora = dt.datetime.now(dt.timezone.utc)
+    tutte, stato = [], []
+    for f in FEEDS:
+        home = re.match(r"https?://[^/]+/", f["url"]).group(0)
+        try:
+            root = ET.fromstring(get(f["url"]))
+            items = root.findall(".//item")[:40]
+            n = 0
+            for it in items:
+                tit = (it.findtext("title") or "").strip()
+                link = (it.findtext("link") or "").strip()
+                if not tit or not link:
+                    continue
+                desc = strip_tags(it.findtext("description") or "")
+                cats = " ".join(c.text or "" for c in it.findall("category"))
+                testo = norm(tit + " " + desc + " " + cats + " " + link)
+                quando = data_pub(it)
+                if (ora - quando).days > 4:
+                    continue
+                if any(v in testo for v in vicini):
+                    punti = 3
+                elif any(z in testo for z in ZONA):
+                    punti = 2
+                elif any(x in testo for x in NAZIONALI):
+                    continue
+                else:
+                    punti = 1 if f["locale"] else 0
+                if punti == 0:
+                    continue
+                tutte.append({"source": f["name"], "title": html.unescape(tit), "link": link,
+                              "image": immagine(it, home), "date": quando.isoformat(), "score": punti})
+                n += 1
+            stato.append({"name": f["name"], "ok": True, "count": n, "time": ora.isoformat()})
+        except Exception as e:
+            stato.append({"name": f["name"], "ok": False, "error": str(e)[:120], "time": ora.isoformat()})
+
+    viste, scelte, per_fonte = set(), [], {}
+    tutte.sort(key=lambda x: (x["score"], x["date"]), reverse=True)
+    for giro in (4, 99):  # prima al massimo 4 per testata, poi si riempie
+        for n in tutte:
+            k = norm(n["title"])[:80]
+            if k in viste or per_fonte.get(n["source"], 0) >= giro:
+                continue
+            viste.add(k)
+            per_fonte[n["source"]] = per_fonte.get(n["source"], 0) + 1
+            scelte.append(n)
+            if len(scelte) >= quante:
+                break
+        if len(scelte) >= quante:
+            break
+
+    if scelte:  # se tutte le testate falliscono, si tiene il file vecchio
+        json.dump(scelte, open("data/news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(stato, open("data/news-status.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{len(scelte)} notizie scelte su {len(tutte)}")
+
+if __name__ == "__main__":
+    main()
