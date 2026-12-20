@@ -269,7 +269,7 @@
   {
    "id": "farmacia",
    "nome": "Farmacia di turno",
-   "on": false,
+   "on": true,
    "dur": 12
   },
   {

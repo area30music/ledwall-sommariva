@@ -230,3 +230,11 @@
 /* pagina schermo intero */
 html.schermo,html.schermo body{margin:0;height:100%;background:#000;overflow:hidden}
 .nodata{position:absolute;inset:0;display:grid;place-items:center;font:700 18px 'Hanken Grotesk',sans-serif;color:#fff;background:#1d12a8}
+
+.fm .ft{min-width:0}
+.fm .pa{display:flex;align-items:center;gap:8px;font:800 22px 'Hanken Grotesk',sans-serif;margin-top:4px}
+.fm .pa svg{width:22px;height:22px;flex:none}
+.fm .or{font:800 19px 'Hanken Grotesk',sans-serif;color:#ffe08a;margin-top:6px}
+.fm .nx{font:700 15px 'Hanken Grotesk',sans-serif;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff40}
+.fm .fo{position:absolute;right:12px;bottom:8px;font:600 10px 'Hanken Grotesk',sans-serif;opacity:.7}
+.fm b{font-size:32px}

@@ -1,0 +1,36 @@
+name: Aggiorna farmacie di turno
+
+on:
+  schedule:
+    - cron: '23 4 * * *'   # ogni mattina
+  push:
+    paths:
+      - 'media/farmacie/**'  # quando carichi un calendario nuovo dalla regia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: farmacie
+  cancel-in-progress: false
+
+jobs:
+  farmacie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pdfplumber==0.11.4
+      - name: Leggi i turni
+        run: python scripts/farmacie.py
+      - name: Salva se ci sono novità
+        run: |
+          git config user.name 'LEDwall Farmacie'
+          git config user.email 'farmacie-bot@users.noreply.github.com'
+          git add data/farmacie.json media/farmacie
+          if git diff --staged --quiet; then echo "Nessuna novità"; exit 0; fi
+          git commit -m "Farmacie di turno aggiornate"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

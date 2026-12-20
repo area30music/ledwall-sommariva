@@ -32,6 +32,7 @@
 
  <main>
   <div class="sug" id="ro" hidden style="background:#ffe1e1;color:#7a0000"><span>Sola lettura: per salvare le modifiche inserisci la chiave in Impostazioni.</span><button class="btn s p" id="roGo">Vai alle impostazioni</button></div>
+  <div class="sug" id="fmAlert" hidden><span></span><button class="btn s p" id="fmGo">Sistema</button></div>
   <section class="sec on" id="s-anteprima">
    <div class="top"><div><h1>Cosa c'è sullo schermo</h1><p class="sub">Anteprima dal vivo del ledwall in piazza, 624 × 416</p></div>
     <button class="btn g" id="openFull">Apri lo schermo come su VNNOX</button></div>
@@ -115,11 +116,13 @@
     <p class="note" style="margin:4px 0 8px">Il giorno vale per tutti gli anni. Pasqua e Pasquetta si calcolano da sole.</p>
     <div id="feste"></div></div>
    <div class="grid2" style="margin-top:18px">
-    <form class="card" id="fmForm"><h2>Farmacia di turno</h2><p class="note" style="margin-top:-6px">Compare nel giro quando c'è il nome e la pagina è accesa nella Scaletta.</p>
-     <label for="fmN">Nome</label><input type="text" id="fmN" placeholder="Es. Farmacia Centrale">
-     <label for="fmI">Indirizzo</label><input type="text" id="fmI" placeholder="Es. Via Roma 10">
-     <label for="fmO">Orario</label><input type="text" id="fmO" placeholder="Es. aperta fino alle 20:00">
-     <button class="btn p" style="width:100%;margin-top:14px">Salva</button></form>
+    <div class="card" id="fmCard"><h2>Farmacia di turno</h2>
+     <p class="note" style="margin-top:-6px">In automatico dal calendario ufficiale dell'Ordine dei Farmacisti della Provincia di Cuneo, solo zona Bra. Di giorno il turno di Bra, dalle 19:30 il turno di notte. Ogni mattina controllo da solo se è uscito il calendario nuovo.</p>
+     <div id="fmStato"></div>
+     <a class="btn" href="https://www.ordinefarmacisti.it/turni-farmacie.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:12px">Apri la pagina dei turni dell'Ordine</a>
+     <p class="note">Lì scegli il calendario «ALBA-BRA» più recente e lo scarichi.</p>
+     <label class="drop"><input type="file" id="fmFile" accept="application/pdf"><span id="fmTx">Carica il calendario nuovo (PDF zona Alba-Bra)</span></label>
+    </div>
     <form class="card" id="rfForm"><h2>Raccolta rifiuti</h2><p class="note" style="margin-top:-6px">Scrivi cosa si ritira in ogni giorno della settimana. Lo schermo mostra da solo i prossimi tre ritiri, a partire da domani.</p>
      <div id="rfGiorni"></div>
      <label for="rfNota">Nota sotto</label><input type="text" id="rfNota">

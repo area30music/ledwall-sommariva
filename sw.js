@@ -3,7 +3,7 @@
    - video, foto, font: prima la copia salvata, poi la rete (e la salva) */
 const C = 'ledwall-v1';
 const SHELL = ['./', 'index.html', 'assets/screen.css', 'assets/core.js', 'assets/dati.js', 'assets/qrcode.min.js',
- 'data/config.json', 'data/news.json', 'media/stemma.png', 'media/sfondo-eventi.jpg', 'media/sfondo-news.jpg', 'media/comune.mp4'];
+ 'data/config.json', 'data/news.json', 'data/farmacie.json', 'media/stemma.png', 'media/sfondo-eventi.jpg', 'media/sfondo-news.jpg', 'media/comune.mp4'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

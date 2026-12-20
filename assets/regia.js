@@ -142,12 +142,26 @@ $('#feForm').onsubmit = e => { e.preventDefault(); const v = $('#feD').value; if
 
 /* ---------- farmacia e rifiuti ---------- */
 function renderFmRf() {
- const f = S.farmacia || (S.farmacia = { nome: '', ind: '', orario: '' }); $('#fmN').value = f.nome || ''; $('#fmI').value = f.ind || ''; $('#fmO').value = f.orario || '';
  const r = S.rifiuti || (S.rifiuti = { giorni: {}, nota: '' });
  $('#rfGiorni').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(g => `<label for="rf${g}" style="margin-top:8px">${LW.util.cap(GG[g])}</label><input type="text" id="rf${g}" data-g="${g}" value="${esc(r.giorni[g] || '')}" placeholder="Es. Plastica, Carta, Organico…">`).join('');
  $('#rfNota').value = r.nota || '';
 }
-$('#fmForm').onsubmit = e => { e.preventDefault(); S.farmacia = { nome: $('#fmN').value.trim(), ind: $('#fmI').value.trim(), orario: $('#fmO').value.trim() }; const b = S.blocchi.find(x => x.id === 'farmacia'); if (b && S.farmacia.nome && !b.on) { b.on = true; renderBl(); } dirty(); toast('Farmacia salvata'); };
+let FARM = null;
+async function loadFarm() { try { FARM = await (await fetch('../data/farmacie.json?t=' + Date.now(), { cache: 'no-store' })).json(); LW.setFarmacie(FARM); } catch (e) { FARM = null; } renderFarm(); LW.refresh(); }
+function renderFarm() {
+ const el = $('#fmStato'), al = FARM && FARM.al;
+ if (!al) el.innerHTML = '<p class="note">Nessun calendario letto.</p>';
+ else { const g = FARM.giorni[T()] || {}; el.innerHTML = `<div class="src"><span class="dot" style="background:${al >= T() ? '#1fa35a' : '#d9534f'}"></span>Calendario valido fino al ${nice(al)}</div>` + (g.giorno ? `<div class="src">Oggi di giorno<small>${esc(g.giorno.nome)}, ${esc(g.giorno.paese)}</small></div>` : '') + (g.notte ? `<div class="src">Stanotte<small>${esc(g.notte.nome)}, ${esc(g.notte.paese)}</small></div>` : ''); }
+ const days = al ? Math.round((pd(al) - pd(T())) / 864e5) : -1, A = $('#fmAlert');
+ if (days <= 14) { A.hidden = false; A.querySelector('span').textContent = days < 0 ? 'Il calendario delle farmacie è scaduto: lo schermo non mostra più la farmacia di turno. Carica quello nuovo.' : `Il calendario delle farmacie finisce il ${nice(al)}. Ogni mattina cerco da solo quello nuovo; se non arriva, scaricalo dalla pagina dell'Ordine e caricalo qui.`; } else A.hidden = true;
+}
+$('#fmGo').onclick = () => { go('avvisi'); setTimeout(() => $('#fmCard').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); };
+$('#fmFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!token) { toast('Per caricare il calendario serve la chiave'); return; }
+ $('#fmTx').textContent = 'Carico ' + f.name + '…';
+ try { const data = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(f); });
+  await gh('media/farmacie/regia-' + Date.now() + '.pdf', { method: 'PUT', body: JSON.stringify({ message: 'Regia: nuovo calendario farmacie', content: data, branch: BRANCH }) });
+  $('#fmTx').textContent = 'Caricato. Tra qualche minuto lo leggo e la farmacia si aggiorna da sola.'; toast('Calendario caricato'); }
+ catch (er) { $('#fmTx').textContent = 'Caricamento non riuscito, riprova'; } };
 $('#rfForm').onsubmit = e => { e.preventDefault(); const g = {}; $$('#rfGiorni input').forEach(i => { if (i.value.trim()) g[i.dataset.g] = i.value.trim(); }); S.rifiuti = { giorni: g, nota: $('#rfNota').value.trim() }; const b = S.blocchi.find(x => x.id === 'rifiuti'); if (b && Object.keys(g).length && !b.on) { b.on = true; renderBl(); } dirty(); toast('Calendario salvato'); };
 
 /* ---------- news ---------- */
@@ -212,6 +226,6 @@ LW.init({ el, base: '../', onSlide: renderList });
  await load();
  try { NEWS = await (await fetch('../data/news.json?t=' + Date.now(), { cache: 'no-store' })).json(); LW.setNews(NEWS); } catch (e) {}
  LWDati.meteo().then(m => { LW.setMeteo(m); LW.refresh(); });
- all(); fit();
+ all(); fit(); loadFarm();
 })();
 })();
