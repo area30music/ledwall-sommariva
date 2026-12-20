@@ -1,7 +1,7 @@
 /* LEDwall Sommariva - motore dello schermo (usato da schermo e regia) */
 window.LW = (function () {
 'use strict';
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0');
 const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const pd = s => { const [a, b, c] = String(s).split('-').map(Number); return new Date(a, b - 1, c); };
@@ -175,7 +175,7 @@ function show(i) {
  if (!SL.length) { stage.innerHTML = '<div class="sl in"><div class="nodata">Comune di Sommariva del Bosco</div></div>'; onEmpty(); onSlide(SL, 0); return; }
  idx = (i + SL.length) % SL.length; t0 = performance.now();
  const old = stage.querySelector('.sl.in');
- [...stage.children].forEach(c => { if (c !== old) c.remove(); });
+ Array.prototype.slice.call(stage.children).forEach(c => { if (c !== old) c.remove(); });
  if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 750); sweep.classList.remove('go'); void sweep.offsetWidth; sweep.classList.add('go'); }
  stage.insertAdjacentHTML('beforeend', html(SL[idx])); const nw = stage.lastElementChild;
  const v = nw.querySelector('video'); if (v) { v.addEventListener('error', () => { if (SL[idx] && stage.lastElementChild === nw) show(idx + 1); }, { once: true }); }

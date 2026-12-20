@@ -8,13 +8,21 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/screen.css?v=2612202321">
+<link rel="stylesheet" href="assets/screen.css?v=2612202332">
 </head>
 <body>
 <div id="scr"></div>
-<script src="assets/qrcode.min.js?v=2612202321"></script>
-<script src="assets/core.js?v=2612202321"></script>
-<script src="assets/dati.js?v=2612202321"></script>
+<script>
+/* se qualcosa non parte sul lettore, scrive l'errore sullo schermo invece di restare nero */
+window.onerror = function (msg, src, line) {
+  var d = document.getElementById('lwerr');
+  if (!d) { d = document.createElement('div'); d.id = 'lwerr'; d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00;color:#fff;font:14px sans-serif;padding:6px 10px'; document.body.appendChild(d); }
+  d.textContent = 'Errore: ' + msg + ' (' + String(src || '').split('/').pop() + ':' + line + ') - ' + navigator.userAgent;
+};
+</script>
+<script src="assets/qrcode.min.js?v=2612202332"></script>
+<script src="assets/core.js?v=2612202332"></script>
+<script src="assets/dati.js?v=2612202332"></script>
 <script>
 /* Pagina dello schermo: questo è il link da mettere su VNNOX. */
 (function () {
