@@ -235,6 +235,9 @@ document.addEventListener('visibilitychange', async () => {
  try { const j = await gh('data/config.json'); if (j.sha !== sha) { sha = j.sha; S = JSON.parse(unb64(j.content)); all(); } } catch (e) {}
  loadFarm(); loadRif();
 });
+/* versione nuova del sito: la regia si ricarica da sola se non stai modificando */
+const VER = (document.querySelector('script[src*="regia.js"]').src.match(/v=(\d+)/) || [])[1];
+setInterval(async () => { try { const v = (await (await fetch('../versione.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && VER && v !== VER && !saving && !$('#stato').textContent.startsWith('…') && !document.activeElement.matches('input,textarea,select')) location.reload(); } catch (e) {} }, 5 * 60 * 1000);
 /* ---------- avvio ---------- */
 function all() {
  LW.setState(S); renderEv(); renderAv(); renderFeste(); renderFmRf(); renderNews(); renderBl(); renderCues(); renderTema(); renderDn(); keyInfo();
