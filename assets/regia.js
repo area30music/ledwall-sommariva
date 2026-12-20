@@ -142,8 +142,6 @@ $('#feForm').onsubmit = e => { e.preventDefault(); const v = $('#feD').value; if
 
 /* ---------- farmacia e rifiuti ---------- */
 function renderFmRf() {
- const r = S.rifiuti || (S.rifiuti = { nota: '' });
- $('#rfNota').value = r.nota || '';
 }
 let FARM = null;
 async function loadFarm() { try { FARM = await (await fetch('../data/farmacie.json?t=' + Date.now(), { cache: 'no-store' })).json(); LW.setFarmacie(FARM); } catch (e) { FARM = null; } renderFarm(); LW.refresh(); }
@@ -161,7 +159,7 @@ $('#fmFile').onchange = async e => { const f = e.target.files[0]; if (!f) return
   await gh('media/farmacie/regia-' + Date.now() + '.pdf', { method: 'PUT', body: JSON.stringify({ message: 'Regia: nuovo calendario farmacie', content: data, branch: BRANCH }) });
   $('#fmTx').textContent = 'Caricato. Tra qualche minuto lo leggo e la farmacia si aggiorna da sola.'; toast('Calendario caricato'); }
  catch (er) { $('#fmTx').textContent = 'Caricamento non riuscito, riprova'; } };
-$('#rfForm').onsubmit = e => { e.preventDefault(); S.rifiuti = Object.assign(S.rifiuti || {}, { nota: $('#rfNota').value.trim() }); dirty(); toast('Nota salvata'); };
+$('#rfForm').onsubmit = e => e.preventDefault();
 let RIF = null;
 async function loadRif() { try { RIF = await (await fetch('../data/rifiuti.json?t=' + Date.now(), { cache: 'no-store' })).json(); LW.setRifiuti(RIF); } catch (e) { RIF = null; }
  const al = RIF && RIF.al, el = $('#rfStato');

@@ -244,3 +244,16 @@ html.schermo,html.schermo body{margin:0;height:100%;background:#000;overflow:hid
 .rf .bin{display:flex;flex-direction:column;justify-content:center;min-height:118px}
 .rf .bin small{font-size:14px}
 .rf .sw2{display:flex;gap:4px;justify-content:center;margin-bottom:6px}.rf .sw2 i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+
+/* raccolta rifiuti: domani in grande */
+.rf2{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 28px;background:linear-gradient(160deg,#164a86,#0d2f5a)}
+.rf2 .k{font:900 16px 'Hanken Grotesk',sans-serif;letter-spacing:.12em;color:#a8d4ff}
+.rf2 .hero{display:flex;align-items:center;gap:20px}
+.rf2 .bins2{display:flex;gap:8px;flex:none}
+.rf2 .bb{width:92px;height:110px;--an:pop}.rf2 .bb svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px #0006)}
+.rf2 .nm{font-size:42px;font-weight:900;line-height:1.05}
+.rf2 .when{font:800 20px/1.25 'Hanken Grotesk',sans-serif;color:#ffe08a;margin-top:10px}
+.rf2 .next{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:800 16px 'Hanken Grotesk',sans-serif;border-top:1px solid #ffffff33;padding-top:14px}
+.rf2 .pl{opacity:.8}
+.rf2 .ch{display:inline-flex;align-items:center;gap:7px;background:#ffffff1a;padding:6px 12px;border-radius:99px}
+.rf2 .ch i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 2px #fff}
