@@ -4,6 +4,10 @@ Gira su GitHub ogni ora: lo schermo legge solo data/news.json, quindi i siti
 delle testate non vedono mai l'indirizzo del ledwall.
 """
 import datetime as dt
+import glob
+import hashlib
+import io
+import os
 import email.utils
 import html
 import json
@@ -173,6 +177,37 @@ def main():
             og = og_image(n["link"])
             if og:
                 n["image"] = grande(og)
+
+    # le foto si scaricano qui e si salvano nel sito: alcuni giornali bloccano
+    # le immagini mostrate da altri siti, e cosi restano anche senza internet
+    os.makedirs("media/news", exist_ok=True)
+    usate = set()
+    for n in scelte:
+        src = n.get("image") or ""
+        n["orig"] = src
+        n["image"] = ""
+        if not src:
+            continue
+        nome = "media/news/" + hashlib.sha1(src.encode()).hexdigest()[:16] + ".jpg"
+        if not os.path.exists(nome):
+            try:
+                req = urllib.request.Request(src, headers={"User-Agent": UA, "Referer": n["link"]})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    dati = r.read(8_000_000)
+                from PIL import Image
+                im = Image.open(io.BytesIO(dati)).convert("RGB")
+                if im.width < 200 or im.height < 120:
+                    continue
+                im.thumbnail((900, 900))
+                im.save(nome, "JPEG", quality=80, optimize=True)
+            except Exception as e:
+                print("foto non scaricata:", src[:80], e)
+                continue
+        n["image"] = nome
+        usate.add(nome)
+    for vecchia in glob.glob("media/news/*.jpg"):
+        if vecchia not in usate:
+            os.remove(vecchia)
 
     if scelte:  # se tutte le testate falliscono, si tiene il file vecchio
         json.dump(scelte, open("data/news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
