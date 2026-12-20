@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 * * * *'   # ogni ora
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/fetch_news.py'
+      - '.github/workflows/news.yml'
+      - 'data/config.json'
 
 permissions:
   contents: write
