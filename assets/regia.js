@@ -220,6 +220,12 @@ $('#keyForm').onsubmit = async e => { e.preventDefault(); const v = $('#key').va
 $('#keyOut').onclick = () => { try { localStorage.removeItem('lw_token'); } catch (e) {} token = ''; stato('ro'); keyInfo(); toast('Chiave tolta da questo dispositivo'); };
 function keyInfo() { $('#keyInfo').textContent = token ? 'Chiave salvata su questo dispositivo. Le modifiche vanno sullo schermo.' : 'La inserisci una volta su ogni dispositivo e resta salvata solo lì. Senza chiave la regia si apre ma non può cambiare lo schermo.'; }
 
+/* quando torni sulla regia, ricarica i dati più recenti (così non sovrascrivi modifiche fatte altrove) */
+document.addEventListener('visibilitychange', async () => {
+ if (document.visibilityState !== 'visible' || !token || saving || saveT && $('#stato').textContent.startsWith('…')) return;
+ try { const j = await gh('data/config.json'); if (j.sha !== sha) { sha = j.sha; S = JSON.parse(unb64(j.content)); all(); } } catch (e) {}
+ loadFarm(); loadRif();
+});
 /* ---------- avvio ---------- */
 function all() {
  LW.setState(S); renderEv(); renderAv(); renderFeste(); renderFmRf(); renderNews(); renderBl(); renderCues(); renderTema(); keyInfo();
