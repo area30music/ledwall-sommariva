@@ -195,7 +195,8 @@ function clock() { const d = new Date(); scr.querySelector('.ckT').innerHTML = p
 function applyTema() { const t = S.tema || 'none', T0 = TEMI.find(x => x[0] === t) || TEMI[0]; if (scr.dataset.tema === t || (t === 'none' && !scr.dataset.tema && deco.dataset.t === t)) return;
  deco.dataset.t = t; if (t === 'none') delete scr.dataset.tema; else scr.dataset.tema = t; scr.style.setProperty('--tm', T0[3]);
  const P = PART[t] || []; deco.innerHTML = P.length ? Array.from({ length: t === 'natale' ? 20 : 13 }, (_, i) => { const p = P[i % P.length]; return `<i class="${p[2] || ''}" style="left:${Math.random() * 100}%;${p[1] ? `color:${p[1]};` : ''}font-size:${(p[0].length > 4 ? 18 : 10) + Math.random() * 14}px;animation-duration:${7 + Math.random() * 8}s;animation-delay:-${Math.random() * 14}s">${p[0]}</i>`; }).join('') : ''; }
-function isDay() { const now = new Date(); if (MET && MET.sunrise && MET.sunset && MET.sunDay === T()) { return now >= new Date(MET.sunrise) && now < new Date(MET.sunset); } const h = now.getHours(); return h >= 8 && h < 17; }
+function isDay() { const now = new Date(), O = S && S.orari;
+ if (O && O.mode === 'fissi' && O.chiaro && O.scuro) { const m = now.getHours() * 60 + now.getMinutes(), hm = t => { const p = t.split(':'); return +p[0] * 60 + +p[1]; }; const a = hm(O.chiaro), b = hm(O.scuro); return a < b ? m >= a && m < b : m >= a || m < b; } if (MET && MET.sunrise && MET.sunset && MET.sunDay === T()) { return now >= new Date(MET.sunrise) && now < new Date(MET.sunset); } const h = now.getHours(); return h >= 8 && h < 17; }
 function applyLook() { const L = S.look || 'auto', day = L === 'giorno' || (L === 'auto' && isDay()); scr.classList.toggle('giorno', day); if (MET) MET.night = !day; updChiaro(); }
 
 function init(opt) {

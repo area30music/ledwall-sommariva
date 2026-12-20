@@ -13,8 +13,8 @@
 <link rel="icon" href="../media/stemma.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/regia.css?v=2612202332">
-<link rel="stylesheet" href="../assets/screen.css?v=2612202332">
+<link rel="stylesheet" href="../assets/regia.css?v=2612202335">
+<link rel="stylesheet" href="../assets/screen.css?v=2612202335">
 <style>body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.btn:disabled{opacity:.6}</style>
 </head>
 <body>
@@ -179,7 +179,11 @@
      <div class="src"><span class="dot" style="background:#1fa35a"></span>Open-Meteo, Sommariva del Bosco<small>ogni 30 min</small></div>
     </div>
     <div class="card" style="grid-column:1/-1"><h2>Tema delle feste</h2><p class="note" style="margin-top:-6px">Cambia colori e decorazioni dello schermo. Quando si avvicina una festa te lo propone da solo nell'Anteprima.</p><div class="tm" id="temi"></div></div>
-    <div class="card" style="grid-column:1/-1"><h2>Giorno e notte</h2><p class="note" style="margin:0;font-size:15px">Di giorno lo schermo usa la versione chiara, di notte quella scura, e cambia da solo all'alba e al tramonto di Sommariva (gli orari li prende dal meteo). Dall'Anteprima puoi bloccarlo sempre chiaro o sempre scuro.</p></div>
+    <form class="card" id="dnForm" style="grid-column:1/-1"><h2>Giorno e notte</h2><p class="note" style="margin-top:-6px">Di giorno lo schermo usa la versione chiara, di notte quella scura. Scegli quando cambia.</p>
+     <div class="seg" id="dnMode"><button type="button" data-m="sole" aria-pressed="true"><b>Automatico</b><span>all'alba e al tramonto di Sommariva</span></button><button type="button" data-m="fissi" aria-pressed="false"><b>Orari fissi</b><span>decidi tu le ore</span></button></div>
+     <div class="row" id="dnOre"><div><label for="dnChiaro">Diventa chiaro alle</label><input type="time" id="dnChiaro"></div><div><label for="dnScuro">Diventa scuro alle</label><input type="time" id="dnScuro"></div></div>
+     <p class="note" id="dnInfo"></p>
+     <button class="btn p" style="margin-top:6px">Salva</button></form>
     <div class="card" style="grid-column:1/-1"><h2>Se salta internet</h2><p class="note" style="margin:0;font-size:15px">Lo schermo tiene in memoria l'ultima versione buona, video e locandine compresi, e continua a farla girare. Quando la rete torna controlla se è cambiato qualcosa e si aggiorna da solo. Se una sola sezione non risponde, per esempio un sito di news, la salta e va avanti con le altre.</p></div>
    </div>
   </section>
@@ -190,9 +194,9 @@
 <div class="toast" id="toast" role="status"></div>
 
 
-<script src="../assets/qrcode.min.js?v=2612202332"></script>
-<script src="../assets/core.js?v=2612202332"></script>
-<script src="../assets/dati.js?v=2612202332"></script>
-<script src="../assets/regia.js?v=2612202332"></script>
+<script src="../assets/qrcode.min.js?v=2612202335"></script>
+<script src="../assets/core.js?v=2612202335"></script>
+<script src="../assets/dati.js?v=2612202335"></script>
+<script src="../assets/regia.js?v=2612202335"></script>
 </body>
 </html>

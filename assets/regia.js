@@ -212,6 +212,15 @@ $('#sugOk').onclick = () => { setTema($('#sug').dataset.t); toast('Tema attivato
 $('#sugNo').onclick = () => { renderTema.no = true; renderTema(); };
 $('#look').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { S.look = b.dataset.l; renderTema(); dirty(); } };
 
+/* ---------- giorno e notte ---------- */
+let dnMode = 'sole';
+function renderDn() { const O = S.orari || { mode: 'sole', chiaro: '07:30', scuro: '17:30' }; dnMode = O.mode || 'sole';
+ $$('#dnMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === dnMode)); $('#dnOre').hidden = dnMode !== 'fissi';
+ $('#dnChiaro').value = O.chiaro || '07:30'; $('#dnScuro').value = O.scuro || '17:30';
+ $('#dnInfo').textContent = dnMode === 'fissi' ? 'Chiaro dalle ' + $('#dnChiaro').value + ', scuro dalle ' + $('#dnScuro').value + '.' : 'Oggi cambia all\u2019alba e al tramonto, calcolati dal meteo. Dall\u2019Anteprima puoi anche bloccarlo sempre chiaro o sempre scuro.'; }
+$$('#dnMode button').forEach(b => b.onclick = () => { dnMode = b.dataset.m; $$('#dnMode button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#dnOre').hidden = dnMode !== 'fissi'; $('#dnInfo').textContent = dnMode === 'fissi' ? 'Scegli le ore e premi Salva.' : 'Cambia all\u2019alba e al tramonto, calcolati dal meteo.'; });
+$('#dnForm').onsubmit = e => { e.preventDefault(); S.orari = { mode: dnMode, chiaro: $('#dnChiaro').value || '07:30', scuro: $('#dnScuro').value || '17:30' }; if (S.look !== 'auto') S.look = 'auto'; renderDn(); renderTema(); dirty(); toast('Orari salvati'); };
+
 /* ---------- chiave ---------- */
 $('#keyForm').onsubmit = async e => { e.preventDefault(); const v = $('#key').value.trim(); if (!v) return; token = v;
  try { const j = await gh('data/config.json'); sha = j.sha; try { localStorage.setItem('lw_token', v); } catch (er) {} $('#key').value = ''; stato('ok'); keyInfo(); toast('Chiave salvata su questo dispositivo');
@@ -228,7 +237,7 @@ document.addEventListener('visibilitychange', async () => {
 });
 /* ---------- avvio ---------- */
 function all() {
- LW.setState(S); renderEv(); renderAv(); renderFeste(); renderFmRf(); renderNews(); renderBl(); renderCues(); renderTema(); keyInfo();
+ LW.setState(S); renderEv(); renderAv(); renderFeste(); renderFmRf(); renderNews(); renderBl(); renderCues(); renderTema(); renderDn(); keyInfo();
  $('#covT').value = S.cover.t; $('#covS').value = S.cover.s; $('#nNum').value = S.nNum || 10; LW.refresh();
 }
 $('#avDa').value = T(); $('#avA').value = addD(T(), 2);
