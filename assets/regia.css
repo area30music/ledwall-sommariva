@@ -112,3 +112,26 @@ body.fs .full{display:grid}body.fs .app{display:none}
  .grid2{grid-template-columns:minmax(0,1fr)}
 }
 
+
+/* iPhone: i campi data e ora di Safari tendono a uscire dal riquadro */
+input,select,textarea{max-width:100%}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;width:100%;line-height:1.2;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
+.row{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+.card{overflow:hidden}
+.drop img{max-width:100%}
+@media(max-width:600px){
+ .card{padding:14px}
+ main{padding-left:12px;padding-right:12px}
+ .seg button{flex:1 1 100%}
+ .ev{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}
+ .ev .th{width:52px;height:52px}
+ .ev .x{width:38px;height:38px}
+ .blk{gap:8px}
+ .blk .n{flex:1 1 100%}
+ #feForm{grid-template-columns:1fr 1fr}
+ #feForm>div:first-child,#feForm>div:last-child{grid-column:1/-1}
+ .pvctl .now{flex:1 1 100%}
+}
+@media(max-width:600px){.sug{font-size:13px;padding:10px 12px;margin-bottom:12px}.sug .btn{min-height:34px}}
