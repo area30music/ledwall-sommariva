@@ -75,10 +75,8 @@ const festeOggi = () => (S.feste || []).filter(f => f.on && [0, 1].some(k => { c
 function festa() { const d = new Date(), y = d.getFullYear(), md = (d.getMonth() + 1) * 100 + d.getDate();
  if (md >= 1201 || md <= 106) return ['natale', 'Natale']; if (md >= 1020 && md <= 1101) return ['halloween', 'Halloween']; if (md >= 429 && md <= 506) return ['patronale', 'la festa patronale'];
  const diff = (pasqua(y) - new Date(y, d.getMonth(), d.getDate())) / 864e5; if (diff >= -1 && diff <= 14) return ['pasqua', 'Pasqua']; return null; }
-/* in onda dal giorno scelto; l'ultimo giorno, se è quello dell'evento, fino all'ora di inizio */
-const onAir = e => { const fine = e.a || e.data; if (T() < (e.da || addD(e.data, -7)) || T() > fine) return false;
- if (T() === fine && fine === e.data && e.ora) { const n = new Date(), p = e.ora.split(':'); return n.getHours() * 60 + n.getMinutes() < +p[0] * 60 + +p[1]; }
- return true; };
+/* in onda dal giorno scelto fino a fine giornata dell'ultimo giorno */
+const onAir = e => T() >= (e.da || addD(e.data, -7)) && T() <= (e.a || e.data);
 const evOn = () => (S.events || []).filter(onAir).sort((x, y) => (x.data + (x.ora || '')).localeCompare(y.data + (y.ora || '')));
 const FEST = ['01-01','01-06','04-25','05-01','06-02','08-15','11-01','12-08','12-25','12-26'];
 function festivo(s) { const d = pd(s); if (d.getDay() === 0 || FEST.includes(s.slice(5))) return true; const p = pasqua(d.getFullYear()); p.setDate(p.getDate() + 1); return ymd(p) === s; }

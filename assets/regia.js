@@ -102,7 +102,7 @@ $('#evForm').onsubmit = async e => { e.preventDefault(); const data = $('#evData
  btn.disabled = false; btn.textContent = 'Metti in onda'; };
 function renderEv() {
  const l = [...S.events].sort((a, b) => a.data.localeCompare(b.data));
- $('#evList').innerHTML = l.length ? l.map(e => { const end = e.a || e.data, st = T() > end || (T() === end && !LW.onAir(e)) ? ['t-old', 'Finito'] : LW.onAir(e) ? ['t-on', 'In onda fino al ' + short(end) + (end === e.data && e.ora ? ' ore ' + e.ora : '')] : ['t-next', 'Dal ' + short(e.da || addD(e.data, -7))];
+ $('#evList').innerHTML = l.length ? l.map(e => { const end = e.a || e.data, st = T() > end ? ['t-old', 'Finito'] : LW.onAir(e) ? ['t-on', 'In onda fino al ' + short(end)] : ['t-next', 'Dal ' + short(e.da || addD(e.data, -7))];
   const th = e.tipo !== 'vid' && e.img ? `style="background-image:url('${e.img.startsWith('blob:') ? e.img : '../' + e.img}')"` : '';
   return `<div class="ev"><div class="th" ${th}>${e.tipo === 'vid' ? 'video' : ''}</div><div><b>${esc(e.tit || (e.tipo === 'img' ? 'Immagine' : 'Video'))}</b><small>${esc(nice(e.data))}${e.ora ? ' · ' + esc(e.ora) : ''}${e.lu ? ' · ' + esc(e.lu) : ''}</small><br><span class="tag ${st[0]}">${st[1]}</span></div><div style="display:flex"><button class="x" data-ed="${e.id}" aria-label="Modifica">✎</button><button class="x" data-del="${e.id}" aria-label="Elimina">×</button></div></div>`; }).join('') : '<p class="note">Nessun evento. Caricane uno a sinistra.</p>';
 }
