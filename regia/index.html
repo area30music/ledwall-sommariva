@@ -32,6 +32,7 @@
 
  <main>
   <div class="sug" id="ro" hidden style="background:#ffe1e1;color:#7a0000"><span>Sola lettura: per salvare le modifiche inserisci la chiave in Impostazioni.</span><button class="btn s p" id="roGo">Vai alle impostazioni</button></div>
+  <div class="sug" id="rfAlert" hidden><span></span><button class="btn s p" id="rfGo">Vedi</button></div>
   <div class="sug" id="fmAlert" hidden><span></span><button class="btn s p" id="fmGo">Sistema</button></div>
   <section class="sec on" id="s-anteprima">
    <div class="top"><div><h1>Cosa c'è sullo schermo</h1><p class="sub">Anteprima dal vivo del ledwall in piazza, 624 × 416</p></div>
@@ -123,10 +124,11 @@
      <p class="note">Lì scegli il calendario «ALBA-BRA» più recente e lo scarichi.</p>
      <label class="drop"><input type="file" id="fmFile" accept="application/pdf"><span id="fmTx">Carica il calendario nuovo (PDF zona Alba-Bra)</span></label>
     </div>
-    <form class="card" id="rfForm"><h2>Raccolta rifiuti</h2><p class="note" style="margin-top:-6px">Scrivi cosa si ritira in ogni giorno della settimana. Lo schermo mostra da solo i prossimi tre ritiri, a partire da domani.</p>
-     <div id="rfGiorni"></div>
+    <form class="card" id="rfForm"><h2>Raccolta rifiuti</h2><p class="note" style="margin-top:-6px">Dal calendario CoABSeR di Sommariva, giorno per giorno. Lo schermo mostra i prossimi tre ritiri e la sera prima scrive «Stasera esponi».</p>
+     <div id="rfStato"></div>
      <label for="rfNota">Nota sotto</label><input type="text" id="rfNota">
-     <button class="btn p" style="width:100%;margin-top:14px">Salva</button></form>
+     <button class="btn p" style="width:100%;margin-top:14px">Salva la nota</button>
+     <p class="note">Una volta all'anno, quando arriva il calendario nuovo, mandalo a Claude in chat: va trascritto e caricato.</p></form>
    </div>
   </section>
 

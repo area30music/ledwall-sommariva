@@ -30,9 +30,11 @@
  }
  async function news() { const n = await LWDati.json('data/news.json', 'news'); if (n) { LW.setNews(n); LW.refresh(); } }
  async function farm() { const f = await LWDati.json('data/farmacie.json', 'farmacie'); if (f) { LW.setFarmacie(f); LW.refresh(); } }
+ async function rif() { const r = await LWDati.json('data/rifiuti.json', 'rifiuti'); if (r) { LW.setRifiuti(r); LW.refresh(); } }
  async function meteo() { const m = await LWDati.meteo(); LW.setMeteo(m); LW.refresh(); }
 
- Promise.all([news(), meteo(), farm()]).then(cfg);
+ Promise.all([news(), meteo(), farm(), rif()]).then(cfg);
+ setInterval(rif, 6 * 60 * 60 * 1000);
  setInterval(farm, 30 * 60 * 1000);
  setInterval(cfg, 2 * 60 * 1000);      /* le modifiche della regia arrivano entro pochi minuti */
  setInterval(news, 10 * 60 * 1000);

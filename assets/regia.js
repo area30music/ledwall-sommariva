@@ -142,8 +142,7 @@ $('#feForm').onsubmit = e => { e.preventDefault(); const v = $('#feD').value; if
 
 /* ---------- farmacia e rifiuti ---------- */
 function renderFmRf() {
- const r = S.rifiuti || (S.rifiuti = { giorni: {}, nota: '' });
- $('#rfGiorni').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(g => `<label for="rf${g}" style="margin-top:8px">${LW.util.cap(GG[g])}</label><input type="text" id="rf${g}" data-g="${g}" value="${esc(r.giorni[g] || '')}" placeholder="Es. Plastica, Carta, Organico…">`).join('');
+ const r = S.rifiuti || (S.rifiuti = { nota: '' });
  $('#rfNota').value = r.nota || '';
 }
 let FARM = null;
@@ -162,7 +161,15 @@ $('#fmFile').onchange = async e => { const f = e.target.files[0]; if (!f) return
   await gh('media/farmacie/regia-' + Date.now() + '.pdf', { method: 'PUT', body: JSON.stringify({ message: 'Regia: nuovo calendario farmacie', content: data, branch: BRANCH }) });
   $('#fmTx').textContent = 'Caricato. Tra qualche minuto lo leggo e la farmacia si aggiorna da sola.'; toast('Calendario caricato'); }
  catch (er) { $('#fmTx').textContent = 'Caricamento non riuscito, riprova'; } };
-$('#rfForm').onsubmit = e => { e.preventDefault(); const g = {}; $$('#rfGiorni input').forEach(i => { if (i.value.trim()) g[i.dataset.g] = i.value.trim(); }); S.rifiuti = { giorni: g, nota: $('#rfNota').value.trim() }; const b = S.blocchi.find(x => x.id === 'rifiuti'); if (b && Object.keys(g).length && !b.on) { b.on = true; renderBl(); } dirty(); toast('Calendario salvato'); };
+$('#rfForm').onsubmit = e => { e.preventDefault(); S.rifiuti = Object.assign(S.rifiuti || {}, { nota: $('#rfNota').value.trim() }); dirty(); toast('Nota salvata'); };
+let RIF = null;
+async function loadRif() { try { RIF = await (await fetch('../data/rifiuti.json?t=' + Date.now(), { cache: 'no-store' })).json(); LW.setRifiuti(RIF); } catch (e) { RIF = null; }
+ const al = RIF && RIF.al, el = $('#rfStato');
+ el.innerHTML = al ? `<div class="src"><span class="dot" style="background:${al >= T() ? '#1fa35a' : '#d9534f'}"></span>Calendario fino al ${nice(al)}</div>` + LW.rifiutiProssimi().map(x => `<div class="src">${x.k === 1 ? 'Domani' : LW.util.cap(GG[x.d.getDay()]) + ' ' + x.d.getDate()}<small>${x.tipi ? x.tipi.map(t => LW.RIFN[t] || t).join(' + ') : esc(x.testo)}</small></div>`).join('') : '<p class="note">Nessun calendario caricato.</p>';
+ const days = al ? Math.round((pd(al) - pd(T())) / 864e5) : -1, A = $('#rfAlert');
+ if (days <= 30) { A.hidden = false; A.querySelector('span').textContent = days < 0 ? 'Il calendario dei rifiuti è scaduto: manda quello nuovo a Claude in chat.' : `Il calendario dei rifiuti finisce il ${nice(al)}: quando arriva quello nuovo, mandalo a Claude in chat.`; } else A.hidden = true;
+ LW.refresh(); }
+$('#rfGo').onclick = () => { go('avvisi'); setTimeout(() => $('#rfForm').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); };
 
 /* ---------- news ---------- */
 async function renderNews() {
@@ -226,6 +233,6 @@ LW.init({ el, base: '../', onSlide: renderList });
  await load();
  try { NEWS = await (await fetch('../data/news.json?t=' + Date.now(), { cache: 'no-store' })).json(); LW.setNews(NEWS); } catch (e) {}
  LWDati.meteo().then(m => { LW.setMeteo(m); LW.refresh(); });
- all(); fit(); loadFarm();
+ all(); fit(); loadFarm(); loadRif();
 })();
 })();

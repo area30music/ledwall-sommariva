@@ -189,6 +189,13 @@
   {
    "on": true,
    "tipo": "ricordo",
+   "nome": "1 novembre",
+   "data": "11-01",
+   "testo": "Festa di Ognissanti"
+  },
+  {
+   "on": true,
+   "tipo": "ricordo",
    "nome": "4 novembre",
    "data": "11-04",
    "testo": "Giornata dell’Unità Nazionale e delle Forze Armate",
@@ -230,8 +237,7 @@
   "orario": ""
  },
  "rifiuti": {
-  "giorni": {},
-  "nota": "Esponi i contenitori la sera prima"
+  "nota": "Esponi i rifiuti la sera prima: vanno fuori entro le 6:00 del mattino"
  },
  "blocchi": [
   {
@@ -275,7 +281,7 @@
   {
    "id": "rifiuti",
    "nome": "Raccolta rifiuti",
-   "on": false,
+   "on": true,
    "dur": 10
   }
  ]

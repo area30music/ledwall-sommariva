@@ -166,7 +166,9 @@
 .rf .bins{display:flex;gap:14px}
 .rf .bin{flex:1;border-radius:14px;padding:16px 10px;text-align:center;font:900 22px 'Hanken Grotesk',sans-serif}
 .rf .bin small{display:block;font-size:13px;opacity:.85;font-weight:800;margin-bottom:4px}
-.rf .bin.dom{box-shadow:0 0 0 4px #fff;animation:bounce 1.4s ease-in-out 1.5s infinite}
+.rf .bin.dom{box-shadow:0 0 0 4px #fff}
+.in .rf .bin.dom,.rf.in .bin.dom{animation:rise .85s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*1ms) both,bounce 1.4s ease-in-out 2.2s infinite}
+.out .rf .bin.dom,.rf.out .bin.dom{animation:leave .4s ease-in both}
 /* temi */
 /* auguri delle feste */
 .au{display:grid;place-items:center;text-align:center}
@@ -238,3 +240,7 @@ html.schermo,html.schermo body{margin:0;height:100%;background:#000;overflow:hid
 .fm .nx{font:700 15px 'Hanken Grotesk',sans-serif;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff40}
 .fm .fo{position:absolute;right:12px;bottom:8px;font:600 10px 'Hanken Grotesk',sans-serif;opacity:.7}
 .fm b{font-size:32px}
+
+.rf .bin{display:flex;flex-direction:column;justify-content:center;min-height:118px}
+.rf .bin small{font-size:14px}
+.rf .sw2{display:flex;gap:4px;justify-content:center;margin-bottom:6px}.rf .sw2 i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px #fff}

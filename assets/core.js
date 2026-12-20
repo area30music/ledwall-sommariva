@@ -15,7 +15,7 @@ const short = s => { const d = pd(s); return d.getDate() + ' ' + MESI[d.getMonth
 const W = (t, d0, st = 65) => esc(t).split(/\s+/).filter(Boolean).map((w, i) => `<span class="w a" style="--d:${d0 + i * st};--o:${i * 12}">${w}</span>`).join(' ');
 const words = t => String(t || '').split(/\s+/).filter(Boolean).length;
 
-let S = null, NEWS = [], MET = null, FARM = null, prova = null, base = '', onSlide = () => {}, onEmpty = () => {};
+let S = null, NEWS = [], MET = null, FARM = null, RIF = null, prova = null, base = '', onSlide = () => {}, onEmpty = () => {};
 const OV = {};
 const u = p => !p ? '' : OV[p] ? OV[p] : /^(https?:|data:|blob:)/.test(p) ? p : base + p;
 
@@ -90,9 +90,16 @@ function farmaciaOra() {
  if (S && S.farmacia && S.farmacia.nome) return { tipo: 'manuale', f: { nome: S.farmacia.nome, paese: S.farmacia.ind || '' }, orario: S.farmacia.orario };
  return null;
 }
+const RIFN = { RSU: 'Indifferenziato', CAR: 'Carta', PLA: 'Plastica', ORG: 'Organico', VER: 'Verde', PILE: 'Pile' };
+const RIFC = { RSU: ['#4b505c', '#fff'], CAR: ['#d9dbe0', '#111'], PLA: ['#f6b21b', '#111'], ORG: ['#8a2f1d', '#fff'], VER: ['#1f6b3a', '#fff'], PILE: ['#ef5a24', '#fff'] };
+/* prossimi ritiri: prima delle 6 conta anche oggi, poi da domani */
 function rifiutiProssimi() {
- const g = (S.rifiuti && S.rifiuti.giorni) || {}, out = [];
- for (let k = 1; k <= 14 && out.length < 3; k++) { const d = new Date(); d.setDate(d.getDate() + k); const t = (g[d.getDay()] || '').trim(); if (t) out.push({ d, k, t }); }
+ const out = [], G = RIF && RIF.giorni, early = new Date().getHours() < 6;
+ for (let k = early ? 0 : 1; k <= 21 && out.length < 3; k++) {
+  const d = new Date(); d.setDate(d.getDate() + k); const key = ymd(d);
+  if (G) { const t = G[key]; if (t && t.length) out.push({ d, k, tipi: t }); }
+  else { const g = (S.rifiuti && S.rifiuti.giorni) || {}, t = (g[d.getDay()] || '').trim(); if (t) out.push({ d, k, testo: t }); }
+ }
  return out;
 }
 
@@ -147,8 +154,13 @@ function html(s) {
   const orario = x.tipo === 'notte' ? 'dalle 19:30 alle 8:30' : x.tipo === 'manuale' ? (x.orario || '') : x.fest ? 'aperta dalle 8:30 alle 19:30' : 'di turno dalle 12:30 alle 15:30';
   return `<div class="sl fm"><div class="cr a" style="--d:150"><svg viewBox="0 0 100 100"><rect x="34" y="8" width="32" height="84" rx="6" fill="#fff"/><rect x="8" y="34" width="84" height="32" rx="6" fill="#fff"/></svg></div><div class="ft"><h3 class="a" style="--d:400">${lab}</h3><b>${W(x.f.nome, 550, 90)}</b>${x.f.paese ? `<div class="pa a" style="--d:${650 + words(x.f.nome) * 90};--o:30">${PIN}${esc(x.f.paese)}</div>` : ''}${orario ? `<div class="or a" style="--d:${850 + words(x.f.nome) * 90};--o:50">${esc(orario)}</div>` : ''}${x.notte ? `<div class="nx a" style="--d:${1100 + words(x.f.nome) * 90};--o:70">Stanotte: ${esc(x.notte.nome)}, ${esc(x.notte.paese)}</div>` : ''}${x.tipo !== 'manuale' ? '<div class="fo">Fonte: Ordine dei Farmacisti della Provincia di Cuneo</div>' : ''}</div></div>`; }
  case 'rf': { const L = rifiutiProssimi(), nota = (S.rifiuti && S.rifiuti.nota) || '';
-  const bins = L.map((x, i) => { const c = BIN.find(b => b[0].test(x.t)) || [0, '#8b93a7', '#fff']; const lab = x.k === 1 ? 'Domani, ' + GG[x.d.getDay()] : cap(GG[x.d.getDay()]) + ' ' + x.d.getDate(); return `<div class="bin a${x.k === 1 ? ' dom' : ''}" style="--d:${500 + i * 150};--o:${i * 20};background:${c[1]};color:${c[2]}"><small>${lab}</small>${esc(x.t)}</div>`; }).join('');
-  return `<div class="sl rf"><h3>${W('Raccolta differenziata', 150, 110)}</h3><div class="bins">${bins}</div>${nota ? `<p class="a" style="--d:1050;--o:60;margin:0;font:700 15px 'Hanken Grotesk',sans-serif">${esc(nota)}</p>` : ''}</div>`; }
+  const bins = L.map((x, i) => {
+   const tipi = x.tipi || [x.testo], c0 = x.tipi ? RIFC[x.tipi[x.tipi.length - 1]] || ['#8b93a7', '#fff'] : ((BIN.find(b => b[0].test(x.testo)) || [0, '#8b93a7', '#fff']).slice(1));
+   const nomi = x.tipi ? x.tipi.map(t => RIFN[t] || t).join(' + ') : x.testo;
+   const sw = x.tipi && x.tipi.length > 1 ? `<span class="sw2">${x.tipi.map(t => `<i style="background:${(RIFC[t] || ['#888'])[0]}"></i>`).join('')}</span>` : '';
+   const lab = x.k === 0 ? 'Stamattina entro le 6' : x.k === 1 ? 'Stasera esponi' : cap(GG[x.d.getDay()]) + ' ' + x.d.getDate();
+   return `<div class="bin a${x.k <= 1 ? ' dom' : ''}" style="--d:${500 + i * 150};--o:${i * 20};background:${c0[0]};color:${c0[1]}"><small>${lab}</small>${sw}${esc(nomi)}</div>`; }).join('');
+  return `<div class="sl rf"><h3>${W('Raccolta differenziata', 150, 110)}</h3><div class="bins">${bins}</div>${nota ? `<p class="a" style="--d:1050;--o:60;margin:0;font:700 16px 'Hanken Grotesk',sans-serif">${esc(nota)}</p>` : ''}</div>`; }
  }
  return '<div class="sl"></div>';
 }
@@ -194,6 +206,8 @@ function refresh() { SL = build(); if (idx >= SL.length) idx = 0; if (SL.length 
 return {
  init, setState, refresh,
  setNews(n) { NEWS = Array.isArray(n) ? n : []; },
+ setRifiuti(d) { RIF = d && d.giorni ? d : null; },
+ rifiutiProssimi: () => rifiutiProssimi(), RIFN,
  setFarmacie(d) { FARM = d && d.giorni ? d : null; },
  farmaciaOra: () => farmaciaOra(),
  setMeteo(m) { MET = m; if (S) applyLook(); },
