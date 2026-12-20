@@ -257,3 +257,9 @@ html.schermo,html.schermo body{margin:0;height:100%;background:#000;overflow:hid
 .rf2 .pl{opacity:.8}
 .rf2 .ch{display:inline-flex;align-items:center;gap:7px;background:#ffffff1a;padding:6px 12px;border-radius:99px}
 .rf2 .ch i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+
+/* spazio massimo per i testi che si adattano */
+.nw h4{overflow:hidden;min-height:0;font-size:22px}
+.nw .tx{min-height:0}
+.evs h4{max-height:96px;overflow:hidden}
+.evs .st{max-height:46px;overflow:hidden}
