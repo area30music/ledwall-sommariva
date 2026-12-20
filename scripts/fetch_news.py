@@ -21,9 +21,9 @@ UA = "Mozilla/5.0 (compatible; LEDwall-Sommariva/1.0; +https://area30music.githu
 NS = {"media": "http://search.yahoo.com/mrss/", "content": "http://purl.org/rss/1.0/modules/content/"}
 
 # zona larga: dopo i paesi vicini
-ZONA = ["alba", "cuneo", "cuneese", "roero", "langhe", "granda", "saluzzo", "mondov", "cherasco", "pocapaglia",
-        "monticello", "santa vittoria", "canale", "baldissero", "montaldo roero", "sanfr", "piobesi", "corneliano",
-        "guarene", "busca", "dronero", "borgo san dalmazzo", "provincia", "carru", "dogliani", "bene vagienna",
+ZONA = ["alba", "cuneo", "cuneese", "roero", "langhe", "granda", "saluzzo", "mondovi", "cherasco", "pocapaglia",
+        "monticello", "santa vittoria", "canale", "baldissero", "montaldo roero", "piobesi", "corneliano",
+        "guarene", "busca", "dronero", "borgo san dalmazzo", "provincia", "carru", "carmagnola", "dogliani", "bene vagienna",
         "cavallermaggiore", "marene", "narzole", "la morra", "barolo", "piemonte"]
 # notizie nazionali da scartare quando non citano la zona
 NAZIONALI = ["italpress", "governo", "camera dei deputati", "senato", "parlamento", "ministro", "ministero",
@@ -41,6 +41,24 @@ def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read()
+
+def grande(url):
+    """WordPress mette miniature tipo foto-150x150.jpg: si prende l'originale."""
+    return re.sub(r"-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|webp)(?:\?|$))", "", url, flags=re.I)
+
+def og_image(link):
+    try:
+        pag = get(link)[:400000].decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    for pat in (r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)'):
+        m = re.search(pat, pag, re.I)
+        if m:
+            return html.unescape(m.group(1)).replace("http://", "https://", 1)
+    return ""
+
+def contiene(testo, parola):
+    return re.search(r"(?<![a-z])" + re.escape(parola) + r"(?![a-z])", testo) is not None
 
 def immagine(item, home):
     cands = []
@@ -63,7 +81,7 @@ def immagine(item, home):
         if c.rstrip("/") == home.rstrip("/"):
             continue
         if re.search(r"\.(jpe?g|png|webp)(\?|$)", c, re.I) or "image" in c.lower():
-            return c.replace("http://", "https://", 1)
+            return grande(c.replace("http://", "https://", 1))
     return ""
 
 def data_pub(item):
@@ -112,13 +130,15 @@ def main():
                     continue
                 desc = strip_tags(it.findtext("description") or "")
                 cats = " ".join(c.text or "" for c in it.findall("category"))
-                testo = norm(tit + " " + desc + " " + cats + " " + link)
+                testo = norm(tit + " " + desc + " " + cats)
+                if re.search(r"italpress|adnkronos|ansa\.it", link + " " + cats, re.I):
+                    continue
                 quando = data_pub(it)
                 if (ora - quando).days > 4:
                     continue
-                if any(v in testo for v in vicini):
+                if any(contiene(testo, v) for v in vicini):
                     punti = 3
-                elif any(z in testo for z in ZONA):
+                elif any(contiene(testo, z) for z in ZONA):
                     punti = 2
                 elif any(x in testo for x in NAZIONALI):
                     continue
@@ -137,7 +157,7 @@ def main():
     tutte.sort(key=lambda x: (x["score"], x["date"]), reverse=True)
     for giro in (4, 99):  # prima al massimo 4 per testata, poi si riempie
         for n in tutte:
-            k = norm(n["title"])[:80]
+            k = re.sub(r"[^a-z0-9]", "", norm(n["title"]))[:28]
             if k in viste or per_fonte.get(n["source"], 0) >= giro:
                 continue
             viste.add(k)
@@ -147,6 +167,12 @@ def main():
                 break
         if len(scelte) >= quante:
             break
+
+    for n in scelte:  # foto mancante o piccola: si prende quella dell'articolo
+        if not n["image"] or re.search(r"\d{2,3}x\d{2,3}", n["image"]):
+            og = og_image(n["link"])
+            if og:
+                n["image"] = grande(og)
 
     if scelte:  # se tutte le testate falliscono, si tiene il file vecchio
         json.dump(scelte, open("data/news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
