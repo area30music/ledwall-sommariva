@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/screen.css?v=2612202345">
+<link rel="stylesheet" href="assets/screen.css?v=2612210955">
 </head>
 <body>
 <div id="scr"></div>
@@ -20,9 +20,9 @@ window.onerror = function (msg, src, line) {
   d.textContent = 'Errore: ' + msg + ' (' + String(src || '').split('/').pop() + ':' + line + ') - ' + navigator.userAgent;
 };
 </script>
-<script src="assets/qrcode.min.js?v=2612202345"></script>
-<script src="assets/core.js?v=2612202345"></script>
-<script src="assets/dati.js?v=2612202345"></script>
+<script src="assets/qrcode.min.js?v=2612210955"></script>
+<script src="assets/core.js?v=2612210955"></script>
+<script src="assets/dati.js?v=2612210955"></script>
 <script>
 /* Pagina dello schermo: questo è il link da mettere su VNNOX. */
 (function () {
@@ -50,7 +50,7 @@ window.onerror = function (msg, src, line) {
  setInterval(meteo, 30 * 60 * 1000);
 
  /* quando c'è una versione nuova del sito, si ricarica da sola (solo se internet c'è) */
- var VER = '2612202345';
+ var VER = '2612210955';
  setInterval(function () {
   if (!navigator.onLine) return;
   fetch('versione.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) { v = (v || '').trim(); if (v && v !== VER) location.reload(); }).catch(function () {});

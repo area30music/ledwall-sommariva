@@ -129,7 +129,7 @@ function html(s) {
    if (c.tipo === 'miele') return `<div class="cap lt l2" ${da} data-mi="1"><div class="hx">${HEX}</div><div class="tx"><b class="am">Amél'Amèl</b><i>festival dei mieli</i><span>${t}</span></div></div>`;
    if (c.tipo === 'finale') return `<div class="cap fin" ${da}><img src="${u('media/stemma.png')}" alt=""><b>${t}</b>${z ? `<span>${z}</span>` : ''}</div>`;
    return `<div class="cap lt luogo" ${da}><div class="gd"></div><div class="tx"><b>${t}</b>${z ? `<span>${z}</span>` : ''}</div></div>`; }).join('');
-  return `<div class="sl vc"><video src="${u(S.video || 'media/comune.mp4')}" muted autoplay playsinline preload="auto"></video>${caps}<div class="bee">${BEE}</div></div>`; }
+  return `<div class="sl vc"><video src="${u(S.video || 'media/comune.mp4')}" poster="${u('media/news-1.jpg')}" muted autoplay playsinline preload="auto"></video>${caps}<div class="bee">${BEE}</div></div>`; }
  case 'in': { const rows = s.ev.slice(0, 4).map((e, i) => { const d = pd(e.data); return `<div class="mini a" style="--d:${1500 + i * 180};--o:${i * 40}"><div class="c"><b>${d.getDate()}</b><small>${MESI[d.getMonth()].slice(0, 3).toUpperCase()}</small></div><span>${esc(e.tit || (e.tipo === 'vid' ? 'Video' : 'Evento'))}</span></div>`; }).join('');
   return `<div class="sl intro"><div class="foto" style="background-image:url('${u('media/sfondo-eventi.jpg')}')"></div><div class="vel"></div><div class="l"><h3><span class="a" style="--d:150">Prossimi</span><span class="a" style="--d:650;--o:40">Eventi</span></h3><span class="pill a" style="--d:1250;--o:60">${s.ev.length} appuntament${s.ev.length > 1 ? 'i' : 'o'} in paese</span></div><div class="r">${rows}</div></div>`; }
  case 'ev': { const e = s.e, im = u(e.img);
@@ -178,7 +178,9 @@ function show(i) {
  const old = stage.querySelector('.sl.in');
  Array.prototype.slice.call(stage.children).forEach(c => { if (c !== old) c.remove(); });
  if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 750); sweep.classList.remove('go'); void sweep.offsetWidth; sweep.classList.add('go'); }
- stage.insertAdjacentHTML('beforeend', html(SL[idx])); const nw = stage.lastElementChild;
+ let h; try { h = html(SL[idx]); } catch (err) { h = ''; if (window.onerror) window.onerror(err.message, 'core.js', SL[idx].k); }
+ if (!h || h === '<div class="sl"></div>') { if (!show.skip) { show.skip = 1; show(idx + 1); show.skip = 0; } return; }
+ stage.insertAdjacentHTML('beforeend', h); const nw = stage.lastElementChild;
  const v = nw.querySelector('video'); if (v) { v.addEventListener('error', () => { if (SL[idx] && stage.lastElementChild === nw) show(idx + 1); }, { once: true }); }
  fitText(nw); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitText(nw));
  clearTimeout(inT); inT = setTimeout(() => { nw.classList.add('in'); count(nw); }, old ? 420 : 30);

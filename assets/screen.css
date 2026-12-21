@@ -104,7 +104,7 @@
 .evs .lu{display:flex;align-items:center;margin-top:12px;font-size:16px;font-weight:900}
 .evs .lu svg{width:18px;height:18px;flex:none}
 .full-img{background:#000}
-.full-img .bg{position:absolute;top:-30px;right:-30px;bottom:-30px;left:-30px;background:center/cover;filter:blur(18px) brightness(.5)}
+.full-img .bg{position:absolute;top:-30px;right:-30px;bottom:-30px;left:-30px;background:center/cover;opacity:.35}
 .full-img img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain;animation:kb 30s ease-out both}
 .full-img video{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain}
 /* meteo */
@@ -150,7 +150,7 @@
 .nw .qr{color:#f2a93b}
 /* avviso */
 .av{background:#ffd23f;color:#111;display:flex;flex-direction:column;justify-content:center;padding:0 30px}
-.av::before,.av::after{content:'';position:absolute;left:0;right:0;height:16px;background:linear-gradient(-45deg,#111 25%,#ffd23f 25% 50%,#111 50% 75%,#ffd23f 75%);background-size:32px 32px;animation:stripes 1.6s linear infinite;will-change:background-position}
+.av::before,.av::after{content:'';position:absolute;left:0;right:0;height:16px;background:linear-gradient(-45deg,#111 25%,#ffd23f 25% 50%,#111 50% 75%,#ffd23f 75%);background-size:32px 32px;animation:stripes 1.6s linear infinite;}
 .av::before{top:0}.av::after{bottom:0}
 .av .lb{align-self:flex-start;background:#111;color:#ffd23f;font:900 15px 'Hanken Grotesk',sans-serif;padding:5px 12px;border-radius:6px;letter-spacing:.06em;--an:pop}
 .av h3{font-size:32px;line-height:1.12;margin:0;font-weight:900}
@@ -251,7 +251,7 @@ html.schermo,html.schermo body{margin:0;height:100%;background:#000;overflow:hid
 .rf2 .k{font:900 16px 'Hanken Grotesk',sans-serif;letter-spacing:.12em;color:#a8d4ff}
 .rf2 .hero{display:flex;align-items:center}
 .rf2 .bins2{display:flex;flex:none}
-.rf2 .bb{width:92px;height:110px;--an:pop}.rf2 .bb svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px #0006)}
+.rf2 .bb{width:92px;height:110px;--an:pop}.rf2 .bb svg{width:100%;height:100%}
 .rf2 .nm{font-size:42px;font-weight:900;line-height:1.05}
 .rf2 .when{font:800 20px/1.25 'Hanken Grotesk',sans-serif;color:#ffe08a;margin-top:10px}
 .rf2 .next{display:flex;flex-wrap:wrap;align-items:center;font:800 16px 'Hanken Grotesk',sans-serif;border-top:1px solid #ffffff33;padding-top:14px}
@@ -308,3 +308,20 @@ rifiuti */
 .evs .lu svg{margin-right:7px}
 .mini .c{margin-right:10px}
 .cov>.foto,.cov>.vel,.intro>.foto,.intro>.vel{position:absolute}
+
+/* news: scritta del QR più staccata */
+.nw .qr>*+*,.cov .qr>*+*{margin-left:18px}
+.nw .qr span,.cov .qr span{font-size:14px}
+/* meteo: più contrasto, anche con i temi */
+.wx .dy{background:#00000040;box-shadow:inset 0 0 0 1px #ffffff26}
+.wx .dy .ds{color:#fff}
+.wx .dy small{opacity:1}
+.wx .dy .t{font-size:17px}
+.wx .mm{border-left-color:#ffffff66}
+.scr:not(.chiaro) .wx .mx{color:#fff}
+.scr:not(.chiaro) .wx .mn{color:#9fd8ff}
+.scr:not(.chiaro) .wx .dy b{color:#ffd77a}
+.scr:not(.chiaro) .wx [fill="#c4cbe3"]{fill:#e6eaf7}
+.scr:not(.chiaro) .wx [fill="#a9b3d6"]{fill:#d5dbef}
+.scr.chiaro .wx .dy .ds{color:#16125e}
+.scr.chiaro .wx .dy{box-shadow:inset 0 0 0 1px #1d12a822}
