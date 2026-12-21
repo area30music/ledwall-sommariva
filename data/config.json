@@ -276,7 +276,7 @@
    "id": "farmacia",
    "nome": "Farmacia di turno",
    "on": true,
-   "dur": 12
+   "dur": 20
   },
   {
    "id": "rifiuti",
