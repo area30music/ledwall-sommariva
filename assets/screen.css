@@ -325,3 +325,7 @@ rifiuti */
 .scr:not(.chiaro) .wx [fill="#a9b3d6"]{fill:#d5dbef}
 .scr.chiaro .wx .dy .ds{color:#16125e}
 .scr.chiaro .wx .dy{box-shadow:inset 0 0 0 1px #1d12a822}
+
+.vslot,.vc .vslot video{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}.vc .vslot video{object-fit:cover}
+.vhold{position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
+.vhold video{width:2px;height:2px}

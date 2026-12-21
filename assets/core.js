@@ -129,7 +129,7 @@ function html(s) {
    if (c.tipo === 'miele') return `<div class="cap lt l2" ${da} data-mi="1"><div class="hx">${HEX}</div><div class="tx"><b class="am">Amél'Amèl</b><i>festival dei mieli</i><span>${t}</span></div></div>`;
    if (c.tipo === 'finale') return `<div class="cap fin" ${da}><img src="${u('media/stemma.png')}" alt=""><b>${t}</b>${z ? `<span>${z}</span>` : ''}</div>`;
    return `<div class="cap lt luogo" ${da}><div class="gd"></div><div class="tx"><b>${t}</b>${z ? `<span>${z}</span>` : ''}</div></div>`; }).join('');
-  return `<div class="sl vc"><video src="${u(S.video || 'media/comune.mp4')}" poster="${u('media/news-1.jpg')}" muted autoplay playsinline preload="auto"></video>${caps}<div class="bee">${BEE}</div></div>`; }
+  return `<div class="sl vc"><div class="vslot"></div>${caps}<div class="bee">${BEE}</div></div>`; }
  case 'in': { const rows = s.ev.slice(0, 4).map((e, i) => { const d = pd(e.data); return `<div class="mini a" style="--d:${1500 + i * 180};--o:${i * 40}"><div class="c"><b>${d.getDate()}</b><small>${MESI[d.getMonth()].slice(0, 3).toUpperCase()}</small></div><span>${esc(e.tit || (e.tipo === 'vid' ? 'Video' : 'Evento'))}</span></div>`; }).join('');
   return `<div class="sl intro"><div class="foto" style="background-image:url('${u('media/sfondo-eventi.jpg')}')"></div><div class="vel"></div><div class="l"><h3><span class="a" style="--d:150">Prossimi</span><span class="a" style="--d:650;--o:40">Eventi</span></h3><span class="pill a" style="--d:1250;--o:60">${s.ev.length} appuntament${s.ev.length > 1 ? 'i' : 'o'} in paese</span></div><div class="r">${rows}</div></div>`; }
  case 'ev': { const e = s.e, im = u(e.img);
@@ -171,17 +171,29 @@ function html(s) {
 /* ---------- motore ---------- */
 let scr, stage, prog, sweep, deco, SL = [], idx = 0, t0 = 0, paused = false, pauseAt = 0, inT = 0, started = false;
 function count(el) { el.querySelectorAll('[data-count]').forEach(c => { const v = +c.dataset.count, s = performance.now() + 600; const f = n => { const p = Math.min(1, Math.max(0, (n - s) / 900)); c.textContent = Math.round(v * p); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }); }
+/* video del comune: un solo elemento sempre vivo, preparato in anticipo */
+let PRE = null, hold = null;
+function vid() { const src = u(S.video || 'media/comune-leggero.mp4');
+ if (!PRE) { hold = document.createElement('div'); hold.className = 'vhold'; scr.appendChild(hold);
+  PRE = document.createElement('video'); PRE.muted = true; PRE.setAttribute('muted', ''); PRE.setAttribute('playsinline', ''); PRE.setAttribute('webkit-playsinline', ''); PRE.preload = 'auto'; PRE.poster = u('media/news-1.jpg');
+  PRE.addEventListener('error', () => { const n = stage.lastElementChild; if (n && n.contains(PRE) && SL[idx] && SL[idx].k === 'vc') show(idx + 1); });
+  hold.appendChild(PRE); }
+ if (PRE.getAttribute('src') !== src) { PRE.setAttribute('src', src); try { PRE.load(); } catch (e) {} }
+ return PRE; }
+function park() { if (!PRE) return; try { PRE.pause(); } catch (e) {} hold.appendChild(PRE); }
 function show(i) {
  SL = build();
  if (!SL.length) { stage.innerHTML = '<div class="sl in"><div class="nodata">Comune di Sommariva del Bosco</div></div>'; onEmpty(); onSlide(SL, 0); return; }
  idx = (i + SL.length) % SL.length; t0 = performance.now();
  const old = stage.querySelector('.sl.in');
  Array.prototype.slice.call(stage.children).forEach(c => { if (c !== old) c.remove(); });
- if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 750); sweep.classList.remove('go'); void sweep.offsetWidth; sweep.classList.add('go'); }
+ if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => { if (PRE && old.contains(PRE)) park(); old.remove(); }, 750); sweep.classList.remove('go'); void sweep.offsetWidth; sweep.classList.add('go'); }
  let h; try { h = html(SL[idx]); } catch (err) { h = ''; if (window.onerror) window.onerror(err.message, 'core.js', SL[idx].k); }
  if (!h || h === '<div class="sl"></div>') { if (!show.skip) { show.skip = 1; show(idx + 1); show.skip = 0; } return; }
  stage.insertAdjacentHTML('beforeend', h); const nw = stage.lastElementChild;
- const v = nw.querySelector('video'); if (v) { v.addEventListener('error', () => { if (SL[idx] && stage.lastElementChild === nw) show(idx + 1); }, { once: true }); }
+ const slot = nw.querySelector('.vslot'); if (slot) { vid(); slot.appendChild(PRE); try { PRE.currentTime = 0; } catch (e) {} const pp = PRE.play(); if (pp && pp.catch) pp.catch(() => {}); }
+ else if (SL.length > 1 && SL[(idx + 1) % SL.length].k === 'vc') { vid(); try { if (PRE.currentTime > 0) PRE.currentTime = 0; } catch (e) {} }
+ const v = slot ? null : nw.querySelector('video'); if (v) { v.addEventListener('error', () => { if (SL[idx] && stage.lastElementChild === nw) show(idx + 1); }, { once: true }); }
  fitText(nw); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitText(nw));
  clearTimeout(inT); inT = setTimeout(() => { nw.classList.add('in'); count(nw); }, old ? 420 : 30);
  updChiaro(); onSlide(SL, idx);
@@ -209,7 +221,7 @@ function init(opt) {
  stage = scr.querySelector('.stage'); prog = scr.querySelector('.prog'); sweep = scr.querySelector('.sweep'); deco = scr.querySelector('.deco');
  clock(); setInterval(clock, 15000); setInterval(() => { if (S) applyLook(); }, 60000);
 }
-function setState(s) { S = s; applyTema(); applyLook(); if (!started) { started = true; show(0); requestAnimationFrame(tick); } }
+function setState(s) { S = s; applyTema(); applyLook(); if (build().some(x => x.k === 'vc')) vid(); if (!started) { started = true; show(0); requestAnimationFrame(tick); } }
 function refresh() { SL = build(); if (idx >= SL.length) idx = 0; if (SL.length && stage.querySelector('.nodata')) { show(0); return; } onSlide(SL, idx); }
 
 return {
@@ -222,7 +234,7 @@ return {
  setMeteo(m) { MET = m; if (S) applyLook(); },
  show, next: () => show(idx + 1), prev: () => show(idx - 1),
  pause(p) { paused = p; if (p) pauseAt = performance.now(); else t0 += performance.now() - pauseAt; },
- seekVideo(sec) { const v = stage.querySelector('.sl.vc:last-child video'); if (!v) return; const j = () => { v.currentTime = Math.max(0, sec - .5); t0 = performance.now() - sec * 1000; }; v.readyState > 0 ? j() : v.addEventListener('loadedmetadata', j, { once: true }); },
+ seekVideo(sec) { const v = PRE; if (!v || !stage.lastElementChild || !stage.lastElementChild.contains(v)) return; const j = () => { v.currentTime = Math.max(0, sec - .5); t0 = performance.now() - sec * 1000; }; v.readyState > 0 ? j() : v.addEventListener('loadedmetadata', j, { once: true }); },
  setProva(f) { prova = f; show(0); },
  override(path, url) { OV[path] = url; },
  build, slides: () => SL, current: () => idx,
