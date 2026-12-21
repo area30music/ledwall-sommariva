@@ -65,7 +65,15 @@ function go(s) { $$('.nav').forEach(n => n.setAttribute('aria-current', n.datase
 $$('.nav').forEach(n => n.onclick = () => go(n.dataset.s));
 $('#roGo').onclick = () => go('impostazioni');
 function renderList(SL, idx) {
- $('#slideList').innerHTML = SL.map((s, i) => `<li data-i="${i}" class="${i === idx ? 'cur' : ''}"><span class="dot" style="background:${COL[s.k]}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.l)}</span><span class="d">${Math.round(s.d)}s</span></li>`).join('') || '<li>Niente in onda</li>';
+ let h = '', g = null;
+ SL.forEach((s, i) => { const k = s.bi === undefined ? 'x' : s.bi;
+  if (k !== g) { if (g !== null) h += '</ul></li>'; g = k; const nm = s.bi === undefined ? (s.k === 'av' ? 'Avvisi' : 'Prova') : s.bn;
+   const grp = SL.filter(z => (z.bi === undefined ? 'x' : z.bi) === k), dd = grp.reduce((a, z) => a + z.d, 0), cur = grp.indexOf(SL[idx]) >= 0;
+   h += `<li class="grp${cur ? ' on' : ''}"><div class="gh" style="border-color:${COL[s.k]}"><b>${esc(nm)}</b><span class="d">${fmt(dd)}</span></div><ul>`; }
+  h += `<li data-i="${i}" class="${i === idx ? 'cur' : ''}"><span class="dot" style="background:${COL[s.k]}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.l)}</span><span class="d">${Math.round(s.d)}s</span></li>`; });
+ if (g !== null) h += '</ul></li>';
+ $('#slideList').innerHTML = h || '<li>Niente in onda</li>';
+ const c = $('#slideList .cur'); if (c && c.scrollIntoView && !renderList.u) { const L = $('#slideList'), r = c.getBoundingClientRect(), R = L.getBoundingClientRect(); if (r.top < R.top || r.bottom > R.bottom) L.scrollTop += r.top - R.top - 40; }
  $('#now').textContent = SL.length ? `${idx + 1} di ${SL.length} · ${SL[idx].l}` : '';
  const tot = SL.reduce((a, s) => a + s.d, 0); $('#giro').textContent = 'Un giro: ' + fmt(tot); $('#tot').textContent = fmt(tot);
 }
@@ -184,10 +192,30 @@ $('#nNum').onchange = e => { S.nNum = Math.max(4, Math.min(15, +e.target.value |
 
 /* ---------- scaletta ---------- */
 function renderBl() {
- $('#blocchi').innerHTML = S.blocchi.map((b, i) => `<div class="blk"><div class="mv"><button data-up="${i}" aria-label="Sposta su" ${i ? '' : 'disabled'}>↑</button><button data-dn="${i}" aria-label="Sposta giù" ${i < S.blocchi.length - 1 ? '' : 'disabled'}>↓</button></div><div class="n"><b>${esc(b.nome)}</b><small>${b.id === 'eventi' ? 'apertura + ogni evento' : b.id === 'news' ? 'apertura + ogni notizia' : b.id === 'video' ? 'durata del video' : 'durata'}</small></div><div class="secs">${'intro' in b ? `<input type="number" min="3" max="60" value="${b.intro}" data-k="intro" data-i="${i}" aria-label="Secondi apertura"> s +` : ''}<input type="number" min="3" max="300" value="${b.dur}" data-k="dur" data-i="${i}" aria-label="Secondi"> s</div><label class="sw"><input type="checkbox" data-on="${i}" ${b.on ? 'checked' : ''} aria-label="Attivo"><span></span></label></div>`).join('');
+ const cnt = {}; S.blocchi.forEach(b => cnt[b.id] = (cnt[b.id] || 0) + 1);
+ $('#blocchi').innerHTML = S.blocchi.map((b, i) => `<div class="blk${b.on ? '' : ' off'}" data-bk="${i}"><span class="grip" data-grip="${i}" aria-label="Trascina per spostare" title="Trascina per spostare"><i></i><i></i><i></i></span><div class="n"><b>${esc(b.nome)}</b><small>${b.id === 'eventi' ? 'apertura + ogni evento' : b.id === 'news' ? 'apertura + ogni notizia' : b.id === 'video' ? 'durata del video' : 'durata'}</small></div><div class="secs">${'intro' in b ? `<input type="number" min="3" max="60" value="${b.intro}" data-k="intro" data-i="${i}" aria-label="Secondi apertura"> s +` : ''}<input type="number" min="3" max="300" value="${b.dur}" data-k="dur" data-i="${i}" aria-label="Secondi"> s</div><button class="btn s dup" data-dup="${i}" title="Ripeti questo blocco più avanti nel giro">Duplica</button>${cnt[b.id] > 1 ? `<button class="x" data-del="${i}" aria-label="Togli questa copia">×</button>` : ''}<label class="sw"><input type="checkbox" data-on="${i}" ${b.on ? 'checked' : ''} aria-label="Attivo"><span></span></label></div>`).join('') + '<p class="note" style="margin:12px 0 0">Prendi un blocco dai puntini a sinistra e trascinalo su o giù. “Duplica” lo ripete nel giro: poi spostalo dove vuoi.</p>';
 }
-$('#blocchi').onclick = e => { const u = e.target.closest('[data-up]'), d = e.target.closest('[data-dn]'); if (!u && !d) return; const i = +(u ? u.dataset.up : d.dataset.dn), j = u ? i - 1 : i + 1; [S.blocchi[i], S.blocchi[j]] = [S.blocchi[j], S.blocchi[i]]; renderBl(); dirty(); };
-$('#blocchi').onchange = e => { const t = e.target; if (t.dataset.on !== undefined) S.blocchi[+t.dataset.on].on = t.checked; if (t.dataset.k) S.blocchi[+t.dataset.i][t.dataset.k] = Math.max(3, +t.value || 10); dirty(); };
+$('#blocchi').onclick = e => { const d = e.target.closest('[data-dup]'), x = e.target.closest('[data-del]');
+ if (d) { const i = +d.dataset.dup, c = JSON.parse(JSON.stringify(S.blocchi[i])); S.blocchi.splice(i + 1, 0, c); renderBl(); dirty(); toast('Blocco duplicato: trascinalo dove vuoi'); }
+ if (x) { if (!confirmBox(x, 'Togliere questa copia?')) return; S.blocchi.splice(+x.dataset.del, 1); renderBl(); dirty(); } };
+$('#blocchi').onchange = e => { const t = e.target; if (t.dataset.on !== undefined) S.blocchi[+t.dataset.on].on = t.checked; if (t.dataset.k) S.blocchi[+t.dataset.i][t.dataset.k] = Math.max(3, +t.value || 10); if (t.dataset.on !== undefined) renderBl(); dirty(); };
+/* trascina e rilascia: mouse, dito e penna */
+(function () { const box = $('#blocchi'); let drag = null;
+ box.addEventListener('pointerdown', e => { const g = e.target.closest('[data-grip]'); if (!g) return; e.preventDefault();
+  const el = g.closest('.blk'), r = el.getBoundingClientRect(), ph = document.createElement('div'); ph.className = 'blk-ph'; ph.style.height = r.height + 'px';
+  el.parentNode.insertBefore(ph, el); el.classList.add('drag'); el.style.width = r.width + 'px'; el.style.top = r.top + 'px'; el.style.left = r.left + 'px';
+  drag = { el, ph, from: +g.dataset.grip, dy: e.clientY - r.top }; try { g.setPointerCapture(e.pointerId); } catch (x) {} });
+ box.addEventListener('pointermove', e => { if (!drag) return; e.preventDefault(); drag.el.style.top = (e.clientY - drag.dy) + 'px';
+  const sib = Array.prototype.filter.call(box.querySelectorAll('.blk'), b => b !== drag.el);
+  let before = null; for (const b of sib) { const r = b.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { before = b; break; } }
+  if (before) box.insertBefore(drag.ph, before); else { const last = sib[sib.length - 1]; if (last) last.after(drag.ph); }
+  if (e.clientY < 70) window.scrollBy(0, -12); else if (e.clientY > innerHeight - 70) window.scrollBy(0, 12); });
+ const end = () => { if (!drag) return; const kids = Array.prototype.filter.call(box.children, c => c.classList.contains('blk-ph') || (c.classList.contains('blk') && c !== drag.el));
+  const to = kids.indexOf(drag.ph), from = drag.from; drag = null;
+  if (to >= 0 && to !== from) { const m = S.blocchi.splice(from, 1)[0]; S.blocchi.splice(to, 0, m); dirty(); }
+  renderBl(); };
+ box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+})();
 
 /* scritte del video */
 const TIPI = { titolo: 'Titolo grande', luogo: 'Nome del luogo', miele: 'Festival dei mieli', finale: 'Chiusura' };

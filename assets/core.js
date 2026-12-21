@@ -50,7 +50,7 @@ function wInfo(c) {
 }
 const PIN = '<svg viewBox="0 0 24 24" fill="#f2a93b"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const HEX = '<svg viewBox="0 0 60 52"><path d="M15 2h30l15 24-15 24H15L0 26z" fill="#f2a93b"/><path d="M24 38q4-16 10-24M31 38q4-14 9-20M38 37q3-10 6-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
-const BEE = '<svg viewBox="0 0 90 82"><defs><clipPath id="beeb"><ellipse cx="38" cy="44" rx="22" ry="18"/></clipPath></defs><g class="wg"><ellipse cx="34" cy="20" rx="11" ry="16" fill="#eaf6ff" stroke="#8fc8ee" stroke-width="2" transform="rotate(-22 34 20)"/></g><g class="wg"><ellipse cx="48" cy="18" rx="10" ry="15" fill="#f7fcff" stroke="#8fc8ee" stroke-width="2" transform="rotate(14 48 18)"/></g><path d="M38 61v6" stroke="#3a2a10" stroke-width="2"/><path d="M29 67h18l-2.5 12h-13z" fill="#d08a1e" stroke="#3a2a10" stroke-width="2" stroke-linejoin="round"/><path d="M29.5 68q8.5 5 17 0" fill="#ffb21a"/><ellipse cx="38" cy="44" rx="22" ry="18" fill="#ffcf2e"/><g clip-path="url(#beeb)"><path d="M29 24q-6 20 0 40M41 24q-6 20 0 40" stroke="#3a2a10" stroke-width="6" fill="none"/></g><ellipse cx="38" cy="44" rx="22" ry="18" fill="none" stroke="#3a2a10" stroke-width="2.5"/><path d="M16.5 44l-8 2.5 8 3z" fill="#3a2a10"/><path d="M57 24q-4-9-9-11M67 24q2-9 8-12" stroke="#3a2a10" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="48" cy="13" r="3.2" fill="#3a2a10"/><circle cx="75" cy="12" r="3.2" fill="#3a2a10"/><circle cx="63" cy="38" r="15" fill="#ffd84a" stroke="#3a2a10" stroke-width="2.5"/><ellipse cx="59.5" cy="35" rx="2.8" ry="3.6" fill="#2b1d0e"/><ellipse cx="68.5" cy="35" rx="2.8" ry="3.6" fill="#2b1d0e"/><circle cx="60.4" cy="33.8" r="1.1" fill="#fff"/><circle cx="69.4" cy="33.8" r="1.1" fill="#fff"/><circle cx="56" cy="42" r="3.2" fill="#ff8aa0" opacity=".85"/><circle cx="72" cy="42" r="3.2" fill="#ff8aa0" opacity=".85"/><path d="M60 43q4 4.5 8 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const BEE = '<svg viewBox="0 0 90 82"><defs><clipPath id="beeb"><ellipse cx="38" cy="44" rx="22" ry="18"/></clipPath></defs><g class="wg"><ellipse cx="34" cy="20" rx="11" ry="16" fill="#eaf6ff" stroke="#8fc8ee" stroke-width="2" transform="rotate(-22 34 20)"/></g><g class="wg"><ellipse cx="48" cy="18" rx="10" ry="15" fill="#f7fcff" stroke="#8fc8ee" stroke-width="2" transform="rotate(14 48 18)"/></g><path d="M38 61v6" stroke="#3a2a10" stroke-width="2"/><path d="M29 67h18l-2.5 12h-13z" fill="#d08a1e" stroke="#3a2a10" stroke-width="2" stroke-linejoin="round"/><path d="M29.5 68q8.5 5 17 0" fill="#ffb21a"/><ellipse cx="38" cy="44" rx="22" ry="18" fill="#ffcf2e"/><g clip-path="url(rgba(187,238,238,0.733))"><path d="M29 24q-6 20 0 40M41 24q-6 20 0 40" stroke="#3a2a10" stroke-width="6" fill="none"/></g><ellipse cx="38" cy="44" rx="22" ry="18" fill="none" stroke="#3a2a10" stroke-width="2.5"/><path d="M16.5 44l-8 2.5 8 3z" fill="#3a2a10"/><path d="M57 24q-4-9-9-11M67 24q2-9 8-12" stroke="#3a2a10" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="48" cy="13" r="3.2" fill="#3a2a10"/><circle cx="75" cy="12" r="3.2" fill="#3a2a10"/><circle cx="63" cy="38" r="15" fill="#ffd84a" stroke="#3a2a10" stroke-width="2.5"/><ellipse cx="59.5" cy="35" rx="2.8" ry="3.6" fill="#2b1d0e"/><ellipse cx="68.5" cy="35" rx="2.8" ry="3.6" fill="#2b1d0e"/><circle cx="60.4" cy="33.8" r="1.1" fill="#fff"/><circle cx="69.4" cy="33.8" r="1.1" fill="#fff"/><circle cx="56" cy="42" r="3.2" fill="#ff8aa0" opacity=".85"/><circle cx="72" cy="42" r="3.2" fill="#ff8aa0" opacity=".85"/><path d="M60 43q4 4.5 8 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SC = {'TargatoCN':'#7ddc8a','Gazzetta d\u2019Alba':'#ffd23f',"Gazzetta d'Alba":'#ffd23f','IdeaWebTV':'#6cc4ff','La Voce di Alba':'#ff9a7b'};
 const GRAD = [['#ff9a5a','#7a2bd1'],['#3ad0c8','#1c3fa8'],['#f7d16a','#d4572c'],['#8fd3ff','#2b20d0'],['#ff7fa8','#6a1bb0'],['#a6e36b','#1d7a5a']];
 const BIN = [[/plastic/i,'#ffd23f','#111'],[/cart/i,'#4a90e2','#fff'],[/organic|umido/i,'#7a5a30','#fff'],[/vetr|lattin/i,'#2e9e5b','#fff'],[/indiff|secco|resid/i,'#5b6170','#fff'],[/verde|sfalci|potatur/i,'#6aa84f','#fff']];
@@ -110,7 +110,7 @@ function build() {
  const out = [];
  if (prova) out.push({ k: 'au', l: 'Prova: ' + prova.testo, d: 12, f: prova, prova: 1 });
  (S.avvisi || []).filter(a => a.on && T() >= a.da && T() <= a.a).forEach(a => out.push({ k: 'av', l: 'Avviso: ' + a.tit, d: a.dur || 15, a }));
- for (const b of S.blocchi || []) { if (!b.on) continue;
+ (S.blocchi || []).forEach((b, bi) => { if (!b.on) return; const n0 = out.length;
   if (b.id === 'auguri') festeOggi().forEach(f => out.push({ k: 'au', l: 'Auguri: ' + f.testo, d: b.dur, f }));
   if (b.id === 'video') out.push({ k: 'vc', l: 'Video del comune', d: b.dur });
   if (b.id === 'eventi') { const ev = evOn(); if (ev.length) { out.push({ k: 'in', l: 'Prossimi eventi', d: b.intro, ev }); ev.forEach((e, i) => out.push({ k: 'ev', l: e.tit || 'Evento', d: b.dur, e, i, n: ev.length })); } }
@@ -118,7 +118,9 @@ function build() {
   if (b.id === 'news' && NEWS.length) { out.push({ k: 'nc', l: 'Apertura news', d: b.intro }); const N = NEWS.slice(0, S.nNum || 10); N.forEach((n, i) => out.push({ k: 'nw', l: n.title, d: b.dur, n, i, tot: N.length })); }
   if (b.id === 'farmacia' && farmaciaOra()) out.push({ k: 'fm', l: 'Farmacia di turno', d: b.dur });
   if (b.id === 'rifiuti' && rifiutiProssimi().length) out.push({ k: 'rf', l: 'Raccolta rifiuti', d: b.dur });
- }
+
+  for (let q = n0; q < out.length; q++) { out[q].bi = bi; out[q].bn = b.nome; }
+ });
  return out;
 }
 
@@ -158,7 +160,7 @@ function html(s) {
   const nm = x => x.tipi ? x.tipi.map(t => RIFN[t] || t) : [x.testo];
   const col = t => RIFC[t] || ((BIN.find(b => b[0].test(t)) || [0, '#8b93a7', '#fff']).slice(1));
   const h = L[0], tipi = h.tipi || [h.testo];
-  const bin = c => `<svg viewBox="0 0 60 72"><rect x="4" y="5" width="52" height="9" rx="3" fill="${c}"/><rect x="4" y="5" width="52" height="9" rx="3" fill="#fff3"/><path d="M9 16h42l-4 48H13z" fill="${c}"/><path d="M21 25v30M30 25v30M39 25v30" stroke="#0003" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="67" r="4" fill="#111"/><circle cx="43" cy="67" r="4" fill="#111"/></svg>`;
+  const bin = c => `<svg viewBox="0 0 60 72"><rect x="4" y="5" width="52" height="9" rx="3" fill="${c}"/><rect x="4" y="5" width="52" height="9" rx="3" fill="rgba(255,255,255,0.2)"/><path d="M9 16h42l-4 48H13z" fill="${c}"/><path d="M21 25v30M30 25v30M39 25v30" stroke="rgba(0,0,0,0.2)" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="67" r="4" fill="#111"/><circle cx="43" cy="67" r="4" fill="#111"/></svg>`;
   const k = h.k === 0 ? 'OGGI SI RACCOGLIE' : h.k === 1 ? 'DOMANI SI RACCOGLIE' : 'PROSSIMO RITIRO · ' + (GG[h.d.getDay()] + ' ' + h.d.getDate()).toUpperCase();
   const quando = h.k === 0 ? 'Da esporre entro le 6:00 di stamattina' : h.k === 1 ? 'Esponi stasera, entro le 6:00 di domani mattina' : 'Da esporre la sera prima, entro le 6:00';
   const bins = tipi.map((t, i) => `<div class="bb a" style="--d:${450 + i * 150};--o:${i * 20}">${bin(col(t)[0])}</div>`).join('');
