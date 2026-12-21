@@ -105,6 +105,7 @@ function rifiutiProssimi() {
 }
 
 /* ---------- il giro ---------- */
+const INV = 4, PASSO = 3.5; /* eventi che stanno nel riquadro; secondi per evento quando scorrono */
 function build() {
  if (!S) return [];
  const out = [];
@@ -113,7 +114,7 @@ function build() {
  (S.blocchi || []).forEach((b, bi) => { if (!b.on) return; const n0 = out.length;
   if (b.id === 'auguri') festeOggi().forEach(f => out.push({ k: 'au', l: 'Auguri: ' + f.testo, d: b.dur, f }));
   if (b.id === 'video') out.push({ k: 'vc', l: 'Video del comune', d: b.dur });
-  if (b.id === 'eventi') { const ev = evOn(); if (ev.length) { out.push({ k: 'in', l: 'Prossimi eventi', d: b.intro, ev }); ev.forEach((e, i) => out.push({ k: 'ev', l: e.tit || 'Evento', d: b.dur, e, i, n: ev.length })); } }
+  if (b.id === 'eventi') { const ev = evOn(); if (ev.length) { out.push({ k: 'in', l: 'Prossimi eventi', d: ev.length > INV ? Math.max(b.intro, 3 + ev.length * PASSO) : b.intro, ev }); ev.forEach((e, i) => out.push({ k: 'ev', l: e.tit || 'Evento', d: b.dur, e, i, n: ev.length })); } }
   if (b.id === 'meteo' && MET && MET.days && MET.days.length) out.push({ k: 'wx', l: 'Meteo 7 giorni', d: b.dur });
   if (b.id === 'news' && NEWS.length) { out.push({ k: 'nc', l: 'Apertura news', d: b.intro }); const N = NEWS.slice(0, S.nNum || 10); N.forEach((n, i) => out.push({ k: 'nw', l: n.title, d: b.dur, n, i, tot: N.length })); }
   if (b.id === 'farmacia' && farmaciaOra()) out.push({ k: 'fm', l: 'Farmacia di turno', d: b.dur });
@@ -132,8 +133,10 @@ function html(s) {
    if (c.tipo === 'finale') return `<div class="cap fin" ${da}><img src="${u('media/stemma.png')}" alt=""><b>${t}</b>${z ? `<span>${z}</span>` : ''}</div>`;
    return `<div class="cap lt luogo" ${da}><div class="gd"></div><div class="tx"><b>${t}</b>${z ? `<span>${z}</span>` : ''}</div></div>`; }).join('');
   return `<div class="sl vc"><div class="vslot"></div>${caps}<div class="bee">${BEE}</div></div>`; }
- case 'in': { const rows = s.ev.slice(0, 4).map((e, i) => { const d = pd(e.data); return `<div class="mini a" style="--d:${1500 + i * 180};--o:${i * 40}"><div class="c"><b>${d.getDate()}</b><small>${MESI[d.getMonth()].slice(0, 3).toUpperCase()}</small></div><span>${esc(e.tit || (e.tipo === 'vid' ? 'Video' : 'Evento'))}</span></div>`; }).join('');
-  return `<div class="sl intro"><div class="foto" style="background-image:url('${u('media/sfondo-eventi.jpg')}')"></div><div class="vel"></div><div class="l"><h3><span class="a" style="--d:150">Prossimi</span><span class="a" style="--d:650;--o:40">Eventi</span></h3><span class="pill a" style="--d:1250;--o:60">${s.ev.length} appuntament${s.ev.length > 1 ? 'i' : 'o'} in paese</span></div><div class="r">${rows}</div></div>`; }
+ case 'in': { const one = (e, i, cl) => { const d = pd(e.data), q = e.data === T() ? 'Oggi' : e.data === addD(T(), 1) ? 'Domani' : cap(GG[d.getDay()]);
+   return `<div class="mini${cl}" style="--d:${1500 + i * 180};--o:${i * 40}"><div class="c"><b>${d.getDate()}</b><small>${MESI[d.getMonth()].slice(0, 3).toUpperCase()}</small></div><div class="mt"><span>${esc(e.tit || (e.tipo === 'vid' ? 'Video' : 'Evento'))}</span><small>${q}${e.ora ? ' · ore ' + esc(e.ora.replace(/^0/, '')) : ''}${e.lu ? ' · ' + esc(e.lu) : ''}</small></div></div>`; };
+  const sc = s.ev.length > INV, rows = s.ev.map((e, i) => one(e, i, sc ? '' : ' a')).join('');
+  return `<div class="sl intro"><div class="foto" style="background-image:url('${u('media/sfondo-eventi.jpg')}')"></div><div class="vel"></div><div class="l"><h3><span class="a" style="--d:150">Prossimi</span><span class="a" style="--d:650;--o:40">Eventi</span></h3><span class="pill a" style="--d:1250;--o:60">${s.ev.length} appuntament${s.ev.length > 1 ? 'i' : 'o'} in paese</span></div><div class="r a${sc ? ' scorre' : ''}" style="--d:1300">${sc ? `<div class="rl" style="animation-duration:${s.ev.length * PASSO}s">${rows}${rows}</div>` : rows}</div></div>`; }
  case 'ev': { const e = s.e, im = u(e.img);
   if (e.tipo === 'img') return `<div class="sl full-img"><div class="bg" style="background-image:url('${im}')"></div><img src="${im}" alt=""></div>`;
   if (e.tipo === 'vid') return `<div class="sl full-img">${im ? `<video src="${im}" muted autoplay loop playsinline></video>` : ''}</div>`;
