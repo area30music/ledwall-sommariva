@@ -282,7 +282,7 @@
    "id": "rifiuti",
    "nome": "Raccolta rifiuti",
    "on": true,
-   "dur": 10
+   "dur": 20
   }
  ]
 }
