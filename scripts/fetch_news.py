@@ -21,16 +21,11 @@ FEEDS = [
     {"name": "IdeaWebTV", "url": "https://www.ideawebtv.it/feed/", "locale": True},
     {"name": "La Voce di Alba", "url": "https://www.lavocedialba.it/rss.xml", "locale": False},
     # in piu, da accendere o spegnere dalla regia (Notizie > Testate)
-    {"name": "Cuneo Cronaca", "url": "https://www.cuneocronaca.it/rss.xml", "locale": False},
-    {"name": "Cuneodice", "url": "https://www.cuneodice.it/rss.xml", "locale": False},
     {"name": "Cuneo24", "url": "https://www.cuneo24.it/feed/", "locale": False},
-    {"name": "La Fedelt\u00e0", "url": "https://www.lafedelta.it/feed/", "locale": False},
-    {"name": "Corriere di Savigliano", "url": "https://www.corrieredisavigliano.it/feed/", "locale": False},
-    {"name": "Saluzzo Oggi", "url": "https://www.saluzzoggi.it/rss.xml", "locale": False},
     {"name": "Torino Oggi", "url": "https://www.torinoggi.it/rss.xml", "locale": False},
 ]
 # spente finche non le accendi dalla regia
-NUOVE = {"Cuneo Cronaca", "Cuneodice", "Cuneo24", "La Fedelt\u00e0", "Corriere di Savigliano", "Saluzzo Oggi", "Torino Oggi"}
+NUOVE = {"Cuneo24", "Torino Oggi"}
 UA = "Mozilla/5.0 (compatible; LEDwall-Sommariva/1.0; +https://area30music.github.io/ledwall-sommariva/)"
 NS = {"media": "http://search.yahoo.com/mrss/", "content": "http://purl.org/rss/1.0/modules/content/"}
 
