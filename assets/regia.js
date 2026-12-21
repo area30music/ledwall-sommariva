@@ -182,13 +182,24 @@ async function renderNews() {
  $('#paesi').innerHTML = S.paesi.map((p, i) => `<span class="chip">${esc(p)}<button data-p="${i}" aria-label="Togli ${esc(p)}">×</button></span>`).join('');
  try { const st = await (await fetch('../data/news-status.json?t=' + Date.now(), { cache: 'no-store' })).json();
   $('#testate').innerHTML = st.map(t => { const d = new Date(t.time), when = isNaN(d) ? '' : `${d.getDate()}/${d.getMonth() + 1} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-   return `<div class="src"><span class="dot" style="background:${t.ok ? '#1fa35a' : '#d9534f'}"></span>${esc(t.name)}<small>${t.ok ? (t.note ? esc(t.note) : `${t.count} notizie utili · ${when}`) : 'non risponde · ' + when}</small></div>`; }).join('');
+   const on = S.testate && t.name in S.testate ? S.testate[t.name] : t.on !== false;
+   return `<div class="src${on ? '' : ' off'}"><span class="dot" style="background:${t.ok ? '#1fa35a' : '#d9534f'}"></span><span class="sn">${esc(t.name)}<small>${t.ok ? (t.note ? esc(t.note) : `${t.count} notizie utili · ${when}`) : 'non risponde · ' + when}</small></span><label class="sw"><input type="checkbox" data-ts="${esc(t.name)}" ${on ? 'checked' : ''} aria-label="Usa ${esc(t.name)}"><span></span></label></div>`; }).join('') + '<p class="note" style="margin:10px 0 0">Accendi o spegni le testate. Il cambio vale dal prossimo aggiornamento delle notizie (entro un\'ora).</p>';
  } catch (e) { $('#testate').innerHTML = '<p class="note">Stato delle testate non disponibile.</p>'; }
 }
+$('#testate').onchange = e => { const t = e.target; if (!t.dataset.ts) return; S.testate = S.testate || {}; S.testate[t.dataset.ts] = t.checked; t.closest('.src').classList.toggle('off', !t.checked); dirty(); };
 $('#paesi').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { S.paesi.splice(+b.dataset.p, 1); renderNews(); dirty(); } };
 $('#paeseForm').onsubmit = e => { e.preventDefault(); const v = $('#paeseIn').value.trim(); if (v) { S.paesi.push(v); $('#paeseIn').value = ''; renderNews(); dirty(); } };
 $('#covT').onchange = e => { S.cover.t = e.target.value; dirty(); }; $('#covS').onchange = e => { S.cover.s = e.target.value; dirty(); };
 $('#nNum').onchange = e => { S.nNum = Math.max(4, Math.min(15, +e.target.value || 10)); dirty(); };
+
+/* riquadri che si chiudono: si ricorda la scelta su questo dispositivo */
+(function () { let mem = {}; try { mem = JSON.parse(localStorage.getItem('lw-chiusi') || '{}'); } catch (e) {}
+ $$('.card[data-fold]').forEach(c => { const k = c.dataset.fold, h = c.querySelector('h2'); if (!h) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'foldh'; h.parentNode.insertBefore(b, h); b.appendChild(h);
+  const chev = document.createElement('span'); chev.className = 'chev'; chev.setAttribute('aria-hidden', 'true'); b.appendChild(chev);
+  const set = cl => { c.classList.toggle('chiuso', cl); b.setAttribute('aria-expanded', !cl); };
+  set(k in mem ? mem[k] : c.dataset.fold.indexOf('!') < 0 ? false : true);
+  b.onclick = () => { const cl = !c.classList.contains('chiuso'); set(cl); mem[k] = cl; try { localStorage.setItem('lw-chiusi', JSON.stringify(mem)); } catch (e) {} }; }); })();
 
 /* ---------- scaletta ---------- */
 function renderBl() {

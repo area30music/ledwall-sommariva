@@ -160,3 +160,18 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 #slideList .grp ul li:hover{background:var(--soft)}
 #slideList .grp ul li.cur{background:var(--blue);color:#fff}
 #slideList>li{flex:none}
+
+/* riquadri richiudibili */
+.foldh{all:unset;box-sizing:border-box;display:flex;align-items:center;width:100%;cursor:pointer;gap:10px}
+.foldh h2{margin:0;flex:1}
+.foldh .chev{width:12px;height:12px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);margin:-6px 6px 0 0;transition:transform .2s}
+.card.chiuso .foldh .chev{transform:rotate(-45deg);margin-top:0}
+[data-fold]>.foldh{margin-bottom:12px}
+.card.chiuso>.foldh{margin-bottom:0}
+.card.chiuso>*:not(.foldh){display:none!important}
+.foldh:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}
+/* testate con interruttore */
+#testate .src{display:flex;align-items:center;gap:10px}
+#testate .src .sn{flex:1}
+#testate .src.off .sn{opacity:.5}
+#testate .src small{display:block;margin:2px 0 0}

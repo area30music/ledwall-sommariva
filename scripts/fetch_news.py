@@ -20,7 +20,17 @@ FEEDS = [
     {"name": "Gazzetta d\u2019Alba", "url": "https://www.gazzettadalba.it/feed/", "locale": True},
     {"name": "IdeaWebTV", "url": "https://www.ideawebtv.it/feed/", "locale": True},
     {"name": "La Voce di Alba", "url": "https://www.lavocedialba.it/rss.xml", "locale": False},
+    # in piu, da accendere o spegnere dalla regia (Notizie > Testate)
+    {"name": "Cuneo Cronaca", "url": "https://www.cuneocronaca.it/rss.xml", "locale": False},
+    {"name": "Cuneodice", "url": "https://www.cuneodice.it/rss.xml", "locale": False},
+    {"name": "Cuneo24", "url": "https://www.cuneo24.it/feed/", "locale": False},
+    {"name": "La Fedelt\u00e0", "url": "https://www.lafedelta.it/feed/", "locale": False},
+    {"name": "Corriere di Savigliano", "url": "https://www.corrieredisavigliano.it/feed/", "locale": False},
+    {"name": "Saluzzo Oggi", "url": "https://www.saluzzoggi.it/rss.xml", "locale": False},
+    {"name": "Torino Oggi", "url": "https://www.torinoggi.it/rss.xml", "locale": False},
 ]
+# spente finche non le accendi dalla regia
+NUOVE = {"Cuneo Cronaca", "Cuneodice", "Cuneo24", "La Fedelt\u00e0", "Corriere di Savigliano", "Saluzzo Oggi", "Torino Oggi"}
 UA = "Mozilla/5.0 (compatible; LEDwall-Sommariva/1.0; +https://area30music.github.io/ledwall-sommariva/)"
 NS = {"media": "http://search.yahoo.com/mrss/", "content": "http://purl.org/rss/1.0/modules/content/"}
 
@@ -111,6 +121,9 @@ def main():
         cfg = {}
     paesi = cfg.get("paesi") or ["Sommariva del Bosco"]
     quante = int(cfg.get("nNum") or 10)
+    accese = cfg.get("testate") or {}
+    def accesa(nome):
+        return accese.get(nome, nome not in NUOVE)
     vicini = set()
     for p in paesi:
         n = norm(p)
@@ -150,12 +163,14 @@ def main():
                     punti = 1 if f["locale"] else 0
                 if punti == 0:
                     continue
+                n += 1
+                if not accesa(f["name"]):
+                    continue
                 tutte.append({"source": f["name"], "title": html.unescape(tit), "link": link,
                               "image": immagine(it, home), "date": quando.isoformat(), "score": punti})
-                n += 1
-            stato.append({"name": f["name"], "ok": True, "count": n, "time": ora.isoformat()})
+            stato.append({"name": f["name"], "ok": True, "count": n, "on": accesa(f["name"]), "time": ora.isoformat()})
         except Exception as e:
-            stato.append({"name": f["name"], "ok": False, "error": str(e)[:120], "time": ora.isoformat()})
+            stato.append({"name": f["name"], "ok": False, "on": accesa(f["name"]), "error": str(e)[:120], "time": ora.isoformat()})
 
     viste, scelte, per_fonte = set(), [], {}
     tutte.sort(key=lambda x: (x["score"], x["date"]), reverse=True)

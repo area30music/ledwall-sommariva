@@ -13,8 +13,8 @@
 <link rel="icon" href="../media/stemma.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/regia.css?v=2612211104">
-<link rel="stylesheet" href="../assets/screen.css?v=2612211104">
+<link rel="stylesheet" href="../assets/regia.css?v=2612211106">
+<link rel="stylesheet" href="../assets/screen.css?v=2612211106">
 <style>body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.btn:disabled{opacity:.6}</style>
 </head>
 <body>
@@ -106,7 +106,7 @@
     </form>
     <div class="card"><h2>Avvisi</h2><div id="avList"></div></div>
    </div>
-   <div class="card" style="margin-top:18px"><h2>Auguri delle feste</h2><p class="note" style="margin-top:-6px">Nel giorno della festa compare da sola la pagina con gli auguri dell'Amministrazione (per Natale anche la vigilia). Le giornate di ricordo hanno una pagina sobria, senza auguri. Premi “Prova” per vederla nell'anteprima. Puoi aggiungere, modificare o togliere qualsiasi giornata.</p>
+   <div class="card" data-fold="auguri!" style="margin-top:18px"><h2>Auguri delle feste</h2><p class="note fb" style="margin-top:-6px">Nel giorno della festa compare da sola la pagina con gli auguri dell'Amministrazione (per Natale anche la vigilia). Le giornate di ricordo hanno una pagina sobria, senza auguri. Premi “Prova” per vederla nell'anteprima. Puoi aggiungere, modificare o togliere qualsiasi giornata.</p>
     <form id="feForm" class="row" style="align-items:end;margin-bottom:4px">
      <div><label for="feT">Testo sullo schermo</label><input type="text" id="feT" placeholder="Es. Buona Festa della Mamma" required></div>
      <div><label for="feD">Giorno</label><input type="date" id="feD" required></div>
@@ -156,7 +156,7 @@
    <div class="top"><div><h1>Scaletta</h1><p class="sub">Cosa passa, in che ordine e per quanto.</p></div>
     <div style="text-align:right"><div class="tot" id="tot"></div><div class="note">durata di un giro</div></div></div>
    <div class="card" id="blocchi"></div>
-   <div class="card" style="margin-top:18px"><h2>Scritte del video del comune</h2><p class="note" style="margin-top:-6px">Le scritte non sono dentro il video: le aggiunge lo schermo sopra le riprese, quindi le cambi quando vuoi. Da che secondo a che secondo, tipo di scritta e testo. “Prova” fa partire il video da quel punto nell'anteprima.</p><div id="cues"></div><button class="btn" id="cueAdd" style="margin-top:12px">+ Aggiungi scritta</button></div>
+   <div class="card" data-fold="scritte!" style="margin-top:18px"><h2>Scritte del video del comune</h2><p class="note" style="margin-top:-6px">Le scritte non sono dentro il video: le aggiunge lo schermo sopra le riprese, quindi le cambi quando vuoi. Da che secondo a che secondo, tipo di scritta e testo. “Prova” fa partire il video da quel punto nell'anteprima.</p><div id="cues"></div><button class="btn" id="cueAdd" style="margin-top:12px">+ Aggiungi scritta</button></div>
   </section>
 
   <section class="sec" id="s-impostazioni">
@@ -194,9 +194,9 @@
 <div class="toast" id="toast" role="status"></div>
 
 
-<script src="../assets/qrcode.min.js?v=2612211104"></script>
-<script src="../assets/core.js?v=2612211104"></script>
-<script src="../assets/dati.js?v=2612211104"></script>
-<script src="../assets/regia.js?v=2612211104"></script>
+<script src="../assets/qrcode.min.js?v=2612211106"></script>
+<script src="../assets/core.js?v=2612211106"></script>
+<script src="../assets/dati.js?v=2612211106"></script>
+<script src="../assets/regia.js?v=2612211106"></script>
 </body>
 </html>
