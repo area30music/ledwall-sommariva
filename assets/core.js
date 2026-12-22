@@ -196,7 +196,7 @@ function show(i) {
  let h; try { h = html(SL[idx]); } catch (err) { h = ''; if (window.onerror) window.onerror(err.message, 'core.js', SL[idx].k); }
  if (!h || h === '<div class="sl"></div>') { if (!show.skip) { show.skip = 1; show(idx + 1); show.skip = 0; } return; }
  stage.insertAdjacentHTML('beforeend', h); const nw = stage.lastElementChild;
- const slot = nw.querySelector('.vslot'); if (slot) { vid(); slot.appendChild(PRE); try { PRE.currentTime = 0; } catch (e) {} const pp = PRE.play(); if (pp && pp.catch) pp.catch(() => {}); }
+ const slot = nw.querySelector('.vslot'); if (slot) { vid(); slot.appendChild(PRE); try { PRE.currentTime = 0; } catch (e) {} const pp = PRE.play(); if (pp && pp.catch) pp.catch(() => {}); const me = idx; setTimeout(() => { if (idx === me && SL[idx] && SL[idx].k === 'vc' && PRE.readyState < 2 && SL.length > 1) show(idx + 1); }, 4000); }
  else if (SL.length > 1 && SL[(idx + 1) % SL.length].k === 'vc') { vid(); try { if (PRE.currentTime > 0) PRE.currentTime = 0; } catch (e) {} }
  const v = slot ? null : nw.querySelector('video'); if (v) { v.addEventListener('error', () => { if (SL[idx] && stage.lastElementChild === nw) show(idx + 1); }, { once: true }); }
  fitText(nw); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitText(nw));
