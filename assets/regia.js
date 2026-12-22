@@ -290,6 +290,7 @@ LW.init({ el, base: '../', onSlide: renderList });
  LWDati.meteo().then(m => { LW.setMeteo(m); LW.refresh(); });
  all(); fit(); loadFarm(); loadRif();
 })();
+$('#avvCopia').onclick = () => { const t = $('#avvTopic').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Nome copiato: incollalo nell\'app ntfy'), () => toast('Tieni premuto sul nome per copiarlo')); };
 /* ---------- cosa passa davvero sul ledwall ----------
    Lo schermo manda un segnale ogni 10 minuti (pagina in onda + scaletta).
    Qui si calcola dove è arrivato adesso, contando i secondi di ogni pagina. */
