@@ -91,7 +91,7 @@ function farmaciaOra() {
  if (S && S.farmacia && S.farmacia.nome) return { tipo: 'manuale', f: { nome: S.farmacia.nome, paese: S.farmacia.ind || '' }, orario: S.farmacia.orario };
  return null;
 }
-const RIFN = { RSU: 'Indifferenziato', CAR: 'Carta', PLA: 'Plastica', ORG: 'Organico (umido)', VER: 'Verde', PILE: 'Pile' };
+const RIFN = { RSU: 'RSU · Indifferenziata', CAR: 'Carta', PLA: 'Plastica', ORG: 'Organico (umido)', VER: 'Verde', PILE: 'Pile' };
 const RIFC = { RSU: ['#4b505c', '#fff'], CAR: ['#d9dbe0', '#111'], PLA: ['#f6b21b', '#111'], ORG: ['#8a2f1d', '#fff'], VER: ['#1f6b3a', '#fff'], PILE: ['#ef5a24', '#fff'] };
 /* prossimi ritiri: prima delle 6 conta anche oggi, poi da domani */
 function rifiutiProssimi() {
