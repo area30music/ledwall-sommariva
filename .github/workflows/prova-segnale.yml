@@ -23,6 +23,7 @@ jobs:
            try{const r=await fetch(T,{method:'POST',body:'fetch-cors'});out.push('cors '+r.status);}catch(e){out.push('cors ERR '+e.message)}
            try{await fetch(T,{method:'POST',mode:'no-cors',body:'fetch-nocors'});out.push('nocors ok');}catch(e){out.push('nocors ERR '+e.message)}
            out.push('beacon '+navigator.sendBeacon(T,'beacon'));
+           await new Promise(ok=>{const i=new Image();i.onload=i.onerror=()=>ok();i.src=T+'/publish?message='+encodeURIComponent('{"img":1,"x":"prova immagine"}');});out.push('img fatto');
            try{const r=await fetch(T+'/json?poll=1&since=1m');out.push('get '+r.status);}catch(e){out.push('get ERR '+e.message)}
            return out.join(' | ');}));
           await p.waitForTimeout(4000);await b.close();})();
