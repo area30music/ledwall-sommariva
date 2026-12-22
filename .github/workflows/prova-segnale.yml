@@ -15,11 +15,15 @@ jobs:
           (async()=>{const b=await chromium.launch();const p=await b.newPage();
           p.on('pageerror',e=>console.log('ERRORE',e.message));
           p.on('request',r=>{if(r.url().includes('ntfy'))console.log('INVIO',r.method(),r.url())});
+          p.on('requestfailed',r=>{if(r.url().includes('ntfy'))console.log('FALLITA',r.failure()&&r.failure().errorText)});
           p.on('response',r=>{if(r.url().includes('ntfy'))console.log('RISPOSTA',r.status())});
           await p.goto('https://area30music.github.io/ledwall-sommariva/?prova=1&t='+Date.now());
           await p.waitForTimeout(25000);await b.close();})();
           JS
           node p.js
           sleep 3
+          echo "--- curl diretto:"
+          curl -s -X POST -d "prova curl" https://ntfy.sh/lw-sommariva-r7Kq2Vb9mX4-prova | cut -c1-200; echo
+          curl -s -i -X OPTIONS -H "Origin: https://area30music.github.io" -H "Access-Control-Request-Method: POST" https://ntfy.sh/lw-sommariva-r7Kq2Vb9mX4-prova | head -12
           echo "--- sul servizio:"
           curl -s "https://ntfy.sh/lw-sommariva-r7Kq2Vb9mX4-prova/json?poll=1&since=5m" | cut -c1-300
