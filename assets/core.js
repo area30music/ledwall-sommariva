@@ -242,7 +242,7 @@ return {
  seekVideo(sec) { const v = PRE; if (!v || !stage.lastElementChild || !stage.lastElementChild.contains(v)) return; const j = () => { v.currentTime = Math.max(0, sec - .5); t0 = performance.now() - sec * 1000; }; v.readyState > 0 ? j() : v.addEventListener('loadedmetadata', j, { once: true }); },
  setProva(f) { prova = f; show(0); },
  override(path, url) { OV[path] = url; },
- build, slides: () => SL, current: () => idx,
+ build, slides: () => SL, current: () => idx, pos: () => ({ i: idx, e: Math.round((paused ? pauseAt : performance.now()) - t0) }),
  TEMI, festa, fdate, pasqua, onAir, festeOggi, wInfo,
  util: { esc, ymd, pd, addD, short, nice, cap, MESI, GG, T }
 };

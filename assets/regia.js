@@ -290,4 +290,34 @@ LW.init({ el, base: '../', onSlide: renderList });
  LWDati.meteo().then(m => { LW.setMeteo(m); LW.refresh(); });
  all(); fit(); loadFarm(); loadRif();
 })();
+/* ---------- cosa passa davvero sul ledwall ----------
+   Lo schermo manda un segnale ogni 10 minuti (pagina in onda + scaletta).
+   Qui si calcola dove è arrivato adesso, contando i secondi di ogni pagina. */
+(function () {
+ const TOP = 'lw-sommariva-r7Kq2Vb9mX4', MAX = 25 * 60 * 1000; let last = null, stimato = -1;
+ function ora(t) { const d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+ function poll() {
+  fetch('https://ntfy.sh/' + TOP + '/json?poll=1&since=40m', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(tx => {
+   (tx || '').split('\n').forEach(l => { try { const o = JSON.parse(l); if (o.event !== 'message') return; const m = JSON.parse(o.message); if (m && m.sl && m.sl.length && typeof m.t === 'number' && (!last || m.t > last.t)) last = m; } catch (e) {} });
+   draw();
+  }).catch(() => { $('#ondaS').textContent = 'Non riesco a leggere il segnale: controlla internet su questo dispositivo.'; });
+ }
+ function draw() {
+  const pt = $('#ondaPt'), L = $('#ondaL'), S2 = $('#ondaS'), go = $('#ondaGo');
+  if (!last) { pt.className = 'pt'; L.textContent = 'Nessun segnale dallo schermo'; S2.textContent = 'Lo schermo manda un segnale ogni 10 minuti. Se dura più di mezz\'ora, il ledwall è spento, senza internet o sta mostrando altro su VNNOX.'; go.hidden = true; stimato = -1; return; }
+  const age = Date.now() - last.t, sl = last.sl, tot = sl.reduce((a, x) => a + x[1], 0) * 1000;
+  let i = Math.min(last.i, sl.length - 1), rest = last.e + age;
+  if (tot > 0) { rest = rest % tot; let g = 0; while (rest >= sl[i][1] * 1000 && g < 500) { rest -= sl[i][1] * 1000; i = (i + 1) % sl.length; g++; } }
+  stimato = i;
+  if (age > MAX) { pt.className = 'pt ko'; L.textContent = 'Nessun segnale da ' + Math.round(age / 60000) + ' minuti'; S2.textContent = 'Ultimo alle ' + ora(last.t) + ': l\'ultima pagina vista era “' + sl[Math.min(last.i, sl.length - 1)][0] + '”. Il ledwall potrebbe essere spento o senza internet.'; go.hidden = true; return; }
+  pt.className = 'pt ok'; L.textContent = sl[i][0] + ' · ' + Math.max(1, Math.round(sl[i][1] - rest / 1000)) + ' s alla prossima';
+  S2.textContent = 'Pagina ' + (i + 1) + ' di ' + sl.length + ' · calcolata dal segnale delle ' + ora(last.t) + (last.v ? ' · versione ' + last.v : '');
+  go.hidden = false;
+ }
+ $('#ondaGo').onclick = () => { if (!last || stimato < 0) return; const want = last.sl[stimato], P = LW.slides();
+  let j = P.findIndex((x, k) => k === stimato && String(x.l || x.k).slice(0, 30) === want[0]); if (j < 0) j = P.findIndex(x => String(x.l || x.k).slice(0, 30) === want[0]);
+  if (j >= 0) { LW.show(j); toast('Anteprima sulla stessa pagina del ledwall'); } else toast('Quella pagina non è nell\'anteprima di questo dispositivo'); };
+ poll(); setInterval(poll, 60 * 1000); setInterval(draw, 1000);
+ document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+})();
 })();
