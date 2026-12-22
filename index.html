@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/screen.css?v=2612222340">
+<link rel="stylesheet" href="assets/screen.css?v=2612222342">
 </head>
 <body>
 <div id="scr"></div>
@@ -20,9 +20,9 @@ window.onerror = function (msg, src, line) {
   d.textContent = 'Errore: ' + msg + ' (' + String(src || '').split('/').pop() + ':' + line + ') - ' + navigator.userAgent;
 };
 </script>
-<script src="assets/qrcode.min.js?v=2612222340"></script>
-<script src="assets/core.js?v=2612222340"></script>
-<script src="assets/dati.js?v=2612222340"></script>
+<script src="assets/qrcode.min.js?v=2612222342"></script>
+<script src="assets/core.js?v=2612222342"></script>
+<script src="assets/dati.js?v=2612222342"></script>
 <script>
 /* Pagina dello schermo: questo è il link da mettere su VNNOX. */
 (function () {
@@ -50,7 +50,7 @@ window.onerror = function (msg, src, line) {
  setInterval(meteo, 30 * 60 * 1000);
 
  /* quando c'è una versione nuova del sito, si ricarica da sola (solo se internet c'è) */
- var VER = '2612222340';
+ var VER = '2612222342';
  setInterval(function () {
   if (!navigator.onLine) return;
   fetch('versione.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) { v = (v || '').trim(); if (v && v !== VER) location.reload(); }).catch(function () {});
@@ -61,11 +61,11 @@ window.onerror = function (msg, src, line) {
 
  /* segnale per la regia: ogni 10 minuti dice cosa sta passando (servizio gratuito ntfy.sh, solo nomi delle pagine) */
  function segnale() {
-  try { const SLn = LW.slides(); if (!SLn.length || !navigator.onLine) return; const p = LW.pos();
+  try { const SLn = LW.slides(); if (!SLn.length) return; const p = LW.pos();
    const m = JSON.stringify({ v: VER, t: Date.now(), up: Math.round(performance.now() / 1000), i: p.i, e: p.e, sl: SLn.map(x => [String(x.l || x.k).slice(0, 30), Math.round(x.d * 10) / 10, x.k]) });
    const x = new XMLHttpRequest(); x.open('POST', 'https://ntfy.sh/lw-sommariva-r7Kq2Vb9mX4'); x.onerror = function () { setTimeout(segnale, 60 * 1000); }; x.send(m); } catch (e) {}
  }
- setTimeout(segnale, 30 * 1000); setInterval(segnale, 10 * 60 * 1000);
+ setTimeout(segnale, 10 * 1000); setInterval(segnale, 10 * 60 * 1000);
  addEventListener('online', function () { setTimeout(segnale, 5000); }); /* appena torna internet lo dice subito */
 
  /* memoria offline: video, locandine e pagine restano salvati sul lettore */
