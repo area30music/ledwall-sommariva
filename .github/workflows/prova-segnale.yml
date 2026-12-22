@@ -22,6 +22,7 @@ jobs:
           p.on('response',r=>{if(r.url().includes('ntfy'))console.log('RISPOSTA',r.status())});
           await p.goto('https://area30music.github.io/ledwall-sommariva/?prova=1&t='+Date.now());
           await p.waitForTimeout(15000);
+          if (0) 
           console.log('PROVE', await p.evaluate(async(process_LOC)=>{const T='https://ntfy.sh/lw-sommariva-r7Kq2Vb9mX4-prova';const out=[];
            try{const r=await fetch(T,{method:'POST',body:'fetch-cors'});out.push('cors '+r.status);}catch(e){out.push('cors ERR '+e.message)}
            try{await fetch(T,{method:'POST',mode:'no-cors',body:'fetch-nocors'});out.push('nocors ok');}catch(e){out.push('nocors ERR '+e.message)}
