@@ -187,6 +187,7 @@ function vid() { const src = u(S.video || 'media/comune-leggero.mp4');
  return PRE; }
 function park() { if (!PRE) return; try { PRE.pause(); } catch (e) {} hold.appendChild(PRE); }
 function show(i) {
+ try { if (window.LWtick) window.LWtick(); } catch (e) {}
  SL = build();
  if (!SL.length) { stage.innerHTML = '<div class="sl in"><div class="nodata">Comune di Sommariva del Bosco</div></div>'; onEmpty(); onSlide(SL, 0); return; }
  idx = (i + SL.length) % SL.length; t0 = performance.now();
