@@ -356,3 +356,5 @@ rifiuti */
 .scr.giorno .cov .firma{color:#1a1450}
 .cov .firma{display:flex;align-items:center}.cov .firma span{margin-right:7px}.cov .firma i{display:block;width:78px;height:10px;background:url(../media/logo-area30-bianco.png) center/contain no-repeat}
 .scr.giorno .cov .firma i{background-image:url(../media/logo-area30-nero.png)}
+.cov .firma{line-height:11px;height:11px}.cov .firma span{display:block;line-height:11px}.cov .firma i{height:8px;width:62px;margin-top:0}
+.cov .firma i{position:relative;top:-1px}
