@@ -239,6 +239,7 @@ return {
  setMeteo(m) { MET = m; if (S) applyLook(); },
  show, next: () => show(idx + 1), prev: () => show(idx - 1),
  pause(p) { paused = p; if (p) pauseAt = performance.now(); else t0 += performance.now() - pauseAt; },
+ avanza(ms) { if (SL[idx] && SL[idx].k === 'vc') { this.seekVideo(ms / 1000); return; } t0 = performance.now() - Math.max(0, ms); },
  seekVideo(sec) { const v = PRE; if (!v || !stage.lastElementChild || !stage.lastElementChild.contains(v)) return; const j = () => { v.currentTime = Math.max(0, sec - .5); t0 = performance.now() - sec * 1000; }; v.readyState > 0 ? j() : v.addEventListener('loadedmetadata', j, { once: true }); },
  setProva(f) { prova = f; show(0); },
  override(path, url) { OV[path] = url; },

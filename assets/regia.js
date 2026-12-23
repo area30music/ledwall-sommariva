@@ -298,7 +298,7 @@ $('#avvCopia').onclick = () => { const t = $('#avvTopic').textContent; (navigato
    Lo schermo manda un segnale ogni 10 minuti (pagina in onda + scaletta).
    Qui si calcola dove è arrivato adesso, contando i secondi di ogni pagina. */
 (function () {
- const TOP = 'lw-sommariva-r7Kq2Vb9mX4', MAX = 25 * 60 * 1000; let last = null, stimato = -1;
+ const TOP = 'lw-sommariva-r7Kq2Vb9mX4', MAX = 25 * 60 * 1000; let last = null, stimato = -1, stimRest = 0, sync = true;
  function ora(t) { const d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
  function poll() {
   fetch('https://ntfy.sh/' + TOP + '/json?poll=1&since=40m', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(tx => {
@@ -312,16 +312,19 @@ $('#avvCopia').onclick = () => { const t = $('#avvTopic').textContent; (navigato
   const age = Date.now() - last.t, sl = last.sl, tot = sl.reduce((a, x) => a + x[1], 0) * 1000;
   let i = Math.min(last.i, sl.length - 1), rest = last.e + age;
   if (tot > 0) { rest = rest % tot; let g = 0; while (rest >= sl[i][1] * 1000 && g < 500) { rest -= sl[i][1] * 1000; i = (i + 1) % sl.length; g++; } }
-  stimato = i;
+  stimato = i; stimRest = rest;
   if (age > MAX) { pt.className = 'pt ko'; L.textContent = 'Nessun segnale da ' + Math.round(age / 60000) + ' minuti'; S2.textContent = 'Ultimo alle ' + ora(last.t) + ': l\'ultima pagina vista era “' + sl[Math.min(last.i, sl.length - 1)][0] + '”. Il ledwall potrebbe essere spento o senza internet.'; go.hidden = true; return; }
   pt.className = 'pt ok'; L.textContent = sl[i][0] + ' · ' + Math.max(1, Math.round(sl[i][1] - rest / 1000)) + ' s alla prossima';
   S2.textContent = 'Pagina ' + (i + 1) + ' di ' + sl.length + ' · calcolata dal segnale delle ' + ora(last.t) + (last.v ? ' · versione ' + last.v : '');
   go.hidden = false;
+  if (sync && LW.slides().length) { sync = false; allinea(true); }
  }
- $('#ondaGo').onclick = () => { if (!last || stimato < 0) return; const want = last.sl[stimato], P = LW.slides();
+ function allinea(auto) { if (!last || stimato < 0) return false; const want = last.sl[stimato], P = LW.slides();
   let j = P.findIndex((x, k) => k === stimato && String(x.l || x.k).slice(0, 30) === want[0]); if (j < 0) j = P.findIndex(x => String(x.l || x.k).slice(0, 30) === want[0]);
-  if (j >= 0) { LW.show(j); toast('Anteprima sulla stessa pagina del ledwall'); } else toast('Quella pagina non è nell\'anteprima di questo dispositivo'); };
+  if (j < 0) { if (!auto) toast('Quella pagina non è nell\'anteprima di questo dispositivo'); return false; }
+  LW.show(j); setTimeout(() => LW.avanza(stimRest + 300), 300); if (!auto) toast('Anteprima sulla stessa pagina del ledwall'); return true; }
+ $('#ondaGo').onclick = () => allinea(false);
  poll(); setInterval(poll, 60 * 1000); setInterval(draw, 1000);
- document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+ document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync = true; poll(); } });
 })();
 })();
