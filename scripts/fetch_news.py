@@ -1,3 +1,4 @@
+import time
 """Prende le notizie dalle testate locali e sceglie le piu vicine a Sommariva.
 
 Gira su GitHub ogni ora: lo schermo legge solo data/news.json, quindi i siti
@@ -198,7 +199,7 @@ def main():
         n["image"] = ""
         if not src:
             continue
-        nome = "media/news/" + hashlib.sha1(src.encode()).hexdigest()[:16] + ".jpg"
+        nome = "media/news/" + hashlib.sha1(src.encode()).hexdigest()[:16] + "-v.jpg"
         if not os.path.exists(nome):
             try:
                 req = urllib.request.Request(src, headers={"User-Agent": UA, "Referer": n["link"]})
@@ -208,15 +209,21 @@ def main():
                 im = Image.open(io.BytesIO(dati)).convert("RGB")
                 if im.width < 200 or im.height < 120:
                     continue
-                im.thumbnail((900, 900))
-                im.save(nome, "JPEG", quality=80, optimize=True)
+                # taglio centrato alla forma del riquadro foto sul ledwall (circa 4:5, verticale)
+                W, H = 520, 600
+                r = max(W / im.width, H / im.height)
+                im = im.resize((max(W, round(im.width * r)), max(H, round(im.height * r))), Image.LANCZOS)
+                x, y = (im.width - W) // 2, (im.height - H) // 2
+                im = im.crop((x, y, x + W, y + H))
+                im.save(nome, "JPEG", quality=82, optimize=True)
             except Exception as e:
                 print("foto non scaricata:", src[:80], e)
                 continue
         n["image"] = nome
         usate.add(nome)
+    # le foto non piu usate si tengono 2 giorni: uno schermo con la lista vecchia le trova ancora
     for vecchia in glob.glob("media/news/*.jpg"):
-        if vecchia not in usate:
+        if vecchia not in usate and time.time() - os.path.getmtime(vecchia) > 2 * 86400:
             os.remove(vecchia)
 
     if scelte:  # se tutte le testate falliscono, si tiene il file vecchio
