@@ -385,3 +385,6 @@ rifiuti */
 .bar .fb{display:flex;flex-direction:column;align-items:center;justify-content:center;margin-right:14px;color:#6b6890;font:700 8px/1 'Hanken Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .bar .fb img{height:9px;width:auto;margin-top:4px;opacity:.85}
 .bar .fb>*+*{margin-left:0}
+/* firma al centro dello spazio tra nome e orologio */
+.bar .nm{flex:none}
+.bar .fb{flex:1;margin-right:0}
