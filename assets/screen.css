@@ -350,3 +350,9 @@ rifiuti */
 .scr.giorno .mini .c b{color:#1a1300}
 .intro .r{height:auto;max-height:316px}
 .intro .r.scorre{height:316px}
+
+.cov .firma{position:absolute;right:14px;bottom:10px;font:700 11px/1 'Hanken Grotesk',sans-serif;color:#fff;opacity:.75;letter-spacing:.04em}
+.cov .firma b{letter-spacing:.12em}
+.scr.giorno .cov .firma{color:#1a1450}
+.cov .firma{display:flex;align-items:center}.cov .firma span{margin-right:7px}.cov .firma i{display:block;width:78px;height:10px;background:url(../media/logo-area30-bianco.png) center/contain no-repeat}
+.scr.giorno .cov .firma i{background-image:url(../media/logo-area30-nero.png)}

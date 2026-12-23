@@ -188,3 +188,9 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 .onda .ot span{font-size:13px;color:var(--mute)}
 @media (max-width:600px){.card.onda{flex-wrap:wrap}.onda .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.onda .pt.ok{animation:none}}
+
+.side .firma{display:block;color:#fff;opacity:.7;font-size:12px;text-decoration:none;padding:8px 12px 0;letter-spacing:.02em}
+.side .firma b{letter-spacing:.08em}
+.side .firma:hover{opacity:1;text-decoration:underline}
+@media (max-width:860px){.side .firma{display:none}}
+.side .firma span{display:block;margin-bottom:5px}.side .firma img{height:13px;width:auto;display:block}
