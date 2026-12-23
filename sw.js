@@ -1,8 +1,8 @@
 /* Memoria offline dello schermo.
    - pagine, codice e dati: prima la rete, se manca usa la copia salvata
    - video, foto, font: prima la copia salvata, poi la rete (e la salva) */
-const C = 'ledwall-2612231814';
-const SHELL = ['./', 'index.html', 'assets/screen.css?v=2612231814', 'assets/core.js?v=2612231814', 'assets/dati.js?v=2612231814', 'assets/qrcode.min.js?v=2612231814',
+const C = 'ledwall-2612231817';
+const SHELL = ['./', 'index.html', 'assets/screen.css?v=2612231817', 'assets/core.js?v=2612231817', 'assets/dati.js?v=2612231817', 'assets/qrcode.min.js?v=2612231817',
  'data/config.json', 'data/news.json', 'data/farmacie.json', 'data/rifiuti.json', 'media/stemma.png', 'media/sfondo-eventi.jpg', 'media/sfondo-news.jpg', 'media/comune.mp4'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });

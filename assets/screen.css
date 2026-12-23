@@ -358,3 +358,16 @@ rifiuti */
 .scr.giorno .cov .firma i{background-image:url(../media/logo-area30-nero.png)}
 .cov .firma{line-height:11px;height:11px}.cov .firma span{display:block;line-height:11px}.cov .firma i{height:8px;width:62px;margin-top:0}
 .cov .firma i{position:relative;top:-1px}
+
+/* evento: piu grande, riempie la colonna */
+.evs .lab{font-size:13px}
+.evs h4{max-height:130px;line-height:1.12}
+.evs .ln{margin:12px 0 10px}
+.evs .st{max-height:80px;line-height:1.25}
+.evs .when{margin-top:20px}
+.evs .cal{width:86px;height:90px;padding-top:11px;border-radius:12px}
+.evs .cal b{font-size:46px}.evs .cal small{font-size:15px}
+.evs .wt{font-size:21px}.evs .wt small{font-size:30px;margin-top:2px}
+.evs .when>*+*{margin-left:16px}
+.evs .lu{margin-top:18px;font-size:21px}
+.evs .lu svg{width:22px;height:22px}

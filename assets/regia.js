@@ -101,22 +101,25 @@ $('#evForm').onsubmit = async e => { e.preventDefault(); const data = $('#evData
  try {
   let img = null;
   if (file) { if (!token) { toast('Per caricare le locandine serve la chiave'); btn.disabled = false; return; } btn.textContent = 'Carico il file…'; img = await upload(file); }
-  const o = { tipo, tit: $('#evTit').value.trim(), sub: $('#evSub').value.trim(), data, ora: $('#evOra').value, lu: $('#evLu').value.trim(), da: $('#evDa').value || addD(data, -7), a: $('#evA').value || data };
+  const o = { tipo, tit: $('#evTit').value.trim(), sub: $('#evSub').value.trim(), data, ora: $('#evOra').value, fine: $('#evFine').value, lu: $('#evLu').value.trim(), da: $('#evDa').value || addD(data, -7), a: $('#evA').value || data };
   let ev; if (evEd) { ev = S.events.find(x => x.id === evEd); Object.assign(ev, o); if (img) ev.img = img; }
   else { if (!img) { toast('Scegli prima la locandina, l\u2019immagine o il video'); btn.disabled = false; btn.textContent = 'Metti in onda'; return; } ev = { id: Date.now(), img, ...o }; S.events.push(ev); }
   evEd = null; e.target.reset(); file = null; setTipo('loc'); renderEv(); dirty();
   toast(LW.onAir(ev) ? 'Fatto: lo vedi già nel giro' : 'Salvato: andrà in onda da solo');
  } catch (err) { toast(err.message === 'troppo grande' ? 'Il file è troppo grande (massimo 45 MB)' : 'Caricamento non riuscito, riprova'); }
  btn.disabled = false; btn.textContent = 'Metti in onda'; };
+let evPassati = false;
 function renderEv() {
- const l = [...S.events].sort((a, b) => a.data.localeCompare(b.data));
- $('#evList').innerHTML = l.length ? l.map(e => { const end = e.a || e.data, st = T() > end ? ['t-old', 'Finito'] : LW.onAir(e) ? ['t-on', 'In onda fino al ' + short(end)] : ['t-next', 'Dal ' + short(e.da || addD(e.data, -7))];
+ const all = [...S.events].sort((a, b) => a.data.localeCompare(b.data)), fin = e => T() > (e.a || e.data);
+ const pas = all.filter(fin).reverse(), l = evPassati ? pas : all.filter(e => !fin(e));
+ const sw = pas.length ? `<button type="button" class="btn s evp" id="evPas">${evPassati ? '← Torna agli eventi in programma' : 'Eventi finiti (' + pas.length + ')'}</button>` : '';
+ $('#evList').innerHTML = sw + (l.length ? l.map(e => { const end = e.a || e.data, st = T() > end ? ['t-old', 'Finito'] : LW.onAir(e) ? ['t-on', 'In onda fino al ' + short(end)] : ['t-next', 'Dal ' + short(e.da || addD(e.data, -7))];
   const th = e.tipo !== 'vid' && e.img ? `style="background-image:url('${e.img.startsWith('blob:') ? e.img : '../' + e.img}')"` : '';
-  return `<div class="ev"><div class="th" ${th}>${e.tipo === 'vid' ? 'video' : ''}</div><div><b>${esc(e.tit || (e.tipo === 'img' ? 'Immagine' : 'Video'))}</b><small>${esc(nice(e.data))}${e.ora ? ' · ' + esc(e.ora) : ''}${e.lu ? ' · ' + esc(e.lu) : ''}</small><br><span class="tag ${st[0]}">${st[1]}</span></div><div style="display:flex"><button class="x" data-ed="${e.id}" aria-label="Modifica">✎</button><button class="x" data-del="${e.id}" aria-label="Elimina">×</button></div></div>`; }).join('') : '<p class="note">Nessun evento. Caricane uno a sinistra.</p>';
+  return `<div class="ev"><div class="th" ${th}>${e.tipo === 'vid' ? 'video' : ''}</div><div><b>${esc(e.tit || (e.tipo === 'img' ? 'Immagine' : 'Video'))}</b><small>${esc(nice(e.data))}${e.ora ? ' · ' + esc(e.ora) + (e.fine ? '–' + esc(e.fine) : '') : ''}${e.lu ? ' · ' + esc(e.lu) : ''}</small><br><span class="tag ${st[0]}">${st[1]}</span></div><div style="display:flex"><button class="x" data-ed="${e.id}" aria-label="Modifica">✎</button><button class="x" data-del="${e.id}" aria-label="Elimina">×</button></div></div>`; }).join('') : '<p class="note">Nessun evento in programma. Caricane uno a sinistra.</p>');
 }
-$('#evList').onclick = e => { const b = e.target.closest('[data-del]'), m = e.target.closest('[data-ed]');
+$('#evList').onclick = e => { if (e.target.closest('#evPas')) { evPassati = !evPassati; renderEv(); return; } const b = e.target.closest('[data-del]'), m = e.target.closest('[data-ed]');
  if (b) { const ev = S.events.find(x => x.id == b.dataset.del); if (!confirmBox(b, 'Togliere «' + (ev.tit || 'evento') + '»?')) return; S.events = S.events.filter(x => x.id != b.dataset.del); renderEv(); dirty(); toast('Evento tolto'); }
- if (m) { const ev = S.events.find(x => x.id == m.dataset.ed); evEd = ev.id; file = null; setTipo(ev.tipo); $('#evTit').value = ev.tit || ''; $('#evSub').value = ev.sub || ''; $('#evData').value = ev.data; $('#evOra').value = ev.ora || ''; $('#evLu').value = ev.lu || ''; $('#evDa').value = ev.da || ''; $('#evA').value = ev.a || ev.data; if (ev.img && ev.tipo !== 'vid') $('#dropTx').innerHTML = `<img src="${ev.img.startsWith('blob:') ? ev.img : '../' + ev.img}" alt="">Locandina attuale, tocca per cambiarla`; $('#evSave').textContent = 'Salva le modifiche'; $('#evForm').scrollIntoView({ behavior: 'smooth' }); } };
+ if (m) { const ev = S.events.find(x => x.id == m.dataset.ed); evEd = ev.id; file = null; setTipo(ev.tipo); $('#evTit').value = ev.tit || ''; $('#evSub').value = ev.sub || ''; $('#evData').value = ev.data; $('#evOra').value = ev.ora || ''; $('#evFine').value = ev.fine || ''; $('#evLu').value = ev.lu || ''; $('#evDa').value = ev.da || ''; $('#evA').value = ev.a || ev.data; if (ev.img && ev.tipo !== 'vid') $('#dropTx').innerHTML = `<img src="${ev.img.startsWith('blob:') ? ev.img : '../' + ev.img}" alt="">Locandina attuale, tocca per cambiarla`; $('#evSave').textContent = 'Salva le modifiche'; $('#evForm').scrollIntoView({ behavior: 'smooth' }); } };
 /* conferma a due tocchi, senza finestre del browser */
 function confirmBox(btn, msg) { if (btn.dataset.sure) return true; btn.dataset.sure = 1; btn.textContent = '✓'; toast(msg + ' Tocca di nuovo per confermare.'); setTimeout(() => { delete btn.dataset.sure; btn.textContent = '×'; }, 3500); return false; }
 

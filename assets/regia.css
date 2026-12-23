@@ -195,3 +195,4 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 @media (max-width:860px){.side .firma{display:none}}
 .side .firma span{display:block;margin-bottom:5px}.side .firma img{height:13px;width:auto;display:block}
 .side .firma{text-align:center;padding-left:0;padding-right:0}.side .firma img{margin:0 auto}
+.evp{margin:0 0 12px}
