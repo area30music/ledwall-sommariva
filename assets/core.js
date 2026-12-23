@@ -211,12 +211,11 @@ function updChiaro() { const s = SL[idx]; scr.classList.toggle('chiaro', !!(s &&
 function tick(now) {
  if (SL.length && !paused) { const el = (now - t0) / 1000, d = SL[idx].d; prog.style.width = Math.min(100, el / d * 100) + '%'; if (el >= d) { const pr = SL[idx].prova; if (pr) prova = null; show(pr ? 0 : idx + 1); } }
  const cv = stage.querySelector('.sl.vc.in'); if (cv) { const v = cv.querySelector('video'), t = v ? v.currentTime : 0; let mi = false; cv.querySelectorAll('.cap').forEach(c => { const on = t >= +c.dataset.a && t < +c.dataset.b; c.classList.toggle('on', on); if (on && c.dataset.mi) mi = true; }); cv.classList.toggle('mi', mi); }
- requestAnimationFrame(tick);
 }
 function clock() { const d = new Date(); scr.querySelector('.ckT').innerHTML = pad(d.getHours()) + '<i>:</i>' + pad(d.getMinutes()); scr.querySelector('.ckD').textContent = GG[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].slice(0, 3); }
 function applyTema() { const t = S.tema || 'none', T0 = TEMI.find(x => x[0] === t) || TEMI[0]; if (scr.dataset.tema === t || (t === 'none' && !scr.dataset.tema && deco.dataset.t === t)) return;
  deco.dataset.t = t; if (t === 'none') delete scr.dataset.tema; else scr.dataset.tema = t; scr.style.setProperty('--tm', T0[3]);
- const P = PART[t] || []; deco.innerHTML = P.length ? Array.from({ length: t === 'natale' ? 20 : 13 }, (_, i) => { const p = P[i % P.length]; return `<i class="${p[2] || ''}" style="left:${Math.random() * 100}%;${p[1] ? `color:${p[1]};` : ''}font-size:${(p[0].length > 4 ? 18 : 10) + Math.random() * 14}px;animation-duration:${7 + Math.random() * 8}s;animation-delay:-${Math.random() * 14}s">${p[0]}</i>`; }).join('') : ''; }
+ const P = PART[t] || []; deco.innerHTML = P.length ? Array.from({ length: t === 'natale' ? 9 : 7 }, (_, i) => { const p = P[i % P.length]; return `<i class="${p[2] || ''}" style="left:${Math.random() * 100}%;${p[1] ? `color:${p[1]};` : ''}font-size:${(p[0].length > 4 ? 18 : 10) + Math.random() * 14}px;animation-duration:${7 + Math.random() * 8}s;animation-delay:-${Math.random() * 14}s">${p[0]}</i>`; }).join('') : ''; }
 function isDay() { const now = new Date(), O = S && S.orari;
  if (O && O.mode === 'fissi' && O.chiaro && O.scuro) { const m = now.getHours() * 60 + now.getMinutes(), hm = t => { const p = t.split(':'); return +p[0] * 60 + +p[1]; }; const a = hm(O.chiaro), b = hm(O.scuro); return a < b ? m >= a && m < b : m >= a || m < b; } if (MET && MET.sunrise && MET.sunset && MET.sunDay === T()) { return now >= new Date(MET.sunrise) && now < new Date(MET.sunset); } const h = now.getHours(); return h >= 8 && h < 17; }
 function applyLook() { const L = S.look || 'auto', day = L === 'giorno' || (L === 'auto' && isDay()); scr.classList.toggle('giorno', day); if (MET) MET.night = !day; updChiaro(); }
@@ -228,7 +227,7 @@ function init(opt) {
  stage = scr.querySelector('.stage'); prog = scr.querySelector('.prog'); sweep = scr.querySelector('.sweep'); deco = scr.querySelector('.deco');
  clock(); setInterval(clock, 15000); setInterval(() => { if (S) applyLook(); }, 60000);
 }
-function setState(s) { S = s; applyTema(); applyLook(); if (build().some(x => x.k === 'vc')) vid(); if (!started) { started = true; show(0); requestAnimationFrame(tick); } }
+function setState(s) { S = s; applyTema(); applyLook(); if (build().some(x => x.k === 'vc')) vid(); if (!started) { started = true; show(0); setInterval(() => tick(performance.now()), 250); } }
 function refresh() { SL = build(); if (idx >= SL.length) idx = 0; if (SL.length && stage.querySelector('.nodata')) { show(0); return; } onSlide(SL, idx); }
 
 return {

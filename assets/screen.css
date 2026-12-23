@@ -388,3 +388,7 @@ rifiuti */
 /* firma al centro dello spazio tra nome e orologio */
 .bar .nm{flex:none}
 .bar .fb{flex:1;margin-right:0}
+
+/* piu leggero per il Taurus: barra che scorre fluida anche aggiornata 4 volte al secondo, ape meno frenetica */
+.prog{transition:width .25s linear}
+.bee .wg{animation-duration:.16s}
