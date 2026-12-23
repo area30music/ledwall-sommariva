@@ -301,8 +301,8 @@ $('#avvCopia').onclick = () => { const t = $('#avvTopic').textContent; (navigato
  const TOP = 'lw-sommariva-r7Kq2Vb9mX4', MAX = 25 * 60 * 1000; let last = null, stimato = -1, stimRest = 0, sync = true;
  function ora(t) { const d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
  function poll() {
-  fetch('https://ntfy.sh/' + TOP + '/json?poll=1&since=40m', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(tx => {
-   (tx || '').split('\n').forEach(l => { try { const o = JSON.parse(l); if (o.event !== 'message') return; const m = JSON.parse(o.message); if (m && m.sl && m.sl.length && typeof m.t === 'number' && (!last || m.t > last.t)) last = m; } catch (e) {} });
+  fetch('https://ledwall-ponte.info-area30.workers.dev/stato?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(m => {
+   if (m && m.sl && m.sl.length && typeof m.t === 'number' && (!last || m.t > last.t)) last = m;
    draw();
   }).catch(() => { $('#ondaS').textContent = 'Non riesco a leggere il segnale: controlla internet su questo dispositivo.'; });
  }

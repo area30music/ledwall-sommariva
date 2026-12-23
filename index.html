@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/screen.css?v=2612231831">
+<link rel="stylesheet" href="assets/screen.css?v=2612231839">
 </head>
 <body>
 <div id="scr"></div>
@@ -21,9 +21,9 @@ window.onerror = function (msg, src, line) {
   d.textContent = 'Errore: ' + msg + ' (' + String(src || '').split('/').pop() + ':' + line + ') - ' + navigator.userAgent;
 };
 </script>
-<script src="assets/qrcode.min.js?v=2612231831"></script>
-<script src="assets/core.js?v=2612231831"></script>
-<script src="assets/dati.js?v=2612231831"></script>
+<script src="assets/qrcode.min.js?v=2612231839"></script>
+<script src="assets/core.js?v=2612231839"></script>
+<script src="assets/dati.js?v=2612231839"></script>
 <script>
 /* Pagina dello schermo: questo è il link da mettere su VNNOX. */
 (function () {
@@ -51,7 +51,7 @@ window.onerror = function (msg, src, line) {
  setInterval(meteo, 30 * 60 * 1000);
 
  /* quando c'è una versione nuova del sito, si ricarica da sola (solo se internet c'è) */
- var VER = '2612231831';
+ var VER = '2612231839';
  var ultVer = Date.now();
  function controllaVersione() { ultVer = Date.now();
   fetch('versione.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) { v = (v || '').trim(); if (v && v !== VER) location.reload(); }).catch(function () {});
@@ -63,12 +63,11 @@ window.onerror = function (msg, src, line) {
 
  /* segnale per la regia: ogni 10 minuti dice cosa sta passando (servizio gratuito ntfy.sh, solo nomi delle pagine) */
  var ultSeg = 0;
- /* diagnosi temporanea: stato dell'ultimo segnale, minuscolo in basso */
- function diag(t) { try { var d = document.getElementById('diag'); if (!d) { d = document.createElement('div'); d.id = 'diag'; d.style.cssText = 'position:absolute;left:4px;bottom:1px;font:9px sans-serif;color:#999;z-index:20'; (document.querySelector('.scr') || document.body).appendChild(d); } d.textContent = 'segnale: ' + t + ' ' + new Date().toTimeString().slice(0, 5); } catch (e) {} }
+
  function segnale() { ultSeg = Date.now();
   try { const SLn = LW.slides(); if (!SLn.length) return; const p = LW.pos();
    const m = JSON.stringify({ v: VER, t: Date.now(), up: Math.round(performance.now() / 1000), i: p.i, e: p.e, sl: SLn.map(x => [String(x.l || x.k).slice(0, 30), Math.round(x.d * 10) / 10, x.k]) });
-   const x = new XMLHttpRequest(); x.open('POST', 'https://ledwall-ponte.info-area30.workers.dev/' + (location.search.indexOf('prova') >= 0 ? '?prova=1' : '')); x.onload = function () { diag('ok ' + x.status); }; x.onerror = function () { diag('errore ' + x.status); setTimeout(segnale, 60 * 1000); }; x.send(m); diag('invio'); } catch (e) {}
+   const x = new XMLHttpRequest(); x.open('POST', 'https://ledwall-ponte.info-area30.workers.dev/' + (location.search.indexOf('prova') >= 0 ? '?prova=1' : '')); x.onerror = function () { setTimeout(segnale, 60 * 1000); }; x.send(m); } catch (e) {}
  }
  setTimeout(segnale, 10 * 1000); setInterval(segnale, 10 * 60 * 1000);
  addEventListener('online', function () { setTimeout(segnale, 5000); });
