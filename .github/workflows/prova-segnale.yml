@@ -22,5 +22,5 @@ jobs:
           JS
           node p.js
           sleep 3
-          echo "--- sul servizio:"
-          curl -s "https://ntfy.sh/lw-sommariva-r7Kq2Vb9mX4-prova/json?poll=1&since=5m" | cut -c1-200
+          echo "--- ponte prova:"; curl -s "https://ledwall-ponte.info-area30.workers.dev/stato?prova=1&t=$RANDOM" | cut -c1-160; echo
+          echo "--- ponte ledwall:"; curl -s "https://ledwall-ponte.info-area30.workers.dev/stato?t=$RANDOM" | cut -c1-160; echo
