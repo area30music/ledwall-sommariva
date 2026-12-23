@@ -1,5 +1,41 @@
 [
  {
+  "source": "IdeaWebTV",
+  "title": "Polizia di Stato a fianco di ABIO e dell’Ospedale di Savigliano",
+  "link": "https://www.ideawebtv.it/2026/12/23/polizia-di-stato-a-fianco-di-abio-e-dellospedale-di-savigliano/",
+  "image": "media/news/ef1830f419b5c8e5.jpg",
+  "date": "2026-12-23T15:25:10+00:00",
+  "score": 3,
+  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/donazione-polizia-ospedale-savigliano.jpg"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "Bra: scontro tra tre auto sulla provinciale 7, una si ribalta",
+  "link": "https://www.gazzettadalba.it/2026/12/bra-scontro-tra-tre-auto-sulla-provinciale-7-una-si-ribalta/",
+  "image": "media/news/03d21042532e9351.jpg",
+  "date": "2026-12-23T15:19:48+00:00",
+  "score": 3,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-16.03.04.jpeg"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "La Polizia dona 1.000 euro ai piccoli pazienti di Savigliano",
+  "link": "https://www.gazzettadalba.it/2026/12/la-polizia-dona-1-000-euro-ai-piccoli-pazienti-di-savigliano/",
+  "image": "media/news/7117c98a16e24e5b.jpg",
+  "date": "2026-12-23T12:54:22+00:00",
+  "score": 3,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/Polizia-Cuneo.png"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "Data center a Fossano, il caso entra in Consiglio comunale: per ora nessun contatto ufficiale",
+  "link": "https://www.gazzettadalba.it/2026/12/data-center-a-fossano-il-caso-entra-in-consiglio-per-ora-nessun-contatto-ufficiale/",
+  "image": "media/news/30f7b179468c364a.jpg",
+  "date": "2026-12-23T12:18:46+00:00",
+  "score": 3,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/07/datacenter_interno.jpg"
+ },
+ {
   "source": "Gazzetta d’Alba",
   "title": "Il Consiglio comunale di Bra approva il Bilancio di previsione 2027/2029",
   "link": "https://www.gazzettadalba.it/2026/12/il-consiglio-comunale-di-bra-approva-il-bilancio-di-previsione-2027-2029/",
@@ -9,84 +45,48 @@
   "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/municipio_natale-1.jpg"
  },
  {
-  "source": "IdeaWebTV",
-  "title": "Basket C/M: Savigliano chiude il 2026 con un uno-due in trasferta",
-  "link": "https://www.ideawebtv.it/2026/12/23/basket-c-m-savigliano-chiude-il-2026-con-un-uno-due-in-trasferta/",
-  "image": "media/news/2158eefde701f500.jpg",
-  "date": "2026-12-23T08:43:30+00:00",
-  "score": 3,
-  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/basket-savigliano-cm-azione-6.jpg"
- },
- {
-  "source": "Gazzetta d’Alba",
-  "title": "Inaugurato a Cinzano il nuovo spazio di gioco e relazione dell’Istituto comprensivo",
-  "link": "https://www.gazzettadalba.it/2026/12/inaugurato-a-cinzano-il-nuovo-spazio-di-gioco-e-relazione-dellistituto-comprensivo/",
-  "image": "media/news/aa8f7fe16698cc2e.jpg",
-  "date": "2026-12-23T08:31:27+00:00",
-  "score": 3,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/1.png"
- },
- {
   "source": "TargatoCN",
-  "title": "Viabilità, in arrivo 3,4 milioni per la manutenzione delle strade della Granda",
-  "link": "https://www.targatocn.it/2026/12/23/leggi-notizia/argomenti/viabilita/articolo/viabilita-in-arrivo-34-milioni-per-la-manutenzione-delle-strade-della-granda.html",
-  "image": "media/news/10c226d907935e3d.jpg",
-  "date": "2026-12-23T10:21:00+01:00",
+  "title": "Rapaci ai mercatini di Busca, gli ambientalisti rispondono: \"Non sono animali da spettacolo\"",
+  "link": "https://www.targatocn.it/2026/12/23/leggi-notizia/argomenti/attualita/articolo/rapaci-ai-mercatini-di-busca-gli-ambientalisti-rispondono-non-sono-animali-da-spettacolo.html",
+  "image": "media/news/63e1e555a3ac40a0.jpg",
+  "date": "2026-12-23T17:43:00+01:00",
   "score": 2,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2025/04/lavori_provincia_strade_caprauna_e_ormea.jpeg"
- },
- {
-  "source": "TargatoCN",
-  "title": "Alba, bilancio da 39,3 milioni: tariffe dei servizi invariate e aumenti mirati",
-  "link": "https://www.targatocn.it/2026/12/23/leggi-notizia/argomenti/politica/articolo/alba-bilancio-da-393-milioni-tariffe-dei-servizi-invariate-e-aumenti-mirati-1.html",
-  "image": "media/news/6995b770fb0496a6.jpg",
-  "date": "2026-12-23T10:15:00+01:00",
-  "score": 2,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/lavocedialba/2026/12/Alba_copertina.jpg"
- },
- {
-  "source": "TargatoCN",
-  "title": "Alba, un anno di Consiglio comunale: 46 sedute di Commissione e 90 tra interrogazioni e interpellanze",
-  "link": "https://www.targatocn.it/2026/12/23/leggi-notizia/argomenti/politica/articolo/alba-un-anno-di-consiglio-comunale-46-sedute-di-commissione-e-90-tra-interrogazioni-e-interpellanz-1.html",
-  "image": "media/news/e803825e96f07d73.jpg",
-  "date": "2026-12-23T10:07:00+01:00",
-  "score": 2,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2026/12/Consiglio_Comunale_2026.jpg"
- },
- {
-  "source": "TargatoCN",
-  "title": "Saluzzo, in Consiglio l’esame del bilancio, ma l’assessore delegato non ci sarà",
-  "link": "https://www.targatocn.it/2026/12/23/leggi-notizia/argomenti/politica/articolo/saluzzo-in-consiglio-lesame-del-bilancio-ma-lassessore-delegato-non-ci-sara.html",
-  "image": "media/news/d84047c82ccbbcfd.jpg",
-  "date": "2026-12-23T10:06:00+01:00",
-  "score": 2,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2026/12/saluzzo_consiglio.png"
+  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/progetto_migrans_osservazione_rapaci.jpg"
  },
  {
   "source": "IdeaWebTV",
-  "title": "Acqua Sant’Anna Cuneo: metà stagione in linea con le attese: ora si punta a crescere",
-  "link": "https://www.ideawebtv.it/2026/12/23/acqua-santanna-cuneo-meta-stagione-in-linea-con-le-attese-ora-si-punta-a-crescere/",
-  "image": "media/news/ed98675108b72ca1.jpg",
-  "date": "2026-12-23T09:50:19+00:00",
+  "title": "Farigliano: approvato il progetto del primo lotto della nuova rotatoria sulla Sp 12",
+  "link": "https://www.ideawebtv.it/2026/12/23/farigliano-approvato-il-progetto-del-primo-lotto-della-nuova-rotatoria-sulla-sp-12/",
+  "image": "media/news/d5402efb73099910.jpg",
+  "date": "2026-12-23T16:10:24+00:00",
   "score": 2,
-  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/palazzetto-cuneo-.jpg"
+  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/Area-rotonda-Farigliano-da-Farigliano.jpg"
  },
  {
   "source": "IdeaWebTV",
-  "title": "Rotary Club Alba: una cena di Natale all’insegna dell’amicizia, dell’accoglienza e della solidarietà",
-  "link": "https://www.ideawebtv.it/2026/12/23/rotary-club-alba-una-cena-di-natale-allinsegna-dellamicizia-dellaccoglienza-e-della-solidarieta/",
-  "image": "media/news/cbf050a033f38779.jpg",
-  "date": "2026-12-23T09:43:44+00:00",
+  "title": "Limone for Family accende l’inverno: da Natale a Carnevale, Limone Piemonte diventa il paese delle famiglie",
+  "link": "https://www.ideawebtv.it/2026/12/23/limone-for-family-accende-linverno-da-natale-a-carnevale-limone-piemonte-diventa-il-paese-delle-famiglie/",
+  "image": "media/news/bfe5267d702f9bba.jpg",
+  "date": "2026-12-23T16:00:31+00:00",
   "score": 2,
-  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/rotary-alba.jpg"
+  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/limone-for-family-Pochettino.jpg"
  },
  {
   "source": "IdeaWebTV",
-  "title": "Comune di Alba, chiusura al pubblico degli uffici nei pomeriggi del 24 e 31 dicembre",
-  "link": "https://www.ideawebtv.it/2026/12/23/comune-di-alba-chiusura-al-pubblico-degli-uffici-nei-pomeriggi-del-24-e-31-dicembre/",
-  "image": "media/news/2ea90de007b574bc.jpg",
-  "date": "2026-12-23T09:30:46+00:00",
+  "title": "AGGIORNAMENTO – Ormea, riaperta la SS 28 dopo l’incidente fra due autovetture",
+  "link": "https://www.ideawebtv.it/2026/12/23/aggiornamento-ormea-riaperta-la-ss-28-dopo-lincidente-fra-due-autovetture/",
+  "image": "media/news/835184b7e3fafcef.jpg",
+  "date": "2026-12-23T15:14:26+00:00",
   "score": 2,
-  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/11/comune-alba-municipio.jpg"
+  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/vigili-del-fuoco-repertorio.jpeg"
+ },
+ {
+  "source": "TargatoCN",
+  "title": "Gruppo Rina accoglie Permira e Cdp Equity come nuovi partner strategici",
+  "link": "https://www.targatocn.it/2026/12/23/leggi-notizia/articolo/gruppo-rina-accoglie-permira-e-cdp-equity-come-nuovi-partner-strategici.html",
+  "image": "media/news/699bc1f1cb05513e.jpg",
+  "date": "2026-12-23T18:08:06+01:00",
+  "score": 1,
+  "orig": "https://www.targatocn.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-22606c45fa69-50134e81293e-1000_format_medium_barchiesi_generali_us.jpeg.jpeg"
  }
 ]
