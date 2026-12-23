@@ -109,7 +109,7 @@ $('#evForm').onsubmit = async e => { e.preventDefault(); const data = $('#evData
  } catch (err) { toast(err.message === 'troppo grande' ? 'Il file è troppo grande (massimo 45 MB)' : 'Caricamento non riuscito, riprova'); }
  btn.disabled = false; btn.textContent = 'Metti in onda'; };
 let evPassati = false;
-function renderEv() {
+function renderEv() { setTimeout(renderReso, 0);
  const all = [...S.events].sort((a, b) => a.data.localeCompare(b.data)), fin = e => T() > (e.a || e.data);
  const pas = all.filter(fin).reverse(), l = evPassati ? pas : all.filter(e => !fin(e));
  const sw = pas.length ? `<button type="button" class="btn s evp" id="evPas">${evPassati ? '← Torna agli eventi in programma' : 'Eventi finiti (' + pas.length + ')'}</button>` : '';
@@ -118,19 +118,44 @@ function renderEv() {
   return `<div class="ev"><div class="th" ${th}>${e.tipo === 'vid' ? 'video' : ''}</div><div><b>${esc(e.tit || (e.tipo === 'img' ? 'Immagine' : 'Video'))}</b><small>${esc(nice(e.data))}${e.ora ? ' · ' + esc(e.ora) + (e.fine ? '–' + esc(e.fine) : '') : ''}${e.lu ? ' · ' + esc(e.lu) : ''}</small><br><span class="tag ${st[0]}">${st[1]}</span></div><div style="display:flex"><button class="x" data-ed="${e.id}" aria-label="Modifica">✎</button><button class="x" data-del="${e.id}" aria-label="Elimina">×</button></div></div>`; }).join('') : '<p class="note">Nessun evento in programma. Caricane uno a sinistra.</p>');
 }
 $('#evList').onclick = e => { if (e.target.closest('#evPas')) { evPassati = !evPassati; renderEv(); return; } const b = e.target.closest('[data-del]'), m = e.target.closest('[data-ed]');
- if (b) { const ev = S.events.find(x => x.id == b.dataset.del); if (!confirmBox(b, 'Togliere «' + (ev.tit || 'evento') + '»?')) return; S.events = S.events.filter(x => x.id != b.dataset.del); renderEv(); dirty(); toast('Evento tolto'); }
+ if (b) { const ev = S.events.find(x => x.id == b.dataset.del); if (!confirmBox(b, 'Togliere «' + (ev.tit || 'evento') + '»?')) return; archivia('Evento', ev); S.events = S.events.filter(x => x.id != b.dataset.del); renderEv(); dirty(); toast('Evento tolto'); }
  if (m) { const ev = S.events.find(x => x.id == m.dataset.ed); evEd = ev.id; file = null; setTipo(ev.tipo); $('#evTit').value = ev.tit || ''; $('#evSub').value = ev.sub || ''; $('#evData').value = ev.data; $('#evOra').value = ev.ora || ''; $('#evFine').value = ev.fine || ''; $('#evLu').value = ev.lu || ''; $('#evDa').value = ev.da || ''; $('#evA').value = ev.a || ev.data; if (ev.img && ev.tipo !== 'vid') $('#dropTx').innerHTML = `<img src="${ev.img.startsWith('blob:') ? ev.img : '../' + ev.img}" alt="">Locandina attuale, tocca per cambiarla`; $('#evSave').textContent = 'Salva le modifiche'; $('#evForm').scrollIntoView({ behavior: 'smooth' }); } };
 /* conferma a due tocchi, senza finestre del browser */
 function confirmBox(btn, msg) { if (btn.dataset.sure) return true; btn.dataset.sure = 1; btn.textContent = '✓'; toast(msg + ' Tocca di nuovo per confermare.'); setTimeout(() => { delete btn.dataset.sure; btn.textContent = '×'; }, 3500); return false; }
 
 /* ---------- avvisi ---------- */
 let avEd = null;
+/* ---------- resoconto pubblicazioni ---------- */
+function archivia(tipo, x) { if (!x) return; S.archivio = S.archivio || []; if (S.archivio.some(a => a.id === x.id)) return;
+ S.archivio.push({ id: x.id, tipo, tit: x.tit || (x.tipo === 'vid' ? 'Video' : x.tipo === 'img' ? 'Immagine' : 'Senza titolo'), da: x.da || x.data || T(), a: x.a || x.data || x.da || T(), data: x.data || '' }); }
+function pubbl() { const L = [];
+ (S.events || []).forEach(e => L.push({ id: e.id, tipo: 'Evento', tit: e.tit || (e.tipo === 'vid' ? 'Video' : e.tipo === 'img' ? 'Immagine' : 'Senza titolo'), da: e.da || e.data, a: e.a || e.data, data: e.data }));
+ (S.avvisi || []).forEach(a => L.push({ id: a.id, tipo: 'Avviso', tit: a.tit, da: a.da, a: a.a, data: '' }));
+ (S.archivio || []).forEach(a => { if (!L.some(x => x.id === a.id)) L.push(Object.assign({ tolto: true }, a)); });
+ return L.filter(x => x.da).sort((a, b) => a.da.localeCompare(b.da)); }
+function giorni(da, a) { return Math.max(1, Math.round((new Date(a + 'T12:00') - new Date(da + 'T12:00')) / 864e5) + 1); }
+const MESIL = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+function renderReso() { const L = pubbl(), sel = $('#resoMese'), cur = sel.value || T().slice(0, 7);
+ const mesi = Array.from(new Set(L.map(x => x.da.slice(0, 7)).concat([T().slice(0, 7)]))).sort().reverse();
+ sel.innerHTML = mesi.map(m => `<option value="${m}"${m === cur ? ' selected' : ''}>${MESIL[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join('');
+ const M = L.filter(x => x.da.slice(0, 7) === (sel.value || cur)), max = S.pacchetto || 30;
+ $('#resoMax').value = max; $('#resoN').textContent = M.length; $('#resoBar').style.width = Math.min(100, M.length / max * 100) + '%'; $('#reso').classList.toggle('oltre', M.length > max);
+ $('#resoList').innerHTML = M.length ? '<table class="rt"><thead><tr><th>#</th><th>Titolo</th><th>Tipo</th><th>In onda</th><th>Giorni</th></tr></thead><tbody>' + M.map((x, i) => `<tr${x.tolto ? ' class="tolto"' : ''}><td>${i + 1}</td><td>${esc(x.tit)}${x.tolto ? ' <small>(tolto)</small>' : ''}</td><td>${x.tipo}</td><td>${short(x.da)} → ${short(x.a)}</td><td>${giorni(x.da, x.a)}</td></tr>`).join('') + '</tbody></table>' : '<p class="note">Nessuna pubblicazione in questo mese.</p>';
+}
+$('#resoMese').onchange = renderReso;
+$('#resoMax').onchange = e => { S.pacchetto = Math.max(1, +e.target.value || 30); renderReso(); dirty(); };
+$('#resoCsv').onclick = () => { const m = $('#resoMese').value, M = pubbl().filter(x => x.da.slice(0, 7) === m), q = v => '"' + String(v).replace(/"/g, '""') + '"';
+ const rows = [['N', 'Titolo', 'Tipo', 'Visibile dal', 'Fino al', 'Data evento', 'Giorni in onda', 'Stato']].concat(M.map((x, i) => [i + 1, x.tit, x.tipo, x.da, x.a, x.data || '', giorni(x.da, x.a), x.tolto ? 'tolto' : T() > x.a ? 'finito' : 'in programma']));
+ rows.push([], ['Totale', M.length, 'previste', S.pacchetto || 30]);
+ const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'resoconto-ledwall-' + m + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+
 function renderAv() {
  $('#avList').innerHTML = S.avvisi.length ? S.avvisi.map(a => `<div class="blk"><div class="n"><b>${esc(a.tit)}</b><small>dal ${short(a.da)} al ${short(a.a)}</small></div><label class="sw" title="In onda"><input type="checkbox" data-av="${a.id}" ${a.on ? 'checked' : ''} aria-label="In onda"><span></span></label><button class="x" data-edav="${a.id}" aria-label="Modifica">✎</button><button class="x" data-delav="${a.id}" aria-label="Elimina">×</button></div>`).join('') : '<p class="note">Nessun avviso.</p>';
 }
 $('#avList').onchange = e => { const a = S.avvisi.find(x => x.id == e.target.dataset.av); if (a) { a.on = e.target.checked; dirty(); if (a.on) { LW.show(0); toast('Avviso in onda'); } } };
 $('#avList').onclick = e => { const b = e.target.closest('[data-delav]'), m = e.target.closest('[data-edav]');
- if (b) { if (!confirmBox(b, 'Togliere l\u2019avviso?')) return; S.avvisi = S.avvisi.filter(x => x.id != b.dataset.delav); renderAv(); dirty(); }
+ if (b) { if (!confirmBox(b, 'Togliere l\u2019avviso?')) return; archivia('Avviso', S.avvisi.find(x => x.id == b.dataset.delav)); S.avvisi = S.avvisi.filter(x => x.id != b.dataset.delav); renderAv(); dirty(); }
  if (m) { const a = S.avvisi.find(x => x.id == m.dataset.edav); avEd = a.id; $('#avTit').value = a.tit; $('#avTx').value = a.tx; $('#avDa').value = a.da; $('#avA').value = a.a; $('#avSave').textContent = 'Salva le modifiche'; $('#avForm').scrollIntoView({ behavior: 'smooth' }); } };
 $('#avForm').onsubmit = e => { e.preventDefault(); const o = { tit: $('#avTit').value.trim(), tx: $('#avTx').value.trim(), da: $('#avDa').value || T(), a: $('#avA').value || T(), on: true };
  if (avEd) Object.assign(S.avvisi.find(x => x.id === avEd), o); else S.avvisi.unshift({ id: Date.now(), ...o });
