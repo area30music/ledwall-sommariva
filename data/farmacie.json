@@ -3,16 +3,6 @@
  "pagina": "https://www.ordinefarmacisti.it/turni-farmacie.html",
  "al": "2026-12-31",
  "giorni": {
-  "2026-12-20": {
-   "giorno": {
-    "nome": "LaFarmacia (Bandito)",
-    "paese": "Bra"
-   },
-   "notte": {
-    "nome": "LaFarmacia (Bandito)",
-    "paese": "Bra"
-   }
-  },
   "2026-12-21": {
    "giorno": {
     "nome": "Farmacia Carlo Alberto",
@@ -124,5 +114,5 @@
    }
   }
  },
- "aggiornato": "2026-12-23"
+ "aggiornato": "2026-12-24"
 }
