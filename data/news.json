@@ -1,12 +1,30 @@
 [
  {
-  "source": "La Voce di Alba",
+  "source": "Gazzetta d’Alba",
+  "title": "Madonna dei fiori, Bra celebra l’apparizione del 1336",
+  "link": "https://www.gazzettadalba.it/2026/12/madonna-dei-fiori-bra-celebra-lapparizione-del-1336/",
+  "image": "media/news/68232d698b46047c-v.jpg",
+  "date": "2026-12-25T19:47:21+00:00",
+  "score": 3,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2023/12/bra-apparizione5.webp"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "La magia delle voci: il coro Bellavista inaugura il 2027 a Bossolasco",
+  "link": "https://www.gazzettadalba.it/2026/12/la-magia-delle-voci-il-coro-bellavista-inaugura-il-2027-a-bossolasco/",
+  "image": "media/news/1a7b7176f62bfa1e-v.jpg",
+  "date": "2026-12-25T19:02:13+00:00",
+  "score": 3,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/BOSSOLASCO_FOTO_2_Concerto_Capodanno_2027_Coro-Bellavista_2.jpeg"
+ },
+ {
+  "source": "TargatoCN",
   "title": "Fossano, gli auguri di buone feste e di un sereno inizio di 2027 dal sindaco Dario Tallone: “Un grazie esteso a tutti coloro che rendono viva la Città” [VIDEO]",
-  "link": "https://www.lavocedialba.it/2026/12/25/leggi-notizia/argomenti/politica-17/articolo/fossano-gli-auguri-di-buone-feste-e-di-un-sereno-inizio-di-2027-dal-sindaco-dario-tallone-un-gr-1.html",
-  "image": "media/news/865e0ede511637e3-v.jpg",
+  "link": "https://www.targatocn.it/2026/12/25/leggi-notizia/argomenti/politica/articolo/fossano-gli-auguri-di-buone-feste-e-di-un-sereno-inizio-di-2027-dal-sindaco-dario-tallone-un-gr.html",
+  "image": "media/news/aeb6d87e2f950195-v.jpg",
   "date": "2026-12-25T18:16:00+01:00",
   "score": 3,
-  "orig": "https://www.lavocedialba.it/fileadmin/archivio/targatocn/2026/12/2026-12-24_-_Fossano_-_Sindaco_Tallone_di_fronte_ad_albero_e_presepe_all_ingresso_municipio.jpg"
+  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2026/12/2026-12-24_-_Fossano_-_Sindaco_Tallone_di_fronte_ad_albero_e_presepe_all_ingresso_municipio.jpg"
  },
  {
   "source": "Gazzetta d’Alba",
@@ -27,13 +45,13 @@
   "orig": "https://www.targatocn.it/fileadmin/archivio/lavocedialba/2026/12/comunita_ortodossa_natale_26_bra.jpeg"
  },
  {
-  "source": "TargatoCN",
+  "source": "La Voce di Alba",
   "title": "Natale 2026 a Bra, gli auguri del sindaco Gianni Fogliato: \"Gemellati con Betlemme, siamo un messaggio di pace\"",
-  "link": "https://www.targatocn.it/2026/12/25/leggi-notizia/argomenti/attualita/articolo/natale-2026-a-bra-gli-auguri-del-sindaco-gianni-fogliato-gemellati-con-betlemme-siamo-un-messagg-1.html",
-  "image": "media/news/77bb9f69f60038aa-v.jpg",
+  "link": "https://www.lavocedialba.it/2026/12/25/leggi-notizia/argomenti/attualita-14/articolo/natale-2026-a-bra-gli-auguri-del-sindaco-gianni-fogliato-gemellati-con-betlemme-siamo-un-messagg.html",
+  "image": "media/news/fb5a068845d78ffb-v.jpg",
   "date": "2026-12-25T14:01:00+01:00",
   "score": 3,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/ilnazionale/2026/12/COMUNALI_2024_-_BRA_-_proclamazione_fogliato_2024_28_2.JPG"
+  "orig": "https://www.lavocedialba.it/fileadmin/archivio/ilnazionale/2026/12/COMUNALI_2024_-_BRA_-_proclamazione_fogliato_2024_28_2.JPG"
  },
  {
   "source": "Gazzetta d’Alba",
@@ -45,48 +63,30 @@
   "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/Turisti-Alba12.jpeg"
  },
  {
-  "source": "Gazzetta d’Alba",
-  "title": "Botti e petardi vietati a Bra dal 24 dicembre al 7 gennaio",
-  "link": "https://www.gazzettadalba.it/2026/12/botti-e-petardi-vietati-a-bra-dal-24-dicembre-al-7-gennaio-2/",
-  "image": "media/news/1b3ee08dc39b95d1-v.jpg",
-  "date": "2026-12-24T18:52:53+00:00",
+  "source": "IdeaWebTV",
+  "title": "Come richiedere il permesso di accesso nell’Area pedonale di Bra",
+  "link": "https://www.ideawebtv.it/2026/12/24/come-richiedere-il-permesso-di-accesso-nellarea-pedonale-di-bra/",
+  "image": "media/news/e7834b7428c3f1bf-v.jpg",
+  "date": "2026-12-24T11:15:25+00:00",
   "score": 3,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/Divieto-petardi-durante-le-festivita-natalizie.png"
+  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/ztl-bra.jpg"
  },
  {
-  "source": "Gazzetta d’Alba",
-  "title": "Come richiedere il permesso di accesso nell’area pedonale di Bra",
-  "link": "https://www.gazzettadalba.it/2026/12/come-richiedere-il-permesso-di-accesso-nellarea-pedonale-di-bra/",
-  "image": "media/news/4201d5329859f478-v.jpg",
-  "date": "2026-12-24T18:01:41+00:00",
-  "score": 3,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/ztl.jpg"
+  "source": "IdeaWebTV",
+  "title": "È mancata l’insegnante in pensione Sabina Bergia, segretaria di Pro Natura Cuneo",
+  "link": "https://www.ideawebtv.it/2026/12/25/e-mancata-linsegnante-in-pensione-sabina-bergia-segretaria-di-pro-natura-cuneo/",
+  "image": "media/news/75b95d0e7b00d809-v.jpg",
+  "date": "2026-12-25T21:43:41+00:00",
+  "score": 2,
+  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/IMG_1630.jpeg"
  },
  {
   "source": "TargatoCN",
-  "title": "Natale 2026, gli auguri di Luca Crosetto (Camera di Commercio di Cuneo): \"La nostra priorità sono imprese e giovani. Speriamo che cessino i conflitti\"",
-  "link": "https://www.targatocn.it/2026/12/25/leggi-notizia/argomenti/attualita/articolo/natale-2026-gli-auguri-di-luca-crosetto-camera-di-commercio-di-cuneo-accanto-a-imprese-e-giovan-1.html",
-  "image": "media/news/53ad1d6101f71ad8-v.jpg",
-  "date": "2026-12-25T17:02:00+01:00",
+  "title": "Borgo San Dalmazzo piange Mario Fontana, fondatore delle industrie Fontauto",
+  "link": "https://www.targatocn.it/2026/12/25/leggi-notizia/argomenti/attualita/articolo/borgo-san-dalmazzo-piange-mario-fontana-fondatore-delle-industrie-fontauto.html",
+  "image": "media/news/2342b03ff89caca0-v.jpg",
+  "date": "2026-12-25T19:58:00+01:00",
   "score": 2,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/ilnazionale/2026/12/Luca_Crosetto_Confartigianato_01_2024.jpg"
- },
- {
-  "source": "TargatoCN",
-  "title": "Natale 2026, il messaggio di Mariano Rabino (Atl Langhe Monferrato Roero): \"Sostenibilità, lentezza e accoglienza per un territorio di pace\"",
-  "link": "https://www.targatocn.it/2026/12/25/leggi-notizia/argomenti/attualita/articolo/natale-2026-gli-auguri-di-mariano-rabino-atl-langhe-monferrato-roero-sostenibilita-lentezza-e-1.html",
-  "image": "media/news/1888d965ad7e3f98-v.jpg",
-  "date": "2026-12-25T16:01:00+01:00",
-  "score": 2,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/ilnazionale/2026/12/PRESIDENTE_ATL_MARIANO_RABINO_02.jpg"
- },
- {
-  "source": "La Voce di Alba",
-  "title": "Gli auguri di buone feste dell'Atl del Cuneese: \"Numeri eccezionali per il turismo sul nostro territorio, come regalo chiediamo una bella nevicata\" (VIDEO)",
-  "link": "https://www.lavocedialba.it/2026/12/25/leggi-notizia/argomenti/attualita-14/articolo/auguri-gabriella-giordano-1.html",
-  "image": "media/news/f2a4b80fa4778dc4-v.jpg",
-  "date": "2026-12-25T15:01:00+01:00",
-  "score": 2,
-  "orig": "https://www.lavocedialba.it/fileadmin/archivio/targatocn/2026/12/gabriella_giordano.jpeg"
+  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2026/12/1000757726.jpg"
  }
 ]
