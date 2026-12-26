@@ -2,43 +2,43 @@
  {
   "name": "TargatoCN",
   "ok": true,
-  "count": 19,
+  "count": 18,
   "on": true,
-  "time": "2026-12-26T02:59:18.268937+00:00"
+  "time": "2026-12-26T09:56:41.229430+00:00"
  },
  {
   "name": "Gazzetta d’Alba",
   "ok": true,
   "count": 15,
   "on": true,
-  "time": "2026-12-26T02:59:18.268937+00:00"
+  "time": "2026-12-26T09:56:41.229430+00:00"
  },
  {
   "name": "IdeaWebTV",
   "ok": true,
   "count": 10,
   "on": true,
-  "time": "2026-12-26T02:59:18.268937+00:00"
+  "time": "2026-12-26T09:56:41.229430+00:00"
  },
  {
   "name": "La Voce di Alba",
-  "ok": true,
-  "count": 6,
+  "ok": false,
   "on": true,
-  "time": "2026-12-26T02:59:18.268937+00:00"
+  "error": "HTTP Error 503: Service Temporarily Unavailable",
+  "time": "2026-12-26T09:56:41.229430+00:00"
  },
  {
   "name": "Cuneo24",
   "ok": true,
   "count": 15,
   "on": false,
-  "time": "2026-12-26T02:59:18.268937+00:00"
+  "time": "2026-12-26T09:56:41.229430+00:00"
  },
  {
   "name": "Torino Oggi",
   "ok": true,
   "count": 0,
   "on": false,
-  "time": "2026-12-26T02:59:18.268937+00:00"
+  "time": "2026-12-26T09:56:41.229430+00:00"
  }
 ]
