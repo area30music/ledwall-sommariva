@@ -3,16 +3,6 @@
  "pagina": "https://www.ordinefarmacisti.it/turni-farmacie.html",
  "al": "2026-12-31",
  "giorni": {
-  "2026-12-24": {
-   "giorno": {
-    "nome": "Farmacia Cravero",
-    "paese": "Bra"
-   },
-   "notte": {
-    "nome": "Farmacia S. Maria",
-    "paese": "Sommariva del Bosco"
-   }
-  },
   "2026-12-25": {
    "giorno": {
     "nome": "Farmacia Sacro Cuore",
@@ -84,5 +74,5 @@
    }
   }
  },
- "aggiornato": "2026-12-27"
+ "aggiornato": "2026-12-28"
 }
