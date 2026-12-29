@@ -3,16 +3,6 @@
  "pagina": "https://www.ordinefarmacisti.it/turni-farmacie.html",
  "al": "2026-12-31",
  "giorni": {
-  "2026-12-25": {
-   "giorno": {
-    "nome": "Farmacia Sacro Cuore",
-    "paese": "Bra"
-   },
-   "notte": {
-    "nome": "Farmacia Sacro Cuore",
-    "paese": "Bra"
-   }
-  },
   "2026-12-26": {
    "giorno": {
     "nome": "Farmacia Fides",
@@ -74,5 +64,5 @@
    }
   }
  },
- "aggiornato": "2026-12-28"
+ "aggiornato": "2026-12-29"
 }
