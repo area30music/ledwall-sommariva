@@ -147,9 +147,12 @@ def main():
                 if re.search(r"italpress|adnkronos|ansa\.it", link + " " + cats, re.I):
                     continue
                 quando = data_pub(it)
-                if (ora - quando).days > 4:
+                nostra = bool(re.search(r"\bsommariva (del )?bosco\b", testo))
+                if (ora - quando).days > (7 if nostra else 4):
                     continue
-                if any(contiene(testo, v) for v in vicini):
+                if nostra:
+                    punti = 9  # Sommariva del Bosco: sempre in cima
+                elif any(contiene(testo, v) for v in vicini):
                     punti = 3
                 elif any(contiene(testo, z) for z in ZONA):
                     punti = 2
@@ -170,10 +173,10 @@ def main():
 
     viste, scelte, per_fonte = set(), [], {}
     tutte.sort(key=lambda x: (x["score"], x["date"]), reverse=True)
-    for giro in (4, 99):  # prima al massimo 4 per testata, poi si riempie
+    for giro in (4, 99):  # prima al massimo 4 per testata (tranne Sommariva del Bosco), poi si riempie
         for n in tutte:
             k = re.sub(r"[^a-z0-9]", "", norm(n["title"]))[:28]
-            if k in viste or per_fonte.get(n["source"], 0) >= giro:
+            if k in viste or (n["score"] < 9 and per_fonte.get(n["source"], 0) >= giro):
                 continue
             viste.add(k)
             per_fonte[n["source"]] = per_fonte.get(n["source"], 0) + 1
