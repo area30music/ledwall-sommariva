@@ -16,8 +16,8 @@ PAGINA = "https://www.ordinefarmacisti.it/turni-farmacie.html"
 UA = "Mozilla/5.0 (compatible; LEDwall-Sommariva/1.0)"
 MESI = {m: i + 1 for i, m in enumerate(['GENNAIO','FEBBRAIO','MARZO','APRILE','MAGGIO','GIUGNO','LUGLIO','AGOSTO','SETTEMBRE','OTTOBRE','NOVEMBRE','DICEMBRE'])}
 PAESI = {'SOMMARIVA DEL BOSCO':'Sommariva del Bosco','SOMMARIVA BOSCO':'Sommariva del Bosco','SOMMARIVA PERNO':'Sommariva Perno',
- 'RORETO CHERASCO':'Roreto di Cherasco','CHERASCO':'Cherasco','CERESOLE':'Ceresole d\u2019Alba',"SANFRE'":'Sanfr\u00e8','SANFRE':'Sanfr\u00e8',
- 'POCAPAGLIA':'Pocapaglia','NARZOLE':'Narzole','LA MORRA':'La Morra','S.VITTORIA ALBA':'Santa Vittoria d\u2019Alba',
+ 'RORETO CHERASCO':'Roreto di Cherasco','CHERASCO':'Cherasco','CERESOLE':'Ceresole d\u2019Alba','CERESOLE ALBA':'Ceresole d\u2019Alba',"SANFRE'":'Sanfr\u00e8','SANFRE':'Sanfr\u00e8',
+ 'POCAPAGLIA':'Pocapaglia','NARZOLE':'Narzole','LA MORRA':'La Morra','S.VITTORIA ALBA':'Santa Vittoria d\u2019Alba','SANTA VITTORIA ALBA ':'Santa Vittoria d\u2019Alba',
  'SANTA VITTORIA ALBA':'Santa Vittoria d\u2019Alba','BRA':'Bra'}
 
 def get(url):
@@ -33,7 +33,7 @@ def scarica_nuovi():
         h = html.unescape(href)
         if "sddownload" not in h and not h.lower().endswith(".pdf"):
             continue
-        if not re.search(r"alba[-_ ]?bra", h, re.I):
+        if not re.search(r"alba[-_ ]?bra|(^|[^a-z])bra[-_ ]turni", h, re.I):
             continue
         try:
             dati = get(urllib.parse.urljoin(PAGINA, h))
@@ -50,17 +50,45 @@ def pulisci(t): return re.sub(r"\s+", " ", t).strip()
 def scheda(t):
     t = pulisci(t)
     if not t: return None
+    m2 = re.match(r"^([A-Z' .]+?)\s+[-\u2013]\s+(.+)$", t)   # formato 2027: "PAESE - NOME"
     m = re.match(r"^([A-Z' .\-]+?)\s*\((.+)\)$", t)
-    if m and m.group(1).strip().upper() == m.group(1).strip():
+    if m2 and m2.group(1).strip().upper() == m2.group(1).strip():
+        town = re.sub(r"\s+", " ", m2.group(1).replace(" DI ", " ").replace(" D'", " ")).strip()
+        paese, nome = PAESI.get(town, m2.group(1).strip().title()), m2.group(2).strip()
+    elif m and m.group(1).strip().upper() == m.group(1).strip():
         town, nome = m.group(1).strip(), m.group(2).strip()
         paese = PAESI.get(town, town.title())
         if "(" in nome: nome = re.sub(r"^.*\(", "", nome).rstrip(")")
     else:
         paese, nome = "Bra", t
     if nome.upper() == nome and len(nome) > 3: nome = nome.title()
-    return {"nome": nome if re.match(r"(?i)^(la)?farmacia", nome) else "Farmacia " + nome, "paese": paese}
+    nome = re.sub(r"^LA FARMACIA", "La Farmacia", nome).replace("Farmagora'", "Farmagor\u00e0").replace("D'Alba", "d\u2019Alba")
+    return {"nome": nome if re.match(r"(?i)^(la\s*)?farmacia", nome) else "Farmacia " + nome, "paese": paese}
+
+CITTA = r"(?:BRA|POCAPAGLIA|RORETO DI CHERASCO|CHERASCO|NARZOLE|SANFRE'|CERESOLE D'ALBA|SOMMARIVA DEL BOSCO|SOMMARIVA PERNO|SANTA VITTORIA D'ALBA|LA MORRA)"
+
+def leggi_righe(path):
+    """Formato 2027: una riga per giorno, "G 14 GENNAIO BRA - FARMACIA X SOMMARIVA DEL BOSCO - FARMACIA Y"."""
+    giorni, anno = {}, None
+    pdf = pdfplumber.open(path)
+    for p in pdf.pages:
+        t = (p.extract_text() or "").replace("\u2013", "-")
+        ma = re.search(r"Anno\s+(20\d\d)", t)
+        if ma: anno = int(ma.group(1))
+        for riga in t.splitlines():
+            m = re.match(r"^[LMGVSD]\s+(\d{1,2})\s+(" + "|".join(MESI) + r")\s+(.+)$", riga.strip())
+            if not m or not anno: continue
+            resto = m.group(3)
+            pos = [x.start() for x in re.finditer(r"(?:^|\s)" + CITTA + r"\s+-\s+", resto)]
+            if len(pos) < 2: continue
+            a, b = resto[:pos[1]].strip(), resto[pos[1]:].strip()
+            giorni[dt.date(anno, MESI[m.group(2)], int(m.group(1))).isoformat()] = {"giorno": scheda(a), "notte": scheda(b)}
+    return giorni
 
 def leggi(path):
+    g = leggi_righe(path)
+    if len(g) > 300 or (g and len(g) >= 28):
+        return g
     giorni = {}
     pdf = pdfplumber.open(path)
     testo1 = pdf.pages[0].extract_text() or ""
