@@ -132,6 +132,10 @@ function pubbl() { const L = [];
  (S.events || []).forEach(e => L.push({ id: e.id, tipo: 'Evento', tit: e.tit || (e.tipo === 'vid' ? 'Video' : e.tipo === 'img' ? 'Immagine' : 'Senza titolo'), da: e.da || e.data, a: e.a || e.data, data: e.data }));
  (S.avvisi || []).forEach(a => L.push({ id: a.id, tipo: 'Avviso', tit: a.tit, da: a.da, a: a.a, data: '' }));
  (S.archivio || []).forEach(a => { if (!L.some(x => x.id === a.id)) L.push(Object.assign({ tolto: true }, a)); });
+ /* auguri delle feste: contano anche loro, nel mese in cui vanno in onda (anno scorso, quest'anno e il prossimo) */
+ const y0 = +T().slice(0, 4);
+ (S.feste || []).forEach((f, i) => { if (!f.on) return; [y0 - 1, y0, y0 + 1].forEach(y => { let d; try { d = LW.fdate(f, y); } catch (e) { return; } if (!d) return;
+  L.push({ id: 'festa-' + i + '-' + y, tipo: f.tipo === 'ricordo' ? 'Ricorrenza' : 'Auguri', tit: f.testo || f.nome, da: addD(d, -(f.prima || 0)), a: d, data: d, auto: true }); }); });
  return L.filter(x => x.da).sort((a, b) => a.da.localeCompare(b.da)); }
 function giorni(da, a) { return Math.max(1, Math.round((new Date(a + 'T12:00') - new Date(da + 'T12:00')) / 864e5) + 1); }
 const MESIL = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
@@ -140,12 +144,12 @@ function renderReso() { const L = pubbl(), sel = $('#resoMese'), cur = sel.value
  sel.innerHTML = mesi.map(m => `<option value="${m}"${m === cur ? ' selected' : ''}>${MESIL[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join('');
  const M = L.filter(x => x.da.slice(0, 7) === (sel.value || cur)), max = S.pacchetto || 30;
  $('#resoMax').value = max; $('#resoN').textContent = M.length; $('#resoBar').style.width = Math.min(100, M.length / max * 100) + '%'; $('#reso').classList.toggle('oltre', M.length > max);
- $('#resoList').innerHTML = M.length ? '<table class="rt"><thead><tr><th>#</th><th>Titolo</th><th>Tipo</th><th>In onda</th><th>Giorni</th></tr></thead><tbody>' + M.map((x, i) => `<tr${x.tolto ? ' class="tolto"' : ''}><td>${i + 1}</td><td>${esc(x.tit)}${x.tolto ? ' <small>(tolto)</small>' : ''}</td><td>${x.tipo}</td><td>${short(x.da)} → ${short(x.a)}</td><td>${giorni(x.da, x.a)}</td></tr>`).join('') + '</tbody></table>' : '<p class="note">Nessuna pubblicazione in questo mese.</p>';
+ $('#resoList').innerHTML = M.length ? '<table class="rt"><thead><tr><th>#</th><th>Titolo</th><th>Tipo</th><th>In onda</th><th>Giorni</th></tr></thead><tbody>' + M.map((x, i) => `<tr${x.tolto ? ' class="tolto"' : ''}><td>${i + 1}</td><td>${esc(x.tit)}${x.tolto ? ' <small>(tolto)</small>' : ''}${x.auto ? ' <small>(automatico)</small>' : ''}</td><td>${x.tipo}</td><td>${short(x.da)} → ${short(x.a)}</td><td>${giorni(x.da, x.a)}</td></tr>`).join('') + '</tbody></table>' : '<p class="note">Nessuna pubblicazione in questo mese.</p>';
 }
 $('#resoMese').onchange = renderReso;
 $('#resoMax').onchange = e => { S.pacchetto = Math.max(1, +e.target.value || 30); renderReso(); dirty(); };
 $('#resoCsv').onclick = () => { const m = $('#resoMese').value, M = pubbl().filter(x => x.da.slice(0, 7) === m), q = v => '"' + String(v).replace(/"/g, '""') + '"';
- const rows = [['N', 'Titolo', 'Tipo', 'Visibile dal', 'Fino al', 'Data evento', 'Giorni in onda', 'Stato']].concat(M.map((x, i) => [i + 1, x.tit, x.tipo, x.da, x.a, x.data || '', giorni(x.da, x.a), x.tolto ? 'tolto' : T() > x.a ? 'finito' : 'in programma']));
+ const rows = [['N', 'Titolo', 'Tipo', 'Visibile dal', 'Fino al', 'Data evento', 'Giorni in onda', 'Stato', 'Origine']].concat(M.map((x, i) => [i + 1, x.tit, x.tipo, x.da, x.a, x.data || '', giorni(x.da, x.a), x.tolto ? 'tolto' : T() > x.a ? 'finito' : 'in programma', x.auto ? 'automatico' : 'caricato']));
  rows.push([], ['Totale', M.length, 'previste', S.pacchetto || 30]);
  const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'resoconto-ledwall-' + m + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
