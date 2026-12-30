@@ -284,5 +284,9 @@
    "on": true,
    "dur": 20
   }
- ]
+ ],
+ "testate": {
+  "Cuneo24": true,
+  "Torino Oggi": true
+ }
 }
