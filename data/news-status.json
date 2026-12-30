@@ -1,44 +1,51 @@
 [
  {
-  "name": "TargatoCN",
-  "ok": false,
+  "name": "TargatoCN Bra e Roero",
+  "ok": true,
+  "count": 20,
   "on": true,
-  "error": "HTTP Error 503: Service Temporarily Unavailable",
-  "time": "2026-12-29T23:52:03.955800+00:00"
+  "time": "2026-12-30T00:01:03.009442+00:00"
+ },
+ {
+  "name": "TargatoCN",
+  "ok": true,
+  "count": 14,
+  "on": true,
+  "time": "2026-12-30T00:01:03.009442+00:00"
  },
  {
   "name": "Gazzetta d’Alba",
   "ok": true,
   "count": 15,
   "on": true,
-  "time": "2026-12-29T23:52:03.955800+00:00"
+  "time": "2026-12-30T00:01:03.009442+00:00"
  },
  {
   "name": "IdeaWebTV",
   "ok": true,
   "count": 10,
   "on": true,
-  "time": "2026-12-29T23:52:03.955800+00:00"
+  "time": "2026-12-30T00:01:03.009442+00:00"
  },
  {
   "name": "La Voce di Alba",
   "ok": true,
   "count": 2,
   "on": true,
-  "time": "2026-12-29T23:52:03.955800+00:00"
+  "time": "2026-12-30T00:01:03.009442+00:00"
  },
  {
   "name": "Cuneo24",
   "ok": true,
   "count": 15,
   "on": false,
-  "time": "2026-12-29T23:52:03.955800+00:00"
+  "time": "2026-12-30T00:01:03.009442+00:00"
  },
  {
   "name": "Torino Oggi",
   "ok": true,
   "count": 1,
   "on": false,
-  "time": "2026-12-29T23:52:03.955800+00:00"
+  "time": "2026-12-30T00:01:03.009442+00:00"
  }
 ]
