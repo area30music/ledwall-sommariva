@@ -17,6 +17,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 FEEDS = [
+    {"name": "TargatoCN Bra e Roero", "url": "https://www.targatocn.it/mobile/istituzionale/rss/argomenti/bra-e-roero/rss.xml", "locale": True},
     {"name": "TargatoCN", "url": "https://www.targatocn.it/rss.xml", "locale": True},
     {"name": "Gazzetta d\u2019Alba", "url": "https://www.gazzettadalba.it/feed/", "locale": True},
     {"name": "IdeaWebTV", "url": "https://www.ideawebtv.it/feed/", "locale": True},
