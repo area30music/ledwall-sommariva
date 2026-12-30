@@ -13,8 +13,8 @@
 <link rel="icon" href="../media/stemma.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Yellowtail&family=Federo&family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/regia.css?v=2612300104">
-<link rel="stylesheet" href="../assets/screen.css?v=2612300104">
+<link rel="stylesheet" href="../assets/regia.css?v=2612300108">
+<link rel="stylesheet" href="../assets/screen.css?v=2612300108">
 <style>body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.btn:disabled{opacity:.6}</style>
 </head>
 <body>
@@ -105,7 +105,8 @@
      <h2>Nuovo avviso</h2>
      <label for="avTit">Titolo</label><input type="text" id="avTit" placeholder="Es. Interruzione energia elettrica" required>
      <label for="avTx">Testo</label><textarea id="avTx" placeholder="Giorno, orario, vie interessate"></textarea>
-     <p class="note">Scrivi e basta: il testo si impagina da solo e si ingrandisce o rimpicciolisce per leggersi bene da lontano.</p>
+     <label for="avCaso">Maiuscole</label><select id="avCaso"><option value="auto">Automatiche (sistema il testo incollato in MAIUSCOLO)</option><option value="frase">Prima lettera maiuscola</option><option value="maiusc">TUTTO MAIUSCOLO</option><option value="come">Come l'ho scritto</option></select>
+     <p class="note">Scrivi o incolla e basta: il testo si impagina da solo e si ingrandisce o rimpicciolisce per riempire lo schermo e leggersi da lontano.</p>
      <div class="row">
       <div><label for="avDa">Dal</label><input type="date" id="avDa"></div>
       <div><label for="avA">Al</label><input type="date" id="avA"></div>
@@ -213,9 +214,9 @@
 <div class="toast" id="toast" role="status"></div>
 
 
-<script src="../assets/qrcode.min.js?v=2612300104"></script>
-<script src="../assets/core.js?v=2612300104"></script>
-<script src="../assets/dati.js?v=2612300104"></script>
-<script src="../assets/regia.js?v=2612300104"></script>
+<script src="../assets/qrcode.min.js?v=2612300108"></script>
+<script src="../assets/core.js?v=2612300108"></script>
+<script src="../assets/dati.js?v=2612300108"></script>
+<script src="../assets/regia.js?v=2612300108"></script>
 </body>
 </html>

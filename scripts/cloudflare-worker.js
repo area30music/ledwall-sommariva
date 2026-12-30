@@ -4,6 +4,9 @@
 // - Ogni 10 minuti (Trigger Cron) controlla e, se il ledwall tace da mezz'ora, avvisa sul telefono (app ntfy).
 const AVVISI = 'lw-sommariva-avvisi-Hq83tZp2';
 const GIU_DOPO = 30 * 60 * 1000, SU_ENTRO = 15 * 60 * 1000;
+// di notte lo schermo e' spento apposta (schermo nero programmato su VNNOX dalle 23:59 alle 6:10): niente avvisi
+const NOTTE_DA = '23:50', NOTTE_A = '06:30';
+function notte() { const h = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/Rome' }); return NOTTE_DA > NOTTE_A ? (h >= NOTTE_DA || h < NOTTE_A) : (h >= NOTTE_DA && h < NOTTE_A); }
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': '*', 'Cache-Control': 'no-store' };
 
 function ora(ms) { return new Date(ms).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }); }
@@ -18,6 +21,7 @@ async function manda(titolo, testo, tag, prio) {
 }
 
 async function controllo(env) {
+  if (notte()) return;
   const ultimo = JSON.parse((await env.LW.get('ultimo')) || 'null');
   const st = JSON.parse((await env.LW.get('stato')) || '{"s":"su"}');
   const gap = ultimo ? Date.now() - ultimo.t : 1e12;

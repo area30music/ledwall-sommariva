@@ -160,10 +160,10 @@ function renderAv() {
 $('#avList').onchange = e => { const a = S.avvisi.find(x => x.id == e.target.dataset.av); if (a) { a.on = e.target.checked; dirty(); if (a.on) { LW.show(0); toast('Avviso in onda'); } } };
 $('#avList').onclick = e => { const b = e.target.closest('[data-delav]'), m = e.target.closest('[data-edav]');
  if (b) { if (!confirmBox(b, 'Togliere l\u2019avviso?')) return; archivia('Avviso', S.avvisi.find(x => x.id == b.dataset.delav)); S.avvisi = S.avvisi.filter(x => x.id != b.dataset.delav); renderAv(); dirty(); }
- if (m) { const a = S.avvisi.find(x => x.id == m.dataset.edav); avEd = a.id; $('#avTit').value = a.tit; $('#avTx').value = a.tx; $('#avDa').value = a.da; $('#avA').value = a.a; $('#avSave').textContent = 'Salva le modifiche'; $('#avForm').scrollIntoView({ behavior: 'smooth' }); } };
-$('#avForm').onsubmit = e => { e.preventDefault(); const o = { tit: $('#avTit').value.trim(), tx: $('#avTx').value.trim(), da: $('#avDa').value || T(), a: $('#avA').value || T(), on: true };
+ if (m) { const a = S.avvisi.find(x => x.id == m.dataset.edav); avEd = a.id; $('#avTit').value = a.tit; $('#avTx').value = a.tx; $('#avCaso').value = a.caso || 'auto'; $('#avDa').value = a.da; $('#avA').value = a.a; $('#avSave').textContent = 'Salva le modifiche'; $('#avForm').scrollIntoView({ behavior: 'smooth' }); } };
+$('#avForm').onsubmit = e => { e.preventDefault(); const o = { tit: $('#avTit').value.trim(), tx: $('#avTx').value.trim(), caso: $('#avCaso').value, da: $('#avDa').value || T(), a: $('#avA').value || T(), on: true };
  if (avEd) Object.assign(S.avvisi.find(x => x.id === avEd), o); else S.avvisi.unshift({ id: Date.now(), ...o });
- avEd = null; $('#avTit').value = ''; $('#avTx').value = ''; $('#avSave').textContent = 'Metti in onda'; renderAv(); dirty(); LW.show(0); toast('Avviso in onda'); };
+ avEd = null; $('#avTit').value = ''; $('#avTx').value = ''; $('#avCaso').value = 'auto'; $('#avSave').textContent = 'Metti in onda'; renderAv(); dirty(); LW.show(0); toast('Avviso in onda'); };
 
 /* ---------- auguri ---------- */
 let feEd = null;
@@ -342,6 +342,8 @@ $('#avvCopia').onclick = () => { const t = $('#avvTopic').textContent; (navigato
   let i = Math.min(last.i, sl.length - 1), rest = last.e + age;
   if (tot > 0) { rest = rest % tot; let g = 0; while (rest >= sl[i][1] * 1000 && g < 500) { rest -= sl[i][1] * 1000; i = (i + 1) % sl.length; g++; } }
   stimato = i; stimRest = rest;
+  const hm = new Date().toTimeString().slice(0, 5), notte = hm >= '23:59' || hm < '06:10';
+  if (age > MAX && notte) { pt.className = 'pt'; L.textContent = 'Spento di notte, come programmato'; S2.textContent = 'Lo schermo nero va dalle 23:59 alle 6:10. Ultimo segnale alle ' + ora(last.t) + '. Niente avvisi in questo orario.'; go.hidden = true; return; }
   if (age > MAX) { pt.className = 'pt ko'; L.textContent = 'Nessun segnale da ' + Math.round(age / 60000) + ' minuti'; S2.textContent = 'Ultimo alle ' + ora(last.t) + ': l\'ultima pagina vista era “' + sl[Math.min(last.i, sl.length - 1)][0] + '”. Il ledwall potrebbe essere spento o senza internet.'; go.hidden = true; return; }
   pt.className = 'pt ok'; L.textContent = sl[i][0] + ' · ' + Math.max(1, Math.round(sl[i][1] - rest / 1000)) + ' s alla prossima';
   S2.textContent = 'Pagina ' + (i + 1) + ' di ' + sl.length + ' · calcolata dal segnale delle ' + ora(last.t) + (last.v ? ' · versione ' + last.v : '');

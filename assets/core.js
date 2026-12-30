@@ -110,6 +110,12 @@ const INV = 4, PASSO = 3.5; /* eventi che stanno nel riquadro; secondi per event
 function newsGiro() { const q = S.nNum || 10, top = NEWS.filter(n => n.score >= 9).slice(0, q), rest = NEWS.filter(n => !(n.score >= 9)), k = q - top.length;
  const pom = new Date().getHours() >= 13 && rest.length > k ? rest.slice(k, 2 * k) : rest.slice(0, k);
  return top.concat(pom); }
+/* maiuscole: 'auto' sistema i testi incollati tutti in MAIUSCOLO, 'frase' = prima lettera maiuscola, 'maiusc' = tutto maiuscolo, 'come' = come scritto */
+function caso(t, m, titolo) { t = String(t || ''); m = m || 'auto'; if (!t || m === 'come') return t; if (m === 'maiusc') return t.toUpperCase();
+ const lett = t.replace(/[^A-Za-zÀ-ÿ]/g, ''), up = lett.replace(/[^A-ZÀ-Þ]/g, '').length;
+ if (m === 'auto' && (!lett.length || up / lett.length < 0.6)) return t;
+ const low = t.toLowerCase();
+ return titolo ? low.charAt(0).toUpperCase() + low.slice(1) : low.replace(/(^\s*|[.!?]\s+|\n\s*)([a-zà-ÿ])/g, (x, a, b) => a + b.toUpperCase()); }
 function build() {
  if (!S) return [];
  const out = [];
@@ -154,8 +160,8 @@ function html(s) {
  case 'nw': { const n = s.n, g = GRAD[s.i % GRAD.length];
   const def = u('media/news-' + (s.i % 6 + 1) + '.jpg'), vera = n.image ? esc(u(n.image)) : '', ph = `<i style="background-image:url('${vera || def}');background-size:cover;background-position:center"${vera ? ` data-vera="${vera}" data-def="${def}"` : ''}></i><em class="rep"${vera ? ' style="display:none"' : ''}>Foto di repertorio</em>`;
   return `<div class="sl blu nw"><div class="ph a" style="--d:0;background:linear-gradient(135deg,${g[0]},${g[1]})">${ph}</div><div class="strip a" style="--d:250"></div><div class="tx"><div class="hd"><span class="so a" style="--d:350;background:${SC[n.source] || '#fff'}">${esc(n.source)}</span><span class="nn a" style="--d:450">${s.i + 1} / ${s.tot}</span></div><h4 data-fit="14" style="font-size:${n.title.length > 110 ? 18 : n.title.length > 80 ? 20 : n.title.length > 55 ? 22 : 25}px">${W(n.title, 550, 45)}</h4><div class="qr">${QR(n.link, 1500)}<span class="a" style="--d:1650">Inquadra per<br>leggere la notizia</span></div></div></div>`; }
- case 'av': { const a = s.a, ht = a.tit.length > 45 ? 24 : a.tit.length > 28 ? 28 : 34, tx = a.tx || '', pt = tx.length > 200 ? 14 : tx.length > 130 ? 16 : tx.length > 70 ? 18 : 21;
-  return `<div class="sl av"><span class="lb a" style="--d:150">AVVISO</span><h3 style="font-size:${ht}px">${W(a.tit, 400, 80)}</h3>${tx ? `<p class="a" style="font-size:${pt}px;--d:${500 + words(a.tit) * 80};--o:40">${esc(tx)}</p>` : ''}</div>`; }
+ case 'av': { const a = s.a, ti = caso(a.tit, a.caso, true), tx = caso(a.tx || '', a.caso, false);
+  return `<div class="sl av"><span class="lb a" style="--d:150">AVVISO</span><h3 data-fit="20" style="font-size:40px">${W(ti, 400, 80)}</h3>${tx ? `<i class="sep a" style="--d:${400 + words(ti) * 80}"></i><p class="a" data-fit="13" style="font-size:30px;--d:${500 + words(ti) * 80};--o:40">${esc(tx)}</p>` : ''}</div>`; }
  case 'au': { const f = s.f, r = f.tipo === 'ricordo', L = f.testo.length, fs = r ? (L > 34 ? 24 : L > 22 ? 30 : 36) : (L > 24 ? 44 : L > 15 ? 58 : 76);
   const sp = r ? '' : Array.from({ length: 18 }, () => `<i style="left:${Math.random() * 96}%;top:${Math.random() * 92}%;font-size:${8 + Math.random() * 14}px;animation-delay:-${(Math.random() * 2.6).toFixed(2)}s">\u2726</i>`).join('');
   return `<div class="sl au ${r ? 'ric' : 'aug'}${f.tri ? ' tri' : ''}"><div class="spk">${sp}</div><div class="trib"></div><div class="in2"><div class="stc a" style="--d:100"><img src="${u('media/stemma.png')}" alt=""></div><p class="a" style="--d:450">${r ? 'L\u2019Amministrazione comunale ricorda' : 'L\u2019Amministrazione comunale vi augura'}</p><h3 class="a" style="--d:850;font-size:${fs}px">${esc(f.testo)}</h3></div></div>`; }
