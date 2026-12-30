@@ -3653,16 +3653,6 @@
     "paese": "Bra"
    }
   },
-  "2026-12-26": {
-   "giorno": {
-    "nome": "Farmacia Fides",
-    "paese": "Bra"
-   },
-   "notte": {
-    "nome": "Farmacia Fides",
-    "paese": "Bra"
-   }
-  },
   "2026-12-27": {
    "giorno": {
     "nome": "Farmacia San Rocco",
@@ -3714,5 +3704,5 @@
    }
   }
  },
- "aggiornato": "2026-12-29"
+ "aggiornato": "2026-12-30"
 }
