@@ -33,7 +33,8 @@
    "tx": "SI COMUNICA CHE GLI UFFICI COMUNALI RIMARRANNO CHIUSI SABATO 2 GENNAIO 2027",
    "da": "2026-12-30",
    "a": "2027-01-02",
-   "on": true
+   "on": true,
+   "caso": "maiusc"
   }
  ],
  "paesi": [
