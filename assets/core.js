@@ -106,6 +106,10 @@ function rifiutiProssimi() {
 
 /* ---------- il giro ---------- */
 const INV = 4, PASSO = 3.5; /* eventi che stanno nel riquadro; secondi per evento quando scorrono */
+/* 10 notizie la mattina e altre 10 dopo l'una; quelle su Sommariva del Bosco ci sono sempre */
+function newsGiro() { const q = S.nNum || 10, top = NEWS.filter(n => n.score >= 9).slice(0, q), rest = NEWS.filter(n => !(n.score >= 9)), k = q - top.length;
+ const pom = new Date().getHours() >= 13 && rest.length > k ? rest.slice(k, 2 * k) : rest.slice(0, k);
+ return top.concat(pom); }
 function build() {
  if (!S) return [];
  const out = [];
@@ -116,7 +120,7 @@ function build() {
   if (b.id === 'video') out.push({ k: 'vc', l: 'Video del comune', d: b.dur });
   if (b.id === 'eventi') { const ev = evOn(); if (ev.length) { out.push({ k: 'in', l: 'Prossimi eventi', d: ev.length > INV ? Math.max(b.intro, 3 + ev.length * PASSO) : b.intro, ev }); ev.forEach((e, i) => out.push({ k: 'ev', l: e.tit || 'Evento', d: b.dur, e, i, n: ev.length })); } }
   if (b.id === 'meteo' && MET && MET.days && MET.days.length) out.push({ k: 'wx', l: 'Meteo 7 giorni', d: b.dur });
-  if (b.id === 'news' && NEWS.length) { out.push({ k: 'nc', l: 'Apertura news', d: b.intro }); const N = NEWS.slice(0, S.nNum || 10); N.forEach((n, i) => out.push({ k: 'nw', l: n.title, d: b.dur, n, i, tot: N.length })); }
+  if (b.id === 'news' && NEWS.length) { out.push({ k: 'nc', l: 'Apertura news', d: b.intro }); const N = newsGiro(); N.forEach((n, i) => out.push({ k: 'nw', l: n.title, d: b.dur, n, i, tot: N.length })); }
   if (b.id === 'farmacia' && farmaciaOra()) out.push({ k: 'fm', l: 'Farmacia di turno', d: b.dur });
   if (b.id === 'rifiuti' && rifiutiProssimi().length) out.push({ k: 'rf', l: 'Raccolta rifiuti', d: b.dur });
 

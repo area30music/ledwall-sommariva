@@ -17,8 +17,9 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 FEEDS = [
-    {"name": "TargatoCN Bra e Roero", "url": "https://www.targatocn.it/mobile/istituzionale/rss/argomenti/bra-e-roero/rss.xml", "locale": True},
+    {"name": "TargatoCN Bra e Roero", "url": "https://www.targatocn.it/mobile/istituzionale/rss/argomenti/bra-e-roero/rss.xml", "locale": True, "roero": True},
     {"name": "TargatoCN", "url": "https://www.targatocn.it/rss.xml", "locale": True},
+    {"name": "Gazzetta d\u2019Alba Roero", "url": "https://www.gazzettadalba.it/category/roero/feed/", "locale": True, "roero": True},
     {"name": "Gazzetta d\u2019Alba", "url": "https://www.gazzettadalba.it/feed/", "locale": True},
     {"name": "IdeaWebTV", "url": "https://www.ideawebtv.it/feed/", "locale": True},
     {"name": "La Voce di Alba", "url": "https://www.lavocedialba.it/rss.xml", "locale": False},
@@ -31,6 +32,16 @@ NUOVE = {"Cuneo24", "Torino Oggi"}
 UA = "Mozilla/5.0 (compatible; LEDwall-Sommariva/1.0; +https://area30music.github.io/ledwall-sommariva/)"
 NS = {"media": "http://search.yahoo.com/mrss/", "content": "http://purl.org/rss/1.0/modules/content/"}
 
+# cerchi intorno a Sommariva: prima il Roero, poi i paesi vicini scelti in regia, poi le Langhe, poi la zona larga
+ROERO = ["roero", "sommariva perno", "sanfre", "ceresole", "pocapaglia", "bra", "canalese", "montaldo roero", "monteu roero",
+         "santo stefano roero", "vezza d'alba", "vezza", "montà", "castellinaldo", "castagnito", "guarene", "govone",
+         "priocca", "magliano alfieri", "corneliano", "piobesi", "monticello", "santa vittoria", "baldissero", "cisterna d'asti", "sinio"]
+LANGHE = ["langhe", "alba", "la morra", "barolo", "cherasco", "narzole", "dogliani", "verduno", "roddi", "grinzane", "diano d'alba",
+          "barbaresco", "neive", "monforte", "serralunga", "novello", "bossolasco", "cortemilia"]
+# sport e simili: vanno in fondo, solo se manca altro
+SPORT = ["pallavolo", "volley", "superlega", "basket", "pallacanestro", "calcio", "campionato", "serie b", "serie c", "serie d",
+         "eccellenza", "promozione", "partita", "gol ", "playoff", "coppa italia", "allenatore", "rugby", "hockey", "tennis",
+         "ciclismo", "atletica", "nuoto", "podismo", "maratona", "classifica", "vittoria per", "sconfitta"]
 # zona larga: dopo i paesi vicini
 ZONA = ["alba", "cuneo", "cuneese", "roero", "langhe", "granda", "saluzzo", "mondovi", "cherasco", "pocapaglia",
         "monticello", "santa vittoria", "canale", "baldissero", "montaldo roero", "piobesi", "corneliano",
@@ -117,7 +128,7 @@ def main():
     except Exception:
         cfg = {}
     paesi = cfg.get("paesi") or ["Sommariva del Bosco"]
-    quante = int(cfg.get("nNum") or 10)
+    quante = 2 * int(cfg.get("nNum") or 10)  # due giri: mattina e pomeriggio
     accese = cfg.get("testate") or {}
     def accesa(nome):
         return accese.get(nome, nome not in NUOVE)
@@ -153,8 +164,12 @@ def main():
                     continue
                 if nostra:
                     punti = 9  # Sommariva del Bosco: sempre in cima
+                elif any(contiene(testo, r) for r in ROERO) or f.get("roero"):
+                    punti = 6
                 elif any(contiene(testo, v) for v in vicini):
-                    punti = 3
+                    punti = 5
+                elif any(contiene(testo, l) for l in LANGHE):
+                    punti = 4
                 elif any(contiene(testo, z) for z in ZONA):
                     punti = 2
                 elif any(x in testo for x in NAZIONALI):
@@ -163,6 +178,8 @@ def main():
                     punti = 1 if f["locale"] else 0
                 if punti == 0:
                     continue
+                if not nostra and any(x in testo for x in SPORT):
+                    punti = min(punti, 1) - 0.5  # sport in fondo
                 n += 1
                 if not accesa(f["name"]):
                     continue
@@ -174,13 +191,13 @@ def main():
 
     viste, scelte, per_fonte = set(), [], {}
     tutte.sort(key=lambda x: (x["score"], x["date"]), reverse=True)
-    for giro in (4, 99):  # prima al massimo 4 per testata (tranne Sommariva del Bosco), poi si riempie
+    for giro in (6, 99):  # prima al massimo 4 per testata (tranne Sommariva del Bosco), poi si riempie
         for n in tutte:
             k = re.sub(r"[^a-z0-9]", "", norm(n["title"]))[:28]
-            if k in viste or (n["score"] < 9 and per_fonte.get(n["source"], 0) >= giro):
+            if k in viste or (n["score"] < 9 and per_fonte.get(n["source"].split(" ")[0], 0) >= giro):
                 continue
             viste.add(k)
-            per_fonte[n["source"]] = per_fonte.get(n["source"], 0) + 1
+            per_fonte[n["source"].split(" ")[0]] = per_fonte.get(n["source"].split(" ")[0], 0) + 1
             scelte.append(n)
             if len(scelte) >= quante:
                 break
