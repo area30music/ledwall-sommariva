@@ -3653,16 +3653,6 @@
     "paese": "Bra"
    }
   },
-  "2026-12-27": {
-   "giorno": {
-    "nome": "Farmacia San Rocco",
-    "paese": "Bra"
-   },
-   "notte": {
-    "nome": "Farmacia San Rocco",
-    "paese": "Bra"
-   }
-  },
   "2026-12-28": {
    "giorno": {
     "nome": "Farmacia Bianchi",
@@ -3704,5 +3694,5 @@
    }
   }
  },
- "aggiornato": "2026-12-30"
+ "aggiornato": "2026-12-31"
 }
