@@ -3653,16 +3653,6 @@
     "paese": "Bra"
    }
   },
-  "2026-12-28": {
-   "giorno": {
-    "nome": "Farmacia Bianchi",
-    "paese": "Bra"
-   },
-   "notte": {
-    "nome": "Farmacia Ospedale SS.Crocifisso",
-    "paese": "La Morra"
-   }
-  },
   "2026-12-29": {
    "giorno": {
     "nome": "Farmacia Cravero",
@@ -3694,5 +3684,5 @@
    }
   }
  },
- "aggiornato": "2026-12-31"
+ "aggiornato": "2027-01-01"
 }
