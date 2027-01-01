@@ -1,12 +1,93 @@
 [
  {
+  "source": "Gazzetta d’Alba",
+  "title": "Alba, il concerto di Capodanno festeggia la ventesima edizione (FOTO)",
+  "link": "https://www.gazzettadalba.it/2027/01/alba-il-concerto-di-capodanno-festeggia-la-ventesima-edizione/",
+  "image": "media/news/01510684e377c436-v.jpg",
+  "date": "2027-01-01T17:01:52+00:00",
+  "score": 6,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2027/01/Concerto-di-Capodanno-10.jpg"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "Davide Valletti, a soli sette anni è già una promessa del motocross",
+  "link": "https://www.gazzettadalba.it/2027/01/davide-valletti-a-soli-sette-anni-e-gia-una-promessa-del-motocross/",
+  "image": "media/news/e6ceb6d376e745ec-v.jpg",
+  "date": "2027-01-01T16:02:50+00:00",
+  "score": 6,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/Davide-Valletti.jpeg"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "Enel avvisa: interruzione energia elettrica, ad Alba, venerdì 8 e lunedì 11 gennaio",
+  "link": "https://www.gazzettadalba.it/2027/01/enel-avvisa-interruzione-energia-elettrica-ad-alba-venerdi-8-e-lunedi-11-gennaio/",
+  "image": "media/news/1a66e62a2462b306-v.jpg",
+  "date": "2027-01-01T15:24:10+00:00",
+  "score": 6,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2024/05/INTERRUZIONE-ENERGIA-ELETTRICA.jpg"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "Alba a teatro: domenica 10 gennaio, Winnie the Pooh: ora abbiamo sei anni",
+  "link": "https://www.gazzettadalba.it/2027/01/alba-a-teatro-domenica-10-gennaio-winnie-the-pooh-ora-abbiamo-sei-anni/",
+  "image": "media/news/8d520afab468acaf-v.jpg",
+  "date": "2027-01-01T14:49:35+00:00",
+  "score": 6,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/Locandina_spettacolo_Winni_the_Pooh_2026.jpg"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "Autostrada Asti-Cuneo, pedaggi più cari da oggi, primo gennaio",
+  "link": "https://www.gazzettadalba.it/2027/01/autostrada-asti-cuneo-pedaggi-piu-cari-da-oggi-primo-gennaio/",
+  "image": "media/news/24fb8a9e026f2ede-v.jpg",
+  "date": "2027-01-01T14:05:52+00:00",
+  "score": 6,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2025/04/La-veste-grafica-dellapp-FreeFlow-A33.jpg"
+ },
+ {
+  "source": "TargatoCN Bra e Roero",
+  "title": "Buon 2027 dal Caffè letterario Albedo di Bra pieno di felicità e splendide letture",
+  "link": "https://www.targatocn.it/2027/01/01/mobile/leggi-notizia/argomenti/attualita/articolo/buon-2027-dal-caffe-letterario-albedo-di-bra-pieno-di-felicita-e-splendide-letture.html",
+  "image": "media/news/80d4bf444d1246df-v.jpg",
+  "date": "2027-01-01T14:00:10+01:00",
+  "score": 6,
+  "orig": "https://www.targatocn.it/typo3temp/pics/d2132def8d.jpg"
+ },
+ {
+  "source": "Gazzetta d’Alba",
+  "title": "Azienda Zero: 78 tirocinanti nel 2026, 13 nel Cuneese",
+  "link": "https://www.gazzettadalba.it/2027/01/azienda-zero-78-tirocinanti-nel-2026-13-nel-cuneese/",
+  "image": "media/news/e9575e5eae259887-v.jpg",
+  "date": "2027-01-01T13:30:12+00:00",
+  "score": 6,
+  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/11/medico-infermiere-118-678x381-1.png"
+ },
+ {
+  "source": "TargatoCN Bra e Roero",
+  "title": "Sara Curtis e non solo: la Granda ha salutato un 2026 di grande sport",
+  "link": "https://www.targatocn.it/2027/01/01/mobile/leggi-notizia/argomenti/sport-2/articolo/sara-curtis-e-non-solo-la-granda-ha-salutato-un-2026-di-grande-sport.html",
+  "image": "media/news/d0f54c6c6f5d9ef0-v.jpg",
+  "date": "2027-01-01T12:28:00+01:00",
+  "score": 6,
+  "orig": "https://www.targatocn.it/fileadmin/archivio/lavocedialba/2026/12/sara_curtis_saluta_fin_dic_26.jpg"
+ },
+ {
+  "source": "TargatoCN Bra e Roero",
+  "title": "\"Benvenuta Aurora\": a Verduno, un minuto dopo la mezzanotte, la prima bambina nata in provincia di Cuneo del 2027",
+  "link": "https://www.targatocn.it/2027/01/01/mobile/leggi-notizia/argomenti/attualita/articolo/nati.html",
+  "image": "media/news/4ccc1c3639b41170-v.jpg",
+  "date": "2027-01-01T11:18:00+01:00",
+  "score": 6,
+  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2027/01/Aurora_Marku_01gen27.jpg"
+ },
+ {
   "source": "Cuneo24",
-  "title": "Lutto a Sommariva del Bosco per la morte di Giorgio Gristina",
-  "link": "https://www.cuneo24.it/2026/12/lutto-a-sommariva-del-bosco-per-la-morte-di-giorgio-gristina-378292/",
-  "image": "media/news/7c8adf6c566ddaa5-v.jpg",
-  "date": "2026-12-31T17:34:17+00:00",
-  "score": 9,
-  "orig": "https://admin.cuneo24.it/photogallery_new/images/2026/12/giorgio-gristina-142179.jpg"
+  "title": "Soccorso, sociale e formazione: il 2026 della Croce Rossa accanto ai fragili in Langhe e Roero",
+  "link": "https://www.cuneo24.it/2027/01/soccorso-sociale-e-formazione-il-2026-della-croce-rossa-accanto-ai-fragili-in-langhe-e-roero-378472/",
+  "image": "media/news/fd9b9374d92d0d3c-v.jpg",
+  "date": "2027-01-01T11:09:59+00:00",
+  "score": 6,
+  "orig": "https://admin.cuneo24.it/photogallery_new/images/2027/01/soccorso-sociale-e-formazione-il-2026-della-croce-rossa-accanto-ai-fragili-in-langhe-e-roero-le-imma-142286.jpg"
  },
  {
   "source": "TargatoCN Bra e Roero",
@@ -34,87 +115,6 @@
   "date": "2027-01-01T08:03:00+01:00",
   "score": 6,
   "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2026/12/2025_01_07_Autostrada_A33_ASTI_CUNEO_Portale_P6_Monviso_9744.JPG"
- },
- {
-  "source": "Gazzetta d’Alba",
-  "title": "Torino: oltre 1,2 milioni di ingressi al Museo Egizio nel 2026",
-  "link": "https://www.gazzettadalba.it/2026/12/torino-oltre-12-milioni-di-ingressi-al-museo-egizio-nel-2026/",
-  "image": "media/news/2343deeb1fc1b8d6-v.jpg",
-  "date": "2026-12-31T21:00:56+00:00",
-  "score": 6,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/1280px-Torino_-_Museo_Egizio_-_2024-09-16_20-35-32_001-1.jpg"
- },
- {
-  "source": "Gazzetta d’Alba",
-  "title": "Vigili del fuoco: 75mila interventi in Piemonte nel 2026",
-  "link": "https://www.gazzettadalba.it/2026/12/vigili-del-fuoco-75mila-interventi-in-piemonte-nel-2026/",
-  "image": "media/news/15f9195bf369ac8a-v.jpg",
-  "date": "2026-12-31T20:30:08+00:00",
-  "score": 6,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2025/05/Vigili_del_Fuoco_generico.jpeg"
- },
- {
-  "source": "Gazzetta d’Alba",
-  "title": "Alba: Medicina legale si trasferisce alla Casa della Comunità",
-  "link": "https://www.gazzettadalba.it/2026/12/alba-medicina-legale-si-trasferisce-alla-casa-della-comunita/",
-  "image": "media/news/ec4c7ceb7c35797d-v.jpg",
-  "date": "2026-12-31T19:30:02+00:00",
-  "score": 6,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/AslCn2-Piazzetta-Pietro-Micca.jpg"
- },
- {
-  "source": "Gazzetta d’Alba",
-  "title": "Neviglie: incendio al camino di una casa, mobilitati più mezzi",
-  "link": "https://www.gazzettadalba.it/2026/12/neviglie-incendio-al-camino-di-una-casa-mobilitati-piu-mezzi/",
-  "image": "media/news/0372f2bace19f3fc-v.jpg",
-  "date": "2026-12-31T19:09:18+00:00",
-  "score": 6,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2025/11/Vigili-del-fuoco.webp"
- },
- {
-  "source": "Gazzetta d’Alba",
-  "title": "Cuneo: auguri in Questura e saluto ad Alberto Sette",
-  "link": "https://www.gazzettadalba.it/2026/12/cuneo-auguri-in-questura-e-saluto-ad-alberto-sette/",
-  "image": "media/news/a38f66708c472d45-v.jpg",
-  "date": "2026-12-31T18:30:55+00:00",
-  "score": 6,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/Cuneo-PS.png"
- },
- {
-  "source": "TargatoCN Bra e Roero",
-  "title": "Il tramonto che chiude il 2026: Bra affida alla Madonna dei fiori l'augurio per il nuovo anno",
-  "link": "https://www.targatocn.it/2026/12/31/mobile/leggi-notizia/argomenti/curiosita-11/articolo/il-tramonto-che-chiude-il-2026-bra-affida-alla-madonna-dei-fiori-laugurio-per-il-nuovo-anno-1.html",
-  "image": "media/news/34c16a97a5398132-v.jpg",
-  "date": "2026-12-31T17:59:00+01:00",
-  "score": 6,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2026/12/IMG_20261231_171142458.jpg"
- },
- {
-  "source": "Gazzetta d’Alba",
-  "title": "Alba: al via la festa di Capodanno, le prime immagini",
-  "link": "https://www.gazzettadalba.it/2026/12/alba-al-via-la-festa-di-capodanno-le-prime-immagini/",
-  "image": "media/news/8457dde4ad0a58c9-v.jpg",
-  "date": "2026-12-31T17:42:05+00:00",
-  "score": 6,
-  "orig": "https://www.gazzettadalba.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-31-at-16.46.49.jpeg"
- },
- {
-  "source": "TargatoCN Bra e Roero",
-  "title": "La Tua Cherasco afferma: aumenti fino al 107%, per le famiglie la stangata, per azzerare le indennità degli amministratori si rimanda",
-  "link": "https://www.targatocn.it/2026/12/31/mobile/leggi-notizia/argomenti/politica/articolo/la-tua-cherasco-afferma-aumenti-fino-al-107-per-le-famiglie-la-stangata-per-azzerare-le-indennit-1.html",
-  "image": "media/news/294bca59b05937ad-v.jpg",
-  "date": "2026-12-31T16:25:00+01:00",
-  "score": 6,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/2026/12/sala_consiglio_Cherasco.jpg"
- },
- {
-  "source": "TargatoCN Bra e Roero",
-  "title": "Come da tradizione il 'primo ciuccio' ai nati il 1° gennaio lo regalano Targatocn.it e LaVocediAlba.it",
-  "link": "https://www.targatocn.it/2026/12/31/mobile/leggi-notizia/argomenti/attualita/articolo/come-da-tradizione-il-primo-ciuccio-ai-nati-il-1-gennaio-lo-regalano-targatocnit-e-lavocedialba-1.html",
-  "image": "media/news/0b07e219c2ede4a6-v.jpg",
-  "date": "2026-12-31T14:20:00+01:00",
-  "score": 6,
-  "orig": "https://www.targatocn.it/fileadmin/archivio/targatocn/ciuccio_targatocn.JPG"
  },
  {
   "source": "IdeaWebTV",
@@ -145,6 +145,24 @@
  },
  {
   "source": "Cuneo24",
+  "title": "Diocesi Cuneo-Fossano, prosegue la riforma amministrativa delle parrocchie e dei Santuari",
+  "link": "https://www.cuneo24.it/2027/01/diocesi-cuneo-fossano-prosegue-la-riforma-amministrativa-delle-parrocchie-e-dei-santuari-377275/",
+  "image": "media/news/d4dbb7433a474e52-v.jpg",
+  "date": "2027-01-01T13:33:00+00:00",
+  "score": 5,
+  "orig": "https://admin.cuneo24.it/photogallery_new/images/2023/07/santuario-cussanio-70114.jpg"
+ },
+ {
+  "source": "Cuneo24",
+  "title": "Medico di medicina generale a Cavallermaggiore: incarico provvisorio a Erica Rista",
+  "link": "https://www.cuneo24.it/2027/01/medico-di-medicina-generale-a-cavallermaggiore-incarico-provvisorio-al-erica-rista-378461/",
+  "image": "media/news/ca919f85485b8c68-v.jpg",
+  "date": "2027-01-01T09:34:30+00:00",
+  "score": 5,
+  "orig": "https://admin.cuneo24.it/photogallery_new/images/2020/10/generico-ottobre-2020-29480.jpg"
+ },
+ {
+  "source": "Cuneo24",
   "title": "Cosa fare oggi (venerdì 1° gennaio 2027) in provincia di Cuneo: gli eventi",
   "link": "https://www.cuneo24.it/2027/01/cosa-fare-oggi-venerdi-1-gennaio-2027-in-provincia-di-cuneo-gli-eventi-378439/",
   "image": "media/news/8eeafd64de1a0783-v.jpg",
@@ -153,30 +171,12 @@
   "orig": "https://admin.cuneo24.it/photogallery_new/images/2027/01/generico-gennaio-2027-142186.jpg"
  },
  {
-  "source": "La Voce di Alba",
-  "title": "Alba: il Servizio di Medicina Legale si è trasferito nei nuovi locali della Casa della Comunità",
-  "link": "https://www.lavocedialba.it/2027/01/01/leggi-notizia/argomenti/sanita-8/articolo/alba-il-servizio-di-medicina-legalesi-e-trasferito-nei-nuovi-locali-della-casa-della-comunita-1.html",
-  "image": "media/news/1344f55314a50afc-v.jpg",
-  "date": "2027-01-01T08:23:35+01:00",
-  "score": 4,
-  "orig": "https://www.lavocedialba.it/fileadmin/archivio/targatocn/2027/01/Img_render_Medicina_Legale.jpg"
- },
- {
   "source": "Cuneo24",
-  "title": "Alba, auto in fiamme in frazione Madonna di Como",
-  "link": "https://www.cuneo24.it/2026/12/alba-auto-in-fiamme-in-frazione-madonna-di-como-378422/",
-  "image": "media/news/89bb472dc6f8f256-v.jpg",
-  "date": "2026-12-31T18:28:40+00:00",
+  "title": "Aurora è la prima nata del 2027 all’ospedale di Verduno, Stella aveva chiuso il 2026",
+  "link": "https://www.cuneo24.it/2027/01/allospedale-di-verduno-aurora-e-la-prima-nata-dellanno-stella-aveva-chiuso-il-2026-378464/",
+  "image": "media/news/4fcf39a423a7dc2a-v.jpg",
+  "date": "2027-01-01T10:12:01+00:00",
   "score": 4,
-  "orig": "https://admin.cuneo24.it/photogallery_new/images/2021/10/generico-ottobre-2021-41023.jpg"
- },
- {
-  "source": "IdeaWebTV",
-  "title": "Titans, un 2026 senza confine. Dalle pedane internazionali al territorio: un anno di risultati, progetti e nuove prospettive",
-  "link": "https://www.ideawebtv.it/2026/12/31/titans-un-2026-senza-confine-dalle-pedane-internazionali-al-territorio-un-anno-di-risultati-progetti-e-nuove-prospettive/",
-  "image": "media/news/09003a77a8b5fdba-v.jpg",
-  "date": "2026-12-31T10:20:33+00:00",
-  "score": 4,
-  "orig": "https://www.ideawebtv.it/wp-content/uploads/2026/12/Young_Titans-bronze-champion-European-Summit-2026.jpg"
+  "orig": "https://admin.cuneo24.it/photogallery_new/images/2027/01/generico-gennaio-2027-142281.jpg"
  }
 ]
