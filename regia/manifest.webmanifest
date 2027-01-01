@@ -1,0 +1,10 @@
+{
+  "name": "Regia LEDwall Sommariva",
+  "short_name": "Regia LEDwall",
+  "start_url": "/ledwall-sommariva/regia/",
+  "scope": "/ledwall-sommariva/regia/",
+  "display": "standalone",
+  "background_color": "#1d12a8",
+  "theme_color": "#1d12a8",
+  "icons": [{ "src": "../media/stemma.png", "type": "image/png" }]
+}
