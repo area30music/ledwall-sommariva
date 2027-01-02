@@ -3653,16 +3653,6 @@
     "paese": "Bra"
    }
   },
-  "2026-12-29": {
-   "giorno": {
-    "nome": "Farmacia Cravero",
-    "paese": "Bra"
-   },
-   "notte": {
-    "nome": "Farmacia Ricaldone",
-    "paese": "Santa Vittoria d’Alba"
-   }
-  },
   "2026-12-30": {
    "giorno": {
     "nome": "Farmacia Carlo Alberto",
@@ -3684,5 +3674,5 @@
    }
   }
  },
- "aggiornato": "2027-01-01"
+ "aggiornato": "2027-01-02"
 }
